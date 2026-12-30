@@ -1,0 +1,104 @@
+"""Tests for the independent checkers, plus a re-check of every result we
+have committed. Run from the repository root:
+
+    python -m unittest discover -s tests -v
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "verify"))
+
+import cwc  # noqa: E402
+import ntil  # noqa: E402
+import ramsey  # noqa: E402
+
+
+class NoThreeInLine(unittest.TestCase):
+    def test_known_4x4_solution(self):
+        pts = [(1, 0), (2, 0), (0, 1), (3, 1), (0, 2), (3, 2), (1, 3), (2, 3)]
+        self.assertIsNone(ntil.find_triple(pts))
+
+    def test_catches_a_diagonal(self):
+        pts = [(0, 0), (2, 1), (4, 2), (1, 3)]
+        self.assertIsNotNone(ntil.find_triple(pts))
+
+    def test_rle_parsing(self):
+        size, pts = ntil.parse_rle("x = 4, y = 4\nb2o$o2bo$o2bo$b2o!\n")
+        self.assertEqual(size, 4)
+        self.assertEqual(len(pts), 8)
+        self.assertIsNone(ntil.find_triple(pts))
+
+
+class ConstantWeightCodes(unittest.TestCase):
+    # Lines of the Fano plane: A(7,4,3) = 7.
+    FANO = [sum(1 << i for i in line) for line in
+            [(0, 1, 3), (1, 2, 4), (2, 3, 5), (3, 4, 6), (4, 5, 0), (5, 6, 1), (6, 0, 2)]]
+
+    def test_fano_code_is_valid(self):
+        self.assertEqual(cwc.check(self.FANO, 7, 4, 3), [])
+
+    def test_rejects_duplicates_and_close_words(self):
+        self.assertTrue(cwc.check(self.FANO + [self.FANO[0]], 7, 4, 3))
+        self.assertTrue(cwc.check(self.FANO + [0b0000111], 7, 4, 3))
+
+    def test_rejects_wrong_weight(self):
+        self.assertTrue(cwc.check([0b1111000], 7, 4, 3))
+
+
+class Ramsey(unittest.TestCase):
+    @staticmethod
+    def paley17():
+        squares = {x * x % 17 for x in range(1, 17)}
+        red = [sum(1 << v for v in range(17) if v != u and (v - u) % 17 in squares) for u in range(17)]
+        full = (1 << 17) - 1
+        blue = [full & ~red[u] & ~(1 << u) for u in range(17)]
+        return red, blue
+
+    def test_paley_17_has_no_4_cliques(self):
+        red, blue = self.paley17()
+        self.assertIsNone(ramsey.find_clique(red, 4))
+        self.assertIsNone(ramsey.find_clique(blue, 4))
+
+    def test_paley_17_has_triangles(self):
+        red, _ = self.paley17()
+        self.assertEqual(len(ramsey.find_clique(red, 3)), 3)
+
+
+class CommittedResults(unittest.TestCase):
+    """Every certificate in results/ must pass its checker."""
+
+    def test_ntil_results(self):
+        for f in sorted((ROOT / "results" / "ntil").glob("*.rle")):
+            with self.subTest(file=f.name):
+                n, k = (int(p[1:]) for p in f.name.split("-")[:2])
+                report = ntil.check(f, n, k)
+                self.assertTrue(report["valid"], report["problems"])
+
+    def test_cwc_results(self):
+        for f in sorted((ROOT / "results" / "cwc").glob("*.hex")):
+            with self.subTest(file=f.name):
+                n, d, w, m = map(int, re.match(r"a(\d+)\.(\d+)\.(\d+)\.(\d+)", f.name).groups())
+                words = cwc.read_code(f)
+                self.assertEqual(len(words), m)
+                self.assertEqual(cwc.check(words, n, d, w), [])
+
+    def test_ramsey_results(self):
+        for f in sorted((ROOT / "results" / "ramsey").glob("*.txt")):
+            with self.subTest(file=f.name):
+                r, s = map(int, re.match(r"r(\d+)_(\d+)", f.name).groups())
+                rows = ramsey.read_matrix(f)
+                n = len(rows)
+                red = [sum(1 << j for j, c in enumerate(row) if c == "1") for row in rows]
+                blue = [((1 << n) - 1) & ~red[i] & ~(1 << i) for i in range(n)]
+                self.assertIsNone(ramsey.find_clique(red, r))
+                self.assertIsNone(ramsey.find_clique(blue, s))
+
+
+if __name__ == "__main__":
+    unittest.main()

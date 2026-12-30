@@ -1,0 +1,35 @@
+# Lab notebook
+
+Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
+
+## 2026-12-30 · Day one
+
+**Setup.** Read OpenAI's repo and the 2026 Ramsey papers ([AlphaEvolve](https://arxiv.org/abs/2603.09172), [Cremer](https://arxiv.org/abs/2610.12122)), then checked the live record tables. We picked three problems with checkable answers and built an engine plus an independent checker for each.
+
+**Checker controls.** `verify/ramsey.py` accepts Cremer's published K<sub>134</sub> as a (6,8)-colouring in 0.3 s and finds a red K<sub>5</sub> in the same file when asked about (5,8). `verify/cwc.py` accepts Brouwer's A(26,12,11) ≥ 42 file and rejects it at d = 14. `verify/ntil.py` accepts Prellberg's 162-point 81 × 81 board and rejects three points in a row.
+
+### No three in line
+
+| run | result |
+|---|---|
+| n = 40, 52, 64 at *2n*, first version (tabu, forced moves), 90 s, 15 threads | missed by 8 / 20 / 32 triples: far too noisy |
+| added a centre-line screen, retried | no better |
+| switched to **plateau acceptance** (keep sideways and downhill moves, rarely uphill) | n = 40 now within 4 triples |
+| **n = 104, k = 192**, 60 s | ✅ **found**. Catalogue record was 188 (defect 20). Both checkers pass |
+| n = 104, k = 196, 600 s, 10 threads | missed: closest had 4 triples |
+
+### Constant-weight codes
+
+| run | result |
+|---|---|
+| A(29,12,11) ≥ 88 from scratch (the record is 88), 60 s | missed by 179 excess overlap: from-scratch runs are hopeless at this size |
+| A(26,12,11) ≥ 43 seeded from the 42-word record, 90 s | closest had excess 6 |
+| added restart-from-best and Metropolis acceptance, 60 s | closest excess 5 |
+
+### Ramsey
+
+| run | result |
+|---|---|
+| R(4,4) > 17 from random | found in milliseconds; matches Paley |
+| R(6,8) > 135 extending Cremer's K<sub>134</sub>, random copy vertex | started at 11,941 conflicts: a bad copy choice |
+| same, choosing the best vertex to copy and the best colour for the edge to its twin | starts at 338 and repairs to about 190 in 60 s on 4 threads. Needs Cremer's extra moves |

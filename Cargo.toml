@@ -1,0 +1,15 @@
+[package]
+name = "hunt"
+version = "0.1.0"
+edition = "2021"
+description = "Local-search engines for open combinatorial records"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
