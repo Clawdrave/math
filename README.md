@@ -19,8 +19,11 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No three in line](problems/no-three-in-line) | 184 × 184 grid | 328 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=184), Oct 2026) | **332** | ✅ verified · [certificate](results/ntil) · not yet submitted |
 | [No three in line](problems/no-three-in-line) | 120 × 120 grid | 218 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=120), Dec 2026) | **220** | ✅ verified · [certificate](results/ntil) · not yet submitted |
 | [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · not yet submitted |
+| [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
+| [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
 | [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
+| [No four on a circle](problems/no-four-on-a-circle) | 39 × 39 grid | 74 points ([MinMax Arena](https://minmaxarena.com/en/problems), Dec 2026) | 70 | 📉 behind, engine needs better moves |
 
 *"Verified" means the search engine's own recount and the separate Python checker both pass. "Submitted" means the record keepers have it. Submitting is public, so it happens only when we choose to.*
 
@@ -45,6 +48,18 @@ Binary words of fixed weight, pairwise far apart. Thousands of open cells in a t
 Colour every edge red or blue and avoid one-colour cliques. Google's AlphaEvolve and an OpenAI-assisted search both worked this in 2026. <b>The moonshot.</b>
 </td>
 </tr>
+<tr>
+<td width="33%" valign="top">
+<a href="problems/dominating-sets"><img src="assets/dominating.svg" alt="dominating set"></a>
+<h3><a href="problems/dominating-sets">Dominating sets</a></h3>
+As few points as possible whose lines sweep the whole grid. Published bounds were far from tight. <b>Our biggest margins so far.</b>
+</td>
+<td width="33%" valign="top">
+<h3><a href="problems/no-four-on-a-circle">No four on a circle</a></h3>
+Erdős and Purdy's cousin of no-three-in-line. There's a fast-moving live leaderboard, and right now it's ahead of us.
+</td>
+<td width="33%" valign="top"></td>
+</tr>
 </table>
 
 ## How a result is made
@@ -61,11 +76,14 @@ The checkers in [`verify/`](verify) share no code with the engines, and CI re-ch
 ## Quick start
 
 ```sh
-cargo build --release                      # three engines, no dependencies
+cargo build --release                      # five engines, no dependencies
 python -m unittest discover -s tests       # checkers + every committed certificate
 
 python tools/ntil_sweep.py --list          # softest grid records, live
 ./target/release/ntil --n 140 --k 256      # go after one
+
+./target/release/cover --n 96 --k 60       # shrink a dominating set
+python tools/cover_table.py                # ours against every published bound
 
 python tools/cwc_targets.py --top 20       # softest code-table cells, live
 python tools/fetch_seeds.py cwc d12/a26.12.11.42H
@@ -80,8 +98,8 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ## Layout
 
 ```text
-src/bin/      ntil.rs · cwc.rs · ramsey.rs   search engines
-verify/       ntil.py · cwc.py · ramsey.py   independent checkers
+src/bin/      ntil · cover · circle · cwc · ramsey (.rs)   search engines
+verify/       ntil · cover · circle · cwc · ramsey (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
 results/      certificates (each one re-checked by CI)

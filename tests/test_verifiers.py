@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "verify"))
 
+import circle  # noqa: E402
+import cover  # noqa: E402
 import cwc  # noqa: E402
 import ntil  # noqa: E402
 import ramsey  # noqa: E402
@@ -70,6 +72,24 @@ class Ramsey(unittest.TestCase):
         self.assertEqual(len(ramsey.find_clique(red, 3)), 3)
 
 
+class NoFourOnACircle(unittest.TestCase):
+    def test_catches_a_circle_and_a_line(self):
+        self.assertIsNotNone(circle.find_bad([(0, 1), (1, 0), (2, 1), (1, 2)]))
+        self.assertIsNotNone(circle.find_bad([(0, 0), (1, 1), (2, 2), (4, 4)]))
+
+    def test_three_in_a_line_is_allowed(self):
+        self.assertIsNone(circle.find_bad([(0, 0), (1, 0), (2, 0), (0, 1)]))
+
+
+class DominatingSets(unittest.TestCase):
+    def test_a_known_9x9_set_and_its_spoiled_copy(self):
+        # From hexagon:2612.07591, 8 points (1-based there).
+        pts = [(3, 4), (3, 6), (4, 3), (4, 5), (5, 5), (5, 7), (6, 4), (6, 6)]
+        pts = [(x - 1, y - 1) for x, y in pts]
+        self.assertEqual(cover.uncovered(9, pts), set())
+        self.assertTrue(cover.uncovered(9, pts[1:]))
+
+
 class CommittedResults(unittest.TestCase):
     """Every certificate in results/ must pass its checker."""
 
@@ -78,6 +98,20 @@ class CommittedResults(unittest.TestCase):
             with self.subTest(file=f.name):
                 n, k = (int(p[1:]) for p in f.name.split("-")[:2])
                 report = ntil.check(f, n, k)
+                self.assertTrue(report["valid"], report["problems"])
+
+    def test_dominating_results(self):
+        for f in sorted((ROOT / "results" / "dominating").glob("*.rle")):
+            with self.subTest(file=f.name):
+                n, k = (int(p[1:]) for p in f.name.split("-")[:2])
+                report = cover.check(f, False, n, k)
+                self.assertTrue(report["valid"], report["problems"])
+
+    def test_circle_results(self):
+        for f in sorted((ROOT / "results" / "circle").glob("*.rle")):
+            with self.subTest(file=f.name):
+                n, k = (int(p[1:]) for p in f.name.split("-")[:2])
+                report = circle.check(f, n, k)
                 self.assertTrue(report["valid"], report["problems"])
 
     def test_cwc_results(self):

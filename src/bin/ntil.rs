@@ -7,7 +7,7 @@
 //! through cell `c`, so adding a point at `c` creates exactly `cost[c]`
 //! new triples.
 
-use hunt::{default_threads, gcd, run_threads, unix_seconds, write_result, Args, Control, Rng};
+use hunt::{parse_rle, to_rle, default_threads, gcd, run_threads, unix_seconds, write_result, Args, Control, Rng};
 use std::fs;
 
 const USAGE: &str = "\
@@ -237,106 +237,6 @@ fn count_triples(n: usize, pts: &[usize]) -> u64 {
         }
     }
     total
-}
-
-fn parse_rle(text: &str) -> (usize, Vec<(i64, i64)>) {
-    let mut size = 0usize;
-    let mut body = String::new();
-    for line in text.lines() {
-        let l = line.trim();
-        if l.starts_with('#') || l.is_empty() {
-            continue;
-        }
-        if l.starts_with('x') {
-            for part in l.split(',') {
-                let kv: Vec<&str> = part.split('=').map(|s| s.trim()).collect();
-                if kv.len() == 2 && (kv[0] == "x" || kv[0] == "y") {
-                    size = size.max(kv[1].parse().unwrap_or(0));
-                }
-            }
-            continue;
-        }
-        body.push_str(l);
-    }
-    let (mut x, mut y, mut run) = (0i64, 0i64, 0i64);
-    let mut pts = Vec::new();
-    for ch in body.chars() {
-        match ch {
-            '0'..='9' => run = run * 10 + ch.to_digit(10).unwrap() as i64,
-            'b' | '.' => {
-                x += run.max(1);
-                run = 0;
-            }
-            'o' | 'A' => {
-                for _ in 0..run.max(1) {
-                    pts.push((x, y));
-                    x += 1;
-                }
-                run = 0;
-            }
-            '$' => {
-                y += run.max(1);
-                x = 0;
-                run = 0;
-            }
-            '!' => break,
-            _ => {}
-        }
-    }
-    (size, pts)
-}
-
-fn to_rle(n: usize, pts: &[usize]) -> String {
-    let mut rows = vec![Vec::new(); n];
-    for &p in pts {
-        rows[p / n].push(p % n);
-    }
-    let mut tokens: Vec<String> = Vec::new();
-    let mut pending_rows = 0usize;
-    let push = |t: &mut Vec<String>, count: usize, sym: char| {
-        if count == 1 {
-            t.push(sym.to_string());
-        } else if count > 1 {
-            t.push(format!("{count}{sym}"));
-        }
-    };
-    for (y, row) in rows.iter_mut().enumerate() {
-        row.sort_unstable();
-        if y > 0 {
-            pending_rows += 1;
-        }
-        if row.is_empty() {
-            continue;
-        }
-        push(&mut tokens, pending_rows, '$');
-        pending_rows = 0;
-        let mut x = 0;
-        let mut i = 0;
-        while i < row.len() {
-            push(&mut tokens, row[i] - x, 'b');
-            let mut j = i;
-            while j + 1 < row.len() && row[j + 1] == row[j] + 1 {
-                j += 1;
-            }
-            push(&mut tokens, j - i + 1, 'o');
-            x = row[j] + 1;
-            i = j + 1;
-        }
-    }
-    tokens.push("!".into());
-    let mut out = format!("x = {n}, y = {n}\n");
-    let mut line = String::new();
-    for t in tokens {
-        if line.len() + t.len() > 70 {
-            out.push_str(&line);
-            out.push('\n');
-            line.clear();
-        }
-        line.push_str(&t);
-    }
-    out.push_str(&line);
-    out.push('\n');
-    out
 }
 
 struct Setup {

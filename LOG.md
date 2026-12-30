@@ -22,6 +22,25 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | same sweep: n = 104 at 196, 140 at 256, 186 at 336, 188 at 340 | missed: each closest had 4 triples |
 | same sweep: n = 91, 93, 95 at defect 6 | missed: each closest had 12 triples (odd grids are harder for quarter-turn orbits) |
 
+### Dominating sets
+
+| run | result |
+|---|---|
+| complete sets (no three in line), one below the record at n = 30, 41, 51, 72, five symmetries, 13 s each | nothing. `d4` got closest or tied for it on three of the four |
+| drew lines from one point per orbit instead of all eight | about 5 to 8 times more moves per second |
+| dominating sets, seven grids, 40 s each on one thread | ✅ **five beat the published bounds**, by up to 20 points |
+| every grid 13 to 100 with `d4`, 45 s each | better on 72, equal on 10, worse on 5; n = 15 found nothing |
+| noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
+| other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
+
+### No four on a circle
+
+| run | result |
+|---|---|
+| 20 s each on n = 8, 15, 20, 30 | matched AlphaEvolve's table exactly (15, 29, 38, 55) |
+| n = 36 to 40, 240 s each on 3 threads | 65, 67, 69, 70, 72: ahead of a 2026 tree-search paper on 37 to 39 |
+| then found MinMax Arena, which has 68, 71, 72, 74, 76 | ❌ **not records.** Rest of the sweep stopped. Lesson: look for a live leaderboard before trusting a paper's "best known" |
+
 ### Constant-weight codes
 
 | run | result |
