@@ -6,6 +6,7 @@ have committed. Run from the repository root:
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unittest
@@ -17,8 +18,24 @@ sys.path.insert(0, str(ROOT / "verify"))
 import circle  # noqa: E402
 import cover  # noqa: E402
 import cwc  # noqa: E402
+import diffset  # noqa: E402
 import ntil  # noqa: E402
 import ramsey  # noqa: E402
+
+
+class DifferenceSets(unittest.TestCase):
+    def test_lemma_refuses_where_it_is_false(self):
+        for p, Q, q in ((7, 2, 2), (7, 4, 2), (31, 4, 2), (13, 3, 3), (31, 5, 5)):
+            with self.subTest(p=p, Q=Q):
+                self.assertFalse(diffset.lemma(p, Q, q)[0])
+
+    def test_does_not_rule_out_real_sets(self):
+        # Paley sets, which exist. The lemma holds for each, so the full test applies.
+        for row in ((191, 95, 47, 191, 2, 16), (179, 89, 44, 179, 5, 5), (167, 83, 41, 167, 7, 7), (83, 41, 20, 83, 3, 3)):
+            with self.subTest(row=row):
+                ok, why = diffset.check(*row)
+                self.assertIn("lemma holds", why)
+                self.assertFalse(ok, why)
 
 
 class NoThreeInLine(unittest.TestCase):
@@ -106,6 +123,14 @@ class CommittedResults(unittest.TestCase):
                 n, k = (int(p[1:]) for p in f.name.split("-")[:2])
                 report = cover.check(f, False, n, k)
                 self.assertTrue(report["valid"], report["problems"])
+
+    def test_difference_set_results(self):
+        rows = json.loads((ROOT / "results" / "difference-sets" / "ruled-out.json").read_text())
+        self.assertEqual(len(rows), 8)
+        for x in rows:
+            with self.subTest(v=x["v"]):
+                ok, why = diffset.check(x["v"], x["k"], x["lambda"], x["p"], x["q"], x["Q"])
+                self.assertTrue(ok, why)
 
     def test_circle_results(self):
         for f in sorted((ROOT / "results" / "circle").glob("*.rle")):

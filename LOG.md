@@ -41,6 +41,17 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | n = 36 to 40, 240 s each on 3 threads | 65, 67, 69, 70, 72: ahead of a 2026 tree-search paper on 37 to 39 |
 | then found MinMax Arena, which has 68, 71, 72, 74, 76 | ❌ **not records.** Rest of the sweep stopped. Lesson: look for a live leaderboard before trusting a paper's "best known" |
 
+### Difference sets and circulant weighing matrices
+
+| run | result |
+|---|---|
+| checker with Turyn and multiplier theorems, run on known examples | ❌ first version called 70 real examples impossible. Two bugs, both ours. Fixed, results thrown away |
+| the 2,354 circulant weighing matrices open in Gordon's table | ruled out 1,335, with no false alarms on 819 known ones |
+| subtracted everyone else's claims | 52 looked new. Then the one archive we'd skipped turned out to have all 52. ❌ **None are new.** Lesson: read every rival file before counting |
+| the 17,863 difference sets still open after all that | one hit in 100 s: (5461, 2640, 1276) |
+| first re-check of that hit printed "0 solutions" | meaningless: the script had skipped its own search. Redone by hand and by enumeration |
+| turned that proof into a test for every open case (`tools/classzero.py`) | ✅ **13 entries, 8 parameter sets ruled out**, no false alarms on 32,660 known sets |
+
 ### Constant-weight codes
 
 | run | result |
