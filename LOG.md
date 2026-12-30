@@ -18,6 +18,9 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | **n = 104, k = 192**, 60 s | ✅ **found**. Catalogue record was 188 (defect 20). Both checkers pass |
 | n = 104, k = 196, 600 s, 10 threads | missed: closest had 4 triples |
 | `tools/ntil_sweep.py`, ten softest cells, 5 min each: **n = 184, k = 332** | ✅ **found** in the first slot. Record was 328 (defect 40). Both checkers pass |
+| same sweep: **n = 120, k = 220** (43 s) and **n = 198, k = 356** (44 s) | ✅ **found**. Records were 218 and 355. Both checkers pass |
+| same sweep: n = 104 at 196, 140 at 256, 186 at 336, 188 at 340 | missed: each closest had 4 triples |
+| same sweep: n = 91, 93, 95 at defect 6 | missed: each closest had 12 triples (odd grids are harder for quarter-turn orbits) |
 
 ### Constant-weight codes
 
