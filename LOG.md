@@ -51,6 +51,9 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | the 17,863 difference sets still open after all that | one hit in 100 s: (5461, 2640, 1276) |
 | first re-check of that hit printed "0 solutions" | meaningless: the script had skipped its own search. Redone by hand and by enumeration |
 | turned that proof into a test for every open case (`tools/classzero.py`) | ✅ **13 entries, 8 parameter sets ruled out**, no false alarms on 32,660 known sets. Two of the eight turned out not to be new: arXiv 2612.19184 already had them, and we missed it before publishing |
+| stronger engine (`tools/orbits.rs`): any quotient, any dropped factor, full search. 0.4 s on each of 17,848 open cases | 40 entries flagged. No false alarms on 748 known sets |
+| 2.5 s on one group for each of 3,537 parameter sets left | 15 more parameter sets |
+| second program on every hit, then a text search of the rival archive | ✅ **26 parameter sets, 58 entries.** Dropped 4 that arXiv 2612.19184 already covers and 1 the second program could not finish |
 
 ### Constant-weight codes
 

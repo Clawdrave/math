@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (The one exception, [difference sets](problems/difference-sets), is a page long.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (The one exception, [difference sets](problems/difference-sets), is short.)
 
 ## Scoreboard
 
@@ -21,7 +21,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/694), awaiting the bot |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
-| [Difference sets](problems/difference-sets) | 11 open entries, 6 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
+| [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
 | [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
 | [No four on a circle](problems/no-four-on-a-circle) | 39 × 39 grid | 74 points ([MinMax Arena](https://minmaxarena.com/en/problems), Dec 2026) | 70 | 📉 behind, engine needs better moves |
@@ -61,7 +61,7 @@ Erdős and Purdy's cousin of no-three-in-line. There's a fast-moving live leader
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/difference-sets">Difference sets</a></h3>
-Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, closing 11 open entries in the standard table. One of them you can check by hand.
+Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, closing 69 open entries in the standard table. One of them you can check by hand.
 </td>
 </tr>
 </table>
@@ -90,6 +90,7 @@ python tools/ntil_sweep.py --list          # softest grid records, live
 python tools/cover_table.py                # ours against every published bound
 
 python verify/diffset.py                   # re-prove the impossible difference sets
+python verify/diffset_orbits.py            # and round two
 
 python tools/cwc_targets.py --top 20       # softest code-table cells, live
 python tools/fetch_seeds.py cwc d12/a26.12.11.42H
@@ -105,7 +106,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 
 ```text
 src/bin/      ntil · cover · circle · cwc · ramsey (.rs)   search engines
-verify/       ntil · cover · circle · cwc · ramsey · diffset (.py)   independent checkers
+verify/       ntil · cover · circle · cwc · ramsey · diffset · diffset_orbits (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
 results/      certificates (each one re-checked by CI)

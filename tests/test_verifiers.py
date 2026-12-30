@@ -19,6 +19,7 @@ import circle  # noqa: E402
 import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
+import diffset_orbits  # noqa: E402
 import ntil  # noqa: E402
 import ramsey  # noqa: E402
 
@@ -36,6 +37,21 @@ class DifferenceSets(unittest.TestCase):
                 ok, why = diffset.check(*row)
                 self.assertIn("lemma holds", why)
                 self.assertFalse(ok, why)
+
+    def test_orbits_does_not_rule_out_real_sets(self):
+        # Real sets. The Paley ones also go through a lemma with Q > 1.
+        for v, k, l, m, deep in ((31, 6, 1, 31, 0), (133, 33, 8, 133, 0), (4095, 2047, 1023, 65, 0),
+                                 (379, 189, 94, 379, 1), (439, 219, 109, 439, 1), (683, 341, 170, 683, 1)):
+            with self.subTest(v=v):
+                ok, why = diffset_orbits.check(v, k, l, m)
+                self.assertIs(ok, False, why)
+                if deep:
+                    self.assertTrue(any(q > 1 for q in diffset_orbits.USED[m, k - l]), why)
+
+    def test_orbits_lemma_refuses_where_it_is_false(self):
+        for m, Q in ((7, 2), (7, 4), (31, 4), (13, 3), (31, 5)):
+            with self.subTest(m=m, Q=Q):
+                self.assertFalse(diffset_orbits.lemma(m, Q))
 
 
 class NoThreeInLine(unittest.TestCase):
@@ -131,6 +147,16 @@ class CommittedResults(unittest.TestCase):
             with self.subTest(v=x["v"]):
                 ok, why = diffset.check(x["v"], x["k"], x["lambda"], x["p"], x["q"], x["Q"])
                 self.assertTrue(ok, why)
+
+    def test_difference_set_orbit_results(self):
+        rows = json.loads((ROOT / "results" / "difference-sets" / "orbits.json").read_text())
+        self.assertEqual(len(rows), 26)
+        self.assertEqual(sum(len(x["open_groups"]) for x in rows), 58)
+        for x in rows:
+            if x["nodes"] < 10**6:  # the rest: python verify/diffset_orbits.py --all
+                with self.subTest(v=x["v"]):
+                    ok, why = diffset_orbits.check(x["v"], x["k"], x["lambda"], x["m"], only=x["Q"])
+                    self.assertIs(ok, True, why)
 
     def test_circle_results(self):
         for f in sorted((ROOT / "results" / "circle").glob("*.rle")):
