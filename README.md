@@ -15,10 +15,10 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 
 | problem | cell | record before us | ours | status |
 |:--|:--|--:|--:|:--|
-| [No three in line](problems/no-three-in-line) | 104 × 104 grid | 188 points ([kiro_conic](https://thomasprellberg.github.io/ntil/#n=104), Oct 2026) | **192** | ✅ verified · [certificate](results/ntil) · not yet submitted |
-| [No three in line](problems/no-three-in-line) | 184 × 184 grid | 328 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=184), Oct 2026) | **332** | ✅ verified · [certificate](results/ntil) · not yet submitted |
-| [No three in line](problems/no-three-in-line) | 120 × 120 grid | 218 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=120), Dec 2026) | **220** | ✅ verified · [certificate](results/ntil) · not yet submitted |
-| [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · not yet submitted |
+| [No three in line](problems/no-three-in-line) | 104 × 104 grid | 188 points ([kiro_conic](https://thomasprellberg.github.io/ntil/#n=104), Oct 2026) | **192** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/691), awaiting the bot |
+| [No three in line](problems/no-three-in-line) | 184 × 184 grid | 328 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=184), Oct 2026) | **332** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/693), awaiting the bot |
+| [No three in line](problems/no-three-in-line) | 120 × 120 grid | 218 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=120), Dec 2026) | **220** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/692), awaiting the bot |
+| [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/694), awaiting the bot |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
