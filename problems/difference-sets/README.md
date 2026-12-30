@@ -2,7 +2,9 @@
 
 > A *(v, k, λ)* **difference set** is a set of *k* elements in a group of size *v* where every non-zero element is a difference of two of them in exactly *λ* ways. For which numbers do they exist?
 
-[Dan Gordon's table](https://github.com/dmgordo/difference-sets) tracks the answer for abelian groups. We close **13 open entries, covering 8 parameter sets**. None of the eight exists in *any* abelian group of that order.
+[Dan Gordon's table](https://github.com/dmgordo/difference-sets) tracks the answer for abelian groups. We rule out 8 parameter sets, in *every* abelian group of that order. **Six of them, 11 open entries, look new.** The other two were already covered by [Zhang, Hang and Li](https://arxiv.org/abs/2612.19184) three weeks earlier.
+
+> **Correction, 30 Dec 2026.** This page first called all eight new. We had missed that paper, which rules out every unknown cyclic Hadamard difference set up to *v* = 1,000,000. That includes (371659, 185829, 92914) and (577907, 288953, 144476). Our proofs of those two still stand, but they came second.
 
 ## Results
 
@@ -13,9 +15,9 @@
 | (112903, 56451, 28225) | C127 × C889 | 127 | 889 | 2 |
 | (117221, 23445, 4689) | C117221 | 127 | 923 | 4 |
 | (229159, 89118, 34657) | C229159 | 1723 | 133 | 11 |
-| (371659, 185829, 92914) | C371659 | 631 | 589 | 5 |
+| (371659, 185829, 92914) | C371659 (not new) | 631 | 589 | 5 |
 | (454653, 113664, 28416) | C9 × C50517, C3 × C3 × C50517, C3 × C9 × C16839, C3 × C3 × C3 × C16839, C3 × C3 × C3 × C3 × C5613 | 1871 | 243 | 9 |
-| (577907, 288953, 144476) | C577907 | 491 | 1177 | 27 |
+| (577907, 288953, 144476) | C577907 (not new) | 491 | 1177 | 27 |
 
 ```sh
 python verify/diffset.py
@@ -61,7 +63,8 @@ No mathematician has reviewed this yet.
 ## Prior work, checked 30 Dec 2026
 
 - **Gordon's table** (22 Dec 2026): all 13 entries open. For four other groups with these parameters it already says "No", which agrees with us.
-- **[Johnson's proposed updates 3.0](https://doi.org/10.5281/zenodo.25587883)** (24 Dec 2026), which settles most of the table: all 13 left open.
+- **[Johnson's proposed updates 3.0](https://doi.org/10.5281/zenodo.25587883)** (24 Dec 2026), which settles most of the table: all 13 left open there, though its review notes point to the paper below for two of them.
+- **[Zhang, Hang and Li](https://arxiv.org/abs/2612.19184)** (10 Dec 2026): claims no cyclic Hadamard difference sets beyond the known families up to *v* = 1,000,000. Covers our two cyclic cases with *v* = 4*λ* + 3.
 - **[GSI-R-0024](https://github.com/Generalised-Superintelligence/Cyclic-Difference-Sets)**: our five cyclic cases are listed "undecided". It doesn't cover non-cyclic groups this large.
 - Recent arXiv papers on [forbidden multipliers](https://arxiv.org/abs/2511.10231) and the [multiplier](https://arxiv.org/abs/2612.07668) [conjecture](https://arxiv.org/abs/2612.09665): none of our parameters appear.
 

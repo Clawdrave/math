@@ -50,7 +50,7 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | subtracted everyone else's claims | 52 looked new. Then the one archive we'd skipped turned out to have all 52. ❌ **None are new.** Lesson: read every rival file before counting |
 | the 17,863 difference sets still open after all that | one hit in 100 s: (5461, 2640, 1276) |
 | first re-check of that hit printed "0 solutions" | meaningless: the script had skipped its own search. Redone by hand and by enumeration |
-| turned that proof into a test for every open case (`tools/classzero.py`) | ✅ **13 entries, 8 parameter sets ruled out**, no false alarms on 32,660 known sets |
+| turned that proof into a test for every open case (`tools/classzero.py`) | ✅ **13 entries, 8 parameter sets ruled out**, no false alarms on 32,660 known sets. Two of the eight turned out not to be new: arXiv 2612.19184 already had them, and we missed it before publishing |
 
 ### Constant-weight codes
 

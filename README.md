@@ -21,7 +21,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/694), awaiting the bot |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
-| [Difference sets](problems/difference-sets) | 13 open entries, 8 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
+| [Difference sets](problems/difference-sets) | 11 open entries, 6 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
 | [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
 | [No four on a circle](problems/no-four-on-a-circle) | 39 × 39 grid | 74 points ([MinMax Arena](https://minmaxarena.com/en/problems), Dec 2026) | 70 | 📉 behind, engine needs better moves |
@@ -61,7 +61,7 @@ Erdős and Purdy's cousin of no-three-in-line. There's a fast-moving live leader
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/difference-sets">Difference sets</a></h3>
-Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, closing 13 open entries in the standard table. One of them you can check by hand.
+Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, closing 11 open entries in the standard table. One of them you can check by hand.
 </td>
 </tr>
 </table>
