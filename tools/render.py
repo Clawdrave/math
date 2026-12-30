@@ -1,6 +1,7 @@
 """Draws certificates as SVG for the README and problem pages.
 
     python tools/render.py ntil results/ntil/n104-....rle assets/ntil-104.svg
+    python tools/render.py cover results/dominating/n96-....rle assets/dominating.svg
     python tools/render.py ramsey seeds/ramsey/n134-....txt assets/ramsey.svg
     python tools/render.py cwc results/cwc/a26....hex assets/cwc.svg --n 26
     python tools/render.py banner results/ntil/n104-....rle assets/banner.svg
@@ -34,7 +35,7 @@ def svg(width: int, height: int, body: list[str], title: str) -> str:
     )
 
 
-def ntil(path: Path, size: int = 560) -> str:
+def ntil(path: Path, size: int = 560, rule: str = "no three in a line") -> str:
     n, pts = parse_rle(path.read_text())
     pad = 28
     cell = (size - 2 * pad) / n
@@ -57,9 +58,9 @@ def ntil(path: Path, size: int = 560) -> str:
         f'<text x="{pad - 6}" y="{size + 20}" font-family="{FONT}" font-size="15" fill="{INK}">'
         f"{len(pts)} points on a {n}×{n} grid</text>"
         f'<text x="{size - pad + 6}" y="{size + 20}" text-anchor="end" font-family="{MONO}" '
-        f'font-size="13" fill="{MUTED}">no three in a line</text>'
+        f'font-size="13" fill="{MUTED}">{rule}</text>'
     )
-    return svg(size, size + 44, body, f"{len(pts)} points on a {n} by {n} grid, no three collinear")
+    return svg(size, size + 44, body, f"{len(pts)} points on a {n} by {n} grid, {rule}")
 
 
 def ramsey(path: Path, size: int = 560) -> str:
@@ -142,8 +143,6 @@ def banner(path: Path) -> str:
         "Open problems we can actually move.</text>"
         f'<text x="84" y="236" font-family="{FONT}" font-size="26" fill="{MUTED}">'
         "Every claim ships with a certificate you can check.</text>"
-        f'<text x="84" y="296" font-family="{MONO}" font-size="17" fill="{INK}">'
-        "no-three-in-line · no-four-on-a-circle · Ramsey numbers · codes</text>"
         f'<text x="{ox + box / 2}" y="{oy + box + 36}" text-anchor="middle" font-family="{MONO}" '
         f'font-size="13" fill="{MUTED}">{len(pts)} points, {n}×{n}, no three collinear</text>'
     )
@@ -157,6 +156,8 @@ def main() -> int:
     kind, src, dst = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     if kind == "ntil":
         out = ntil(src)
+    elif kind == "cover":
+        out = ntil(src, rule="lines reach every cell")
     elif kind == "ramsey":
         out = ramsey(src)
     elif kind == "cwc":
