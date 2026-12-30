@@ -16,6 +16,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | problem | cell | record before us | ours | status |
 |:--|:--|--:|--:|:--|
 | [No three in line](problems/no-three-in-line) | 104 × 104 grid | 188 points ([kiro_conic](https://thomasprellberg.github.io/ntil/#n=104), Oct 2026) | **192** | ✅ verified · [certificate](results/ntil) · not yet submitted |
+| [No three in line](problems/no-three-in-line) | 184 × 184 grid | 328 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=184), Oct 2026) | **332** | ✅ verified · [certificate](results/ntil) · not yet submitted |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
 | [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
 
