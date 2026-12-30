@@ -142,8 +142,8 @@ def banner(path: Path) -> str:
         "Open problems we can actually move.</text>"
         f'<text x="84" y="236" font-family="{FONT}" font-size="26" fill="{MUTED}">'
         "Every claim ships with a certificate you can check.</text>"
-        f'<text x="84" y="296" font-family="{MONO}" font-size="17" fill="{GOLD}">'
-        "Ramsey numbers · no-three-in-line · constant-weight codes</text>"
+        f'<text x="84" y="296" font-family="{MONO}" font-size="17" fill="{INK}">'
+        "no-three-in-line · no-four-on-a-circle · Ramsey numbers · codes</text>"
         f'<text x="{ox + box / 2}" y="{oy + box + 36}" text-anchor="middle" font-family="{MONO}" '
         f'font-size="13" fill="{MUTED}">{len(pts)} points, {n}×{n}, no three collinear</text>'
     )
