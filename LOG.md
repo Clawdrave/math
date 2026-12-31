@@ -69,6 +69,20 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | squares at those limits | built (8 × 8: 117, 9 × 9: 153, 10 × 10: 190, 11 × 11: 231, 12 × 12: 276, 13 × 13: 350, 14 × 14: 406, 16 × 16: 540, 17 × 17: 627). 15 × 15 not built by us, Boyer's site has one |
 | Pebody's 43,716,207,959,424,000, 40 s | ❌ missed by a cost of 11.75. A single wrong factor of 2 costs 1 or 2 |
 
+### Multiplicative magic cubes
+
+| run | result |
+|---|---|
+| Quist's bound recomputed with CP-SAT, sizes 3 to 10 | agrees at sizes 4 to 7 and 10. Slightly higher at 8 (2,320) and 9 (3,224), found one way only, so not claimed |
+| plain annealing on every prime | ❌ 3 × 3 × 3 at its known 400 in 11 s, but nothing from size 4 up |
+| big primes fixed on a Latin cube | ✅ first 6 × 6 × 6 below the record: 5,200 after 45 s |
+| random settings, target lowered after every find, 90 minutes on 13 threads | ✅ size 6: 2,975, size 10: 70,470. ❌ nothing at 5, 7, 8, 9 |
+| most moves trade nearly identical numbers | size 8 misses fell from about 27 to 11 in the same minute |
+| same search with those moves, 105 minutes on 13 threads | ✅ size 6: **2,300**, size 7: **2,898**, size 10: **43,680**, and a size 10 product of 1.76 × 10³³ |
+| size 5 below 855, size 8 below 4,797 | ❌ closest had about one wrong factor |
+| size 9 below 7,191 | ❌ closest cost 4 |
+| size 4 at 400 and below, a few minutes | ❌ closest cost 4. The famous 351 stands |
+
 ### Constant-weight codes
 
 | run | result |

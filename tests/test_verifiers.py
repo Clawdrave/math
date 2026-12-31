@@ -20,6 +20,7 @@ import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
+import magiccube  # noqa: E402
 import maxnumber  # noqa: E402
 import multmagic  # noqa: E402
 import ntil  # noqa: E402
@@ -74,6 +75,33 @@ class MultiplicativeMagic(unittest.TestCase):
             n, p = map(int, re.match(r"n(\d+)-(\d+)$", f.stem).groups())
             g = multmagic.read(f)
             self.assertEqual((len(g), multmagic.product(g)), (n, p))
+
+
+class MultiplicativeCubes(unittest.TestCase):
+    # H. A. Sayles, 1913: product 27,000
+    GOOD = [[[1, 90, 300], [150, 4, 45], [180, 75, 2]], [[60, 25, 18], [9, 30, 100], [50, 36, 15]], [[450, 12, 5], [20, 225, 6], [3, 10, 900]]]
+
+    def test_known_cube(self):
+        self.assertEqual(magiccube.product(self.GOOD), 27000)
+        self.assertEqual(magiccube.largest(self.GOOD), 900)
+
+    def test_rejects_bad_cubes(self):
+        wrong = [[r[:] for r in layer] for layer in self.GOOD]
+        wrong[1][1][1] = 31
+        # rows, columns and pillars still work after moving a layer, but the space diagonals do not
+        moved = [self.GOOD[1], self.GOOD[0], self.GOOD[2]]
+        repeated = [[[30] * 3] * 3] * 3
+        for bad in (wrong, moved, repeated, self.GOOD[:2]):
+            with self.assertRaises(ValueError):
+                magiccube.product(bad)
+
+    def test_committed_cubes(self):
+        files = sorted((ROOT / "results" / "multiplicative-cubes").glob("*.txt"))
+        self.assertTrue(files)
+        for f in files:
+            c = magiccube.read(f)
+            found = (len(c), magiccube.largest(c), magiccube.product(c))
+            self.assertEqual(found, tuple(map(int, re.match(r"n(\d+)-max(\d+)-(\d+)$", f.stem).groups())))
 
 
 class LargestNumber(unittest.TestCase):
