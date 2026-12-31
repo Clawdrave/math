@@ -20,6 +20,7 @@ import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
+import multmagic  # noqa: E402
 import ntil  # noqa: E402
 import ramsey  # noqa: E402
 
@@ -52,6 +53,26 @@ class DifferenceSets(unittest.TestCase):
         for m, Q in ((7, 2), (7, 4), (31, 4), (13, 3), (31, 5)):
             with self.subTest(m=m, Q=Q):
                 self.assertFalse(diffset_orbits.lemma(m, Q))
+
+
+class MultiplicativeMagic(unittest.TestCase):
+    GOOD = [[12, 1, 18], [9, 6, 4], [2, 36, 3]]  # the smallest 3 x 3, product 216
+
+    def test_known_square(self):
+        self.assertEqual(multmagic.product(self.GOOD), 216)
+
+    def test_rejects_bad_squares(self):
+        for bad in ([[12, 1, 18], [9, 6, 4], [2, 36, 5]], [[6] * 3] * 3, [[1, 12, 18], [6, 9, 4], [36, 2, 3]], [[1, 2], [3, 4]]):
+            with self.assertRaises(ValueError):
+                multmagic.product(bad)
+
+    def test_committed_squares(self):
+        files = sorted((ROOT / "results" / "multiplicative-magic").glob("*.txt"))
+        self.assertTrue(files)
+        for f in files:
+            n, p = map(int, re.match(r"n(\d+)-(\d+)$", f.stem).groups())
+            g = multmagic.read(f)
+            self.assertEqual((len(g), multmagic.product(g)), (n, p))
 
 
 class NoThreeInLine(unittest.TestCase):

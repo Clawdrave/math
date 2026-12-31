@@ -55,6 +55,17 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | 2.5 s on one group for each of 3,537 parameter sets left | 15 more parameter sets |
 | second program on every hit, then a text search of the rival archive | ✅ **26 parameter sets, 58 entries.** Dropped 4 that arXiv 2612.19184 already covers and 1 the second program could not finish |
 
+### Multiplicative magic squares
+
+| run | result |
+|---|---|
+| list of possible products, tried on 8 × 8 and 9 × 9 first | the first product with a possible set of divisors was the known smallest, both times |
+| engine on the known smallest 4 × 4 and 5 × 5 | 4 × 4 (5,040) found in 2 s. 5 × 5 (302,400) ❌ missed by one factor of 2 in 25 s |
+| 10 × 10, the 12 roomiest products under the 2005 record, 80 s each | ✅ 277,254,821,555,712,000 after 14 s, just under the record |
+| 3 products, 4 runs of 68 s each | ✅ 275,466,080,771,481,600, then 249,529,339,400,140,800 and 242,597,968,861,248,000 |
+| automatic descent, 13 threads | ✅ **211,295,005,137,216,000** so far |
+| Pebody's 43,716,207,959,424,000, 40 s | ❌ missed by a cost of 11.75. A single wrong factor of 2 costs 1 or 2 |
+
 ### Constant-weight codes
 
 | run | result |
