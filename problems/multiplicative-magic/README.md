@@ -9,21 +9,21 @@ The smallest product is known up to 9 × 9 ([OEIS A114060](https://oeis.org/A114
 | 10 × 10 square | product |
 |:--|--:|
 | [best on Boyer's site](http://www.multimagie.com/English/Multiplicative10_.htm), 2005 (checked 31 Dec 2026) | 277,563,225,139,200,000 |
-| **[ours](../../results/multiplicative-magic/n10-211295005137216000.txt)** | **211,295,005,137,216,000** |
+| **[ours](../../results/multiplicative-magic/n10-140863336758144000.txt)** | **140,863,336,758,144,000** |
 
-That is 24% smaller.
+That is 49% smaller.
 
 ```text
- 15 114  26 102  75   7 609 184  36  22
-322  63  20  24   9  25  33 174  52 323
-216  85 385  19  78   8  23  45 203  12
- 34   2   6 368 551  66 105  91  50  81
- 39  28 290  99   1  51 180  38 138 140
- 57 145   3  70 115 234   4 204  44 126
- 55 117 207  29  64 133  68  35  27  10
- 40 165 513   5 238 116  13  18  42  46
- 87  32 119  21  54  92  90  11  95  65
- 14  69  16 585  77 135  76  30  17  58
+  34  110   90  133   23  116   56   65   81    4
+  55  377   72   18  238    3   70  152  115    6
+   8   21   84   13   54   50   17  120  319  437
+  49   60   69  240   76    1   99   58  170   39
+ 138   12   11  290   10  119   78  105  114   24
+  87  102   95  207   26   22   45   28   32   35
+ 156  161    5   30  132   80   57    9   14  493
+  27   19  203   68   25  189   40   46   52   44
+ 100   36  221    2  174  171   92   33    7  140
+  38   20   16   77   42 1196   29   51   15  135
 ```
 
 You can check it with a calculator: multiply any row, column or diagonal.
@@ -35,7 +35,7 @@ You can check it with a calculator: multiply any row, column or diagonal.
 ## Check it
 
 ```sh
-python verify/multmagic.py results/multiplicative-magic/n10-211295005137216000.txt
+python verify/multmagic.py results/multiplicative-magic/n10-140863336758144000.txt
 ```
 
 ## How it was found
@@ -45,8 +45,8 @@ python verify/multmagic.py results/multiplicative-magic/n10-211295005137216000.t
 3. **Aim lower** and repeat. The first record took 14 seconds. Lower products leave less room and take longer.
 
 ```sh
-python tools/magic_products.py 10 2e17 2.12e17
-cargo run --release --bin multmagic -- --n 10 --exponents 9,7,3,2,1,1,1,1,1,1,0 --time 600
+python tools/magic_products.py 10 1.37e17 1.42e17
+cargo run --release --bin multmagic -- --n 10 --exponents 10,6,3,2,1,1,1,1,1,1,0 --time 600
 ```
 
 Most runs miss by one or two prime factors, so expect to try several `--rng` values.

@@ -22,7 +22,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
-| [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **211,295,005,137,216,000** | ✅ verified · [certificate](results/multiplicative-magic) · not yet submitted |
+| [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **140,863,336,758,144,000** | ✅ verified · [certificate](results/multiplicative-magic) · not yet submitted |
 | [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
 | [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
 | [No four on a circle](problems/no-four-on-a-circle) | 39 × 39 grid | 74 points ([MinMax Arena](https://minmaxarena.com/en/problems), Dec 2026) | 70 | 📉 behind, engine needs better moves |
@@ -99,7 +99,7 @@ python tools/cover_table.py                # ours against every published bound
 python verify/diffset.py                   # re-prove the impossible difference sets
 python verify/diffset_orbits.py            # and round two
 
-python verify/multmagic.py results/multiplicative-magic/n10-211295005137216000.txt   # check the magic square
+python verify/multmagic.py results/multiplicative-magic/n10-140863336758144000.txt   # check the magic square
 
 python tools/cwc_targets.py --top 20       # softest code-table cells, live
 python tools/fetch_seeds.py cwc d12/a26.12.11.42H
