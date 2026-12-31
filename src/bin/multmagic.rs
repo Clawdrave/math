@@ -1,6 +1,6 @@
 //! Small multiplicative magic squares: n x n different whole numbers, every row, column and diagonal with product P.
 //!
-//!     cargo run --release --bin multmagic -- --n 10 --exponents 12,4,3,1,1,1,1,1,1,1,1 [--time 60] [--rng 1]
+//!     cargo run --release --bin multmagic -- --n 10 --exponents 12,4,3,1,1,1,1,1,1,1,1 [--max-number 190] [--time 60] [--rng 1]
 //!
 //! P is given by its prime exponents (2, 3, 5, 7, ...). Simulated annealing on how far each line's exponents are from P's.
 //! A move swaps two cells or replaces one by an unused divisor of P. Writes to results/multiplicative-magic/ after a recount.
@@ -70,7 +70,11 @@ fn main() {
         d = nd
     }
     d.sort();
-    let cap = (n * n * 5).min(d.len());
+    let most: u64 = opt("--max-number", "0").parse().unwrap();
+    if most > 0 {
+        d.retain(|x| x.0 <= most)
+    }
+    let cap = if most > 0 { d.len() } else { (n * n * 5).min(d.len()) };
     assert!(cap > n * n, "too few divisors");
     d.truncate(cap);
     let mut lines: Vec<Vec<usize>> = vec![vec![]; n * n];

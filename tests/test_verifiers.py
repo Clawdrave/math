@@ -20,6 +20,7 @@ import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
+import maxnumber  # noqa: E402
 import multmagic  # noqa: E402
 import ntil  # noqa: E402
 import ramsey  # noqa: E402
@@ -73,6 +74,36 @@ class MultiplicativeMagic(unittest.TestCase):
             n, p = map(int, re.match(r"n(\d+)-(\d+)$", f.stem).groups())
             g = multmagic.read(f)
             self.assertEqual((len(g), multmagic.product(g)), (n, p))
+
+
+class LargestNumber(unittest.TestCase):
+    def test_limits(self):
+        # 45, 66 and 91 are the known smallest values for 5, 6 and 7
+        for n, m in ((5, 45), (6, 66), (8, 117), (9, 153), (10, 190)):
+            self.assertFalse(maxnumber.possible(n, m - 1), n)
+        self.assertTrue(maxnumber.possible(5, 45))
+        self.assertTrue(maxnumber.possible(8, 117))
+
+    def test_against_brute_force(self):
+        from itertools import combinations
+        from math import prod
+
+        # 5 x 5: try every set of 25 usable numbers and test the product itself
+        fifth = {k**5 for k in range(1, 1_600_000)}
+        answers = {}
+        for m in range(36, 46):
+            nums, _ = maxnumber.usable(5, m)
+            everything = prod(nums)
+            brute = any(everything // prod(out) in fifth for out in combinations(nums, len(nums) - 25))
+            self.assertEqual(maxnumber.possible(5, m), brute, m)
+            answers[m] = brute
+        self.assertEqual([m for m in answers if answers[m]], [45])
+
+    def test_committed_squares_reach_the_limit(self):
+        limit = {8: 117, 9: 153, 10: 190, 11: 231, 12: 276, 13: 350, 14: 406, 15: 465, 16: 540, 17: 627}
+        for f in (ROOT / "results" / "multiplicative-magic").glob("*.txt"):
+            g = multmagic.read(f)
+            self.assertGreaterEqual(max(map(max, g)), limit[len(g)], f)
 
 
 class NoThreeInLine(unittest.TestCase):

@@ -64,6 +64,9 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | 10 × 10, the 12 roomiest products under the 2005 record, 80 s each | ✅ 277,254,821,555,712,000 after 14 s, just under the record |
 | 3 products, 4 runs of 68 s each | ✅ 275,466,080,771,481,600, then 249,529,339,400,140,800 and 242,597,968,861,248,000 |
 | automatic descent, 13 threads | ✅ **140,863,336,758,144,000** after 13 minutes. The run was cut off at 14 of 40 minutes |
+| target scorer added, sizes 9 to 17, about 15 minutes on 13 threads | ✅ smaller products (10 × 10: 97,147,128,798,720,000, 12 × 12: 31,237,853,559,486,013,440,000, 16 × 16: 25,627,847,138,854,526,115,244,670,976,000,000). ❌ nothing better for products at 11, 13, 14, 15, 17 |
+| divisibility test on the largest number, sizes 5 to 17 | ✅ exact limits for 8 to 17. It gives the known 45, 66, 91 for 5 to 7 |
+| squares at those limits | built (8 × 8: 117, 9 × 9: 153, 10 × 10: 190, 11 × 11: 231, 12 × 12: 276, 13 × 13: 350, 14 × 14: 406, 16 × 16: 540, 17 × 17: 627). 15 × 15 not built by us, Boyer's site has one |
 | Pebody's 43,716,207,959,424,000, 40 s | ❌ missed by a cost of 11.75. A single wrong factor of 2 costs 1 or 2 |
 
 ### Constant-weight codes

@@ -1,52 +1,99 @@
 # Multiplicative magic squares
 
-> Fill an *n* × *n* grid with different whole numbers so that every row, every column and both diagonals **multiply** to the same product. How small can that product be?
+> Fill an *n* × *n* grid with different whole numbers so that every row, every column and both diagonals **multiply** to the same product. How small can that product be? And how small can the largest number in the grid be?
 
-The smallest product is known up to 9 × 9 ([OEIS A114060](https://oeis.org/A114060)). For 10 × 10 it is open, and Christian Boyer's site [asks for smaller ones](http://www.multimagie.com/English/Multiplicative.htm).
+Christian Boyer's site [keeps the best known values](http://www.multimagie.com/English/Multiplicative.htm) for both questions and asks for smaller ones. We compared against its table on 31 Dec 2026.
 
-## Result
+## Smaller products
 
-| 10 × 10 square | product |
-|:--|--:|
-| [best on Boyer's site](http://www.multimagie.com/English/Multiplicative10_.htm), 2005 (checked 31 Dec 2026) | 277,563,225,139,200,000 |
-| **[ours](../../results/multiplicative-magic/n10-140863336758144000.txt)** | **140,863,336,758,144,000** |
+| size | on Boyer's site | **ours** | lower by |
+|:--|--:|--:|--:|
+| 10 × 10 | 277,563,225,139,200,000 | **[97,147,128,798,720,000](../../results/multiplicative-magic/n10-97147128798720000.txt)** | 65% |
+| 12 × 12 | 3.23 × 10²² | **[31,237,853,559,486,013,440,000](../../results/multiplicative-magic/n12-31237853559486013440000.txt)** | 3% |
+| 16 × 16 | 1.03 × 10³⁵ | **[25,627,847,138,854,526,115,244,670,976,000,000](../../results/multiplicative-magic/n16-25627847138854526115244670976000000.txt)** | 75% |
 
-That is 49% smaller.
+The smallest product is known up to 9 × 9 ([OEIS A114060](https://oeis.org/A114060)). For 10 × 10, Luke Pebody [suspects](http://www.multimagie.com/English/Multiplicative10_.htm) that 43,716,207,959,424,000 can be reached, but we know of nobody who has built that square.
+
+## The smallest possible largest number
+
+| size | on Boyer's site | **cannot go below** | square that reaches it |
+|:--|--:|--:|:--|
+| 8 × 8 | 117 | **117** | Boyer's site, [ours](../../results/multiplicative-magic/n8-1307674368000.txt) |
+| 9 × 9 | 153 | **153** | Boyer's site, [ours](../../results/multiplicative-magic/n9-266765571072000.txt) |
+| 10 × 10 | 290 | **190** | **[ours](../../results/multiplicative-magic/n10-152056375511040000.txt)** |
+| 11 × 11 | 238 | **231** | **[ours](../../results/multiplicative-magic/n11-46833363657400320000.txt)** |
+| 12 × 12 | 276 | **276** | Boyer's site, [ours](../../results/multiplicative-magic/n12-32315020923606220800000.txt) |
+| 13 × 13 | 350 | **350** | Boyer's site, [ours](../../results/multiplicative-magic/n13-35288002848577993113600000.txt) |
+| 14 × 14 | 406 | **406** | Boyer's site, [ours](../../results/multiplicative-magic/n14-30700562478262854008832000000.txt) |
+| 15 × 15 | 465 | **465** | Boyer's site |
+| 16 × 16 | 848 | **540** | **[ours](../../results/multiplicative-magic/n16-25627847138854526115244670976000000.txt)** |
+| 17 × 17 | 627 | **627** | Boyer's site, [ours](../../results/multiplicative-magic/n17-34085036694676519733275412398080000000.txt) |
+
+**Every size from 8 to 17 is now settled.** Boyer's table marks all of them with "≤", meaning best known so far.
+
+### Why it cannot go lower
+
+Take 9 × 9 and suppose no number is above 152.
+
+1. If a prime divides the product, every row needs a multiple of it. The rows share no numbers, so there must be at least 9 multiples. 17 has only 8 multiples up to 152, so 17 is out, and so is every larger prime.
+2. That leaves exactly 81 usable numbers. All 81 must go in the square.
+3. Together they hold 113 factors of 2. Every row needs the same amount, so the total must be a multiple of 9. **It isn't.**
+
+The other sizes work the same way, except that a few numbers can be left out, and no choice of which ones makes every total come out right.
+
+| size | largest number tried | usable | left out | checked by |
+|:--|--:|--:|--:|:--|
+| 8 × 8 | 116 | 67 | 3 | [short program](../../verify/maxnumber.py), two solvers |
+| 9 × 9 | 152 | 81 | 0 | by hand, above |
+| 10 × 10 | 189 | 104 | 4 | short program, two solvers |
+| 11 × 11 | 230 | 129 | 8 | two solvers |
+| 12 × 12 | 275 | 148 | 4 | short program, two solvers |
+| 13 × 13 | 349 | 186 | 17 | [two solvers](../../tools/magic_limit.py) |
+| 14 × 14 | 405 | 208 | 12 | two solvers |
+| 15 × 15 | 464 | 243 | 18 | two solvers |
+| 16 × 16 | 539 | 285 | 29 | two solvers |
+| 17 × 17 | 626 | 317 | 28 | two solvers |
+
+Michael Quist [used divisibility in a similar way](http://www.multimagie.com/English/QuistMaxNbMMC.htm) for multiplicative magic *cubes* in 2008. We found no such argument for these squares: Boyer's site calls 117 and 153 "probably the smallest possible".
+
+The two solvers are CP-SAT and SCIP. For sizes 11 and 13 to 17 the result rests on them, because there are too many choices for the short program to list. The same test gives 45, 66 and 91 for sizes 5, 6 and 7, matching the known values.
+
+## One to check with a calculator
+
+Every line of this 10 × 10 multiplies to 97,147,128,798,720,000:
 
 ```text
-  34  110   90  133   23  116   56   65   81    4
-  55  377   72   18  238    3   70  152  115    6
-   8   21   84   13   54   50   17  120  319  437
-  49   60   69  240   76    1   99   58  170   39
- 138   12   11  290   10  119   78  105  114   24
-  87  102   95  207   26   22   45   28   32   35
- 156  161    5   30  132   80   57    9   14  493
-  27   19  203   68   25  189   40   46   52   44
- 100   36  221    2  174  171   92   33    7  140
-  38   20   16   77   42 1196   29   51   15  135
+437  45   6 120 110  21  17  10 156 112
+175  44  54 138  15  52  76  85   8  42
+ 30 119  64 133  92 135 104  11   9  25
+ 14  65  12 204   3   4  90 368 525 209
+160  16  95   1 105 102  66  63 345  26
+ 22  56  91  72 285  75  23  80   2 153
+ 24  19  68 130  84  40  27  70  55  69
+ 51 225  35  33  32 161  20  13 114  48
+ 39  46 165   7  34  38 200 108  28  60
+ 18  36 115 100  78  88  49  57 136   5
 ```
 
-You can check it with a calculator: multiply any row, column or diagonal.
+**How sure we are.** The squares are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site, and we found no newer claim in the OEIS or on GitHub on 31 Dec 2026. The squares have not been sent to Boyer.
 
-**How sure we are.** The square is right: that takes seconds to verify. "Smallest known" means we found nothing smaller on Boyer's site, in the OEIS or on GitHub on 31 Dec 2026. It has not been sent to Boyer.
-
-**It is probably not the smallest possible.** Luke Pebody [suspects](http://www.multimagie.com/English/Multiplicative10_.htm) that 43,716,207,959,424,000 can be reached, but we know of nobody who has built that square.
-
-## Check it
+## Check them
 
 ```sh
-python verify/multmagic.py results/multiplicative-magic/n10-140863336758144000.txt
+python verify/multmagic.py results/multiplicative-magic/*.txt
+python verify/maxnumber.py 10 189     # no 10 × 10 stays at 189 or below
+python tools/magic_limit.py 16 539    # needs OR-tools
 ```
 
-## How it was found
+## How they were found
 
-1. **Pick a product.** [`tools/magic_products.py`](../../tools/magic_products.py) lists products with enough small divisors to fill the grid, and how much wiggle room each one leaves.
+1. **Pick a target.** [`tools/magic_score.py`](../../tools/magic_score.py) estimates how many squares a product should have. It treats the lines as independent, so it is a guide and not a proof.
 2. **Fill the grid.** [`src/bin/multmagic.rs`](../../src/bin/multmagic.rs) starts from random divisors, then swaps and replaces them until every line has the right number of 2s, 3s, 5s and so on. It accepts some bad moves early and fewer as it cools.
-3. **Aim lower** and repeat. The first record took 14 seconds. Lower products leave less room and take longer.
+3. **Aim lower** and repeat.
 
 ```sh
-python tools/magic_products.py 10 1.37e17 1.42e17
-cargo run --release --bin multmagic -- --n 10 --exponents 10,6,3,2,1,1,1,1,1,1,0 --time 600
+python tools/magic_score.py max 10 190
+cargo run --release --bin multmagic -- --n 10 --exponents 14,8,4,2,1,1,1,1 --max-number 190 --time 60
 ```
 
-Most runs miss by one or two prime factors, so expect to try several `--rng` values.
+The tool needs NumPy. Many runs miss by one or two prime factors, so expect to try several `--rng` values.
