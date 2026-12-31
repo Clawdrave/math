@@ -67,7 +67,9 @@ Each row holds at most two points, so *2n* is the ceiling. Dudeney posed the 8 �
 | 322 | 560 | **568** | +8 | | 447 | 772 | **776** | +4 | | 597 | 1016 | **1020** | +4 |
 | 325 | 560 | **572** | +12 | | 450 | 776 | **780** | +4 | | 600 | 1020 | **1024** | +4 |
 
-These are the best boards **we know of**, not proof that more points are impossible. They have not been submitted.
+These are the best boards **we know of**, not proof that more points are impossible.
+
+**Accepted into the catalogue on 31 Dec 2026:** [275 × 275 with 488](https://github.com/ThomasPrellberg/ntil/issues/701), [310 × 310 with 548](https://github.com/ThomasPrellberg/ntil/issues/702), [322 × 322 with 568](https://github.com/ThomasPrellberg/ntil/issues/703), [344 × 344 with 604](https://github.com/ThomasPrellberg/ntil/issues/704), [370 × 370 with 648](https://github.com/ThomasPrellberg/ntil/issues/705), [377 × 377 with 660](https://github.com/ThomasPrellberg/ntil/issues/706). Its bot checks every board itself. The other 132 have not been submitted.
 
 ## State of play (checked 31 Dec 2026)
 

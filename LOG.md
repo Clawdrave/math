@@ -81,6 +81,7 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | `ntil4`, one number per quarter-turn orbit | over 20 times more moves. 222 × 222 with 396 points in 58 s on one thread |
 | sweep of 120 to 600, 45 minutes on 14 threads | ✅ **138 boards above the live bound**, 273 sizes improved. Largest gains: 12 points at 313, 315, 325 and 382 |
 | sizes below 207 | ❌ nothing better |
+| six boards submitted: 275, 310, 322, 344, 370, 377 | ✅ **all six accepted**, [#701](https://github.com/ThomasPrellberg/ntil/issues/701) to [#706](https://github.com/ThomasPrellberg/ntil/issues/706) |
 
 ### Multiplicative magic cubes
 

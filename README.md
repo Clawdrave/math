@@ -16,7 +16,8 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | problem | cell | record before us | ours | status |
 |:--|:--|--:|--:|:--|
 | [No three in line](problems/no-three-in-line) | 313 × 313 grid | 540 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=313), 31 Dec 2026) | **552** | ✅ verified · [board](results/ntil/n313-k552-rot4.rle) · not yet submitted |
-| [No three in line](problems/no-three-in-line) | 137 more grids, 207 to 600 | [full table](problems/no-three-in-line#results) | **all larger** | ✅ verified · [boards](results/ntil) · not yet submitted |
+| [No three in line](problems/no-three-in-line) | 275 × 275 grid | 478 points (catalogue, 31 Dec 2026) | **488** | 🏆 [accepted](https://github.com/ThomasPrellberg/ntil/issues/701) into [the catalogue](https://thomasprellberg.github.io/ntil/#n=275), with [five more](problems/no-three-in-line#results) |
+| [No three in line](problems/no-three-in-line) | 131 more grids, 207 to 600 | [full table](problems/no-three-in-line#results) | **all larger** | ✅ verified · [boards](results/ntil) · not yet submitted |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
