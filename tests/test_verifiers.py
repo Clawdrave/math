@@ -104,6 +104,15 @@ class MultiplicativeCubes(unittest.TestCase):
             self.assertEqual(found, tuple(map(int, re.match(r"n(\d+)-max(\d+)-(\d+)$", f.stem).groups())))
 
 
+class NtilBounds(unittest.TestCase):
+    def test_smaller_boards_count_for_larger_grids(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import ntil_sweep
+
+        best = ntil_sweep.bounds([[98, 196, 98, 0], [105, 200, 106, 1], [106, 204, 106, 0]])
+        self.assertEqual([best[n]["k"] for n in (98, 99, 104, 105, 106, 107)], [196, 196, 196, 200, 204, 204])
+
+
 class LargestNumber(unittest.TestCase):
     def test_limits(self):
         # 45, 66 and 91 are the known smallest values for 5, 6 and 7

@@ -10,6 +10,8 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 
 ### No three in line
 
+**Correction, 31 Dec 2026.** None of the four boards found here was a record: better boards on smaller grids already counted for these sizes. "Record" in this table only means the best board made for exactly that size.
+
 | run | result |
 |---|---|
 | n = 40, 52, 64 at *2n*, first version (tabu, forced moves), 90 s, 15 threads | missed by 8 / 20 / 32 triples: far too noisy |
@@ -68,6 +70,17 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | divisibility test on the largest number, sizes 5 to 17 | ✅ exact limits for 8 to 17. It gives the known 45, 66, 91 for 5 to 7 |
 | squares at those limits | built (8 × 8: 117, 9 × 9: 153, 10 × 10: 190, 11 × 11: 231, 12 × 12: 276, 13 × 13: 350, 14 × 14: 406, 16 × 16: 540, 17 × 17: 627). 15 × 15 not built by us, Boyer's site has one |
 | Pebody's 43,716,207,959,424,000, 40 s | ❌ missed by a cost of 11.75. A single wrong factor of 2 costs 1 or 2 |
+
+### No three in line, second try
+
+| run | result |
+|---|---|
+| our four boards from day one (104, 120, 184, 198) | ❌ **never records**, removed. The catalogue's bot closed [all](https://github.com/ThomasPrellberg/ntil/issues/691) [four](https://github.com/ThomasPrellberg/ntil/issues/692) [of](https://github.com/ThomasPrellberg/ntil/issues/693) [them](https://github.com/ThomasPrellberg/ntil/issues/694) with "No improvement over the existing bound". A board also counts for every larger grid, and we had only compared boards of exactly the same size. Lesson: use the record keeper's own rule |
+| bounds recomputed with the catalogue's rule | matches its published table on 1,206 of 1,211 sizes. The other 5 had changed since our copy |
+| old engine on seven soft sizes, 90 s | ❌ closest had 4 triples |
+| `ntil4`, one number per quarter-turn orbit | over 20 times more moves. 222 × 222 with 396 points in 58 s on one thread |
+| sweep of 120 to 600, 45 minutes on 14 threads | ✅ **138 boards above the live bound**, 273 sizes improved. Largest gains: 12 points at 313, 315, 325 and 382 |
+| sizes below 207 | ❌ nothing better |
 
 ### Multiplicative magic cubes
 

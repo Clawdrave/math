@@ -15,10 +15,8 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 
 | problem | cell | record before us | ours | status |
 |:--|:--|--:|--:|:--|
-| [No three in line](problems/no-three-in-line) | 104 × 104 grid | 188 points ([kiro_conic](https://thomasprellberg.github.io/ntil/#n=104), Oct 2026) | **192** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/691), awaiting the bot |
-| [No three in line](problems/no-three-in-line) | 184 × 184 grid | 328 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=184), Oct 2026) | **332** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/693), awaiting the bot |
-| [No three in line](problems/no-three-in-line) | 120 × 120 grid | 218 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=120), Dec 2026) | **220** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/692), awaiting the bot |
-| [No three in line](problems/no-three-in-line) | 198 × 198 grid | 355 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=198), Dec 2026) | **356** | ✅ verified · [certificate](results/ntil) · [submitted](https://github.com/ThomasPrellberg/ntil/issues/694), awaiting the bot |
+| [No three in line](problems/no-three-in-line) | 313 × 313 grid | 540 points ([catalogue](https://thomasprellberg.github.io/ntil/#n=313), 31 Dec 2026) | **552** | ✅ verified · [board](results/ntil/n313-k552-rot4.rle) · not yet submitted |
+| [No three in line](problems/no-three-in-line) | 137 more grids, 207 to 600 | [full table](problems/no-three-in-line#results) | **all larger** | ✅ verified · [boards](results/ntil) · not yet submitted |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
@@ -35,9 +33,9 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="problems/no-three-in-line"><img src="assets/ntil-104-192.svg" alt="no three in line"></a>
+<a href="problems/no-three-in-line"><img src="assets/ntil-221-396.svg" alt="no three in line"></a>
 <h3><a href="problems/no-three-in-line">No three in line</a></h3>
-Points on a grid with no three collinear. <i>2n</i> is reached up to 90 × 90, but bigger grids lag behind their neighbours. <b>The best odds of a real record.</b>
+Points on a grid with no three collinear. <i>2n</i> is reached up to 90 × 90, and bigger grids are a busy race. A faster search gave us <b>138 new best boards</b>.
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/constant-weight-codes">Constant-weight codes</a></h3>
@@ -92,11 +90,11 @@ The checkers in [`verify/`](verify) share no code with the engines, and CI re-ch
 ## Quick start
 
 ```sh
-cargo build --release                      # seven engines, no dependencies
+cargo build --release                      # eight engines, no dependencies
 python -m unittest discover -s tests       # checkers + every committed certificate
 
-python tools/ntil_sweep.py --list          # softest grid records, live
-./target/release/ntil --n 140 --k 256      # go after one
+python tools/ntil_sweep.py --list          # softest grid bounds, live
+./target/release/ntil4 --n 222 --k 396     # go after one
 
 ./target/release/cover --n 96 --k 60       # shrink a dominating set
 python tools/cover_table.py                # ours against every published bound
@@ -120,7 +118,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ## Layout
 
 ```text
-src/bin/      ntil · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
+src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
 verify/       ntil · cover · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan

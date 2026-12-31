@@ -1,9 +1,10 @@
-"""Finds the weakest no-three-in-line records and attacks them.
+"""Finds the weakest no-three-in-line bounds and attacks them.
 
-Reads Thomas Prellberg's live catalogue, scores each grid size by how
-far its record trails its neighbours (a record far below n-2 and n+2
-usually just has not been worked on), then runs the Rust search on the
-softest ones, one after another, aiming a few points above the record.
+Reads the bounds Thomas Prellberg's live catalogue publishes. They already
+count padding (a board also fits on every larger grid) and corner crops of
+larger boards, so beating one is a real improvement. Scores each grid size
+by how far its bound trails its neighbours, then runs the Rust search on the
+softest ones, one after another, aiming a few points above the bound.
 
     python tools/ntil_sweep.py --list                 # show targets only
     python tools/ntil_sweep.py --top 8 --minutes 6    # hunt
@@ -28,11 +29,16 @@ def records() -> dict[int, dict]:
     req = urllib.request.Request(CATALOGUE, headers={"User-Agent": "math-ntil-sweep"})
     with urllib.request.urlopen(req, timeout=60) as r:
         data = json.load(r)
+    return bounds(data["lookup"])
+
+
+def bounds(lookup: list[list[int]], top: int = 2000) -> dict[int, dict]:
+    """Bound for every grid up to `top`. A lookup row (size, points, ...) holds until the next one."""
     best: dict[int, dict] = {}
-    for rec in data["records"]:
-        n = rec["n"]
-        if n not in best or rec["k"] > best[n]["k"]:
-            best[n] = rec
+    rows = sorted(lookup)
+    for (n, k, *_), after in zip(rows, rows[1:] + [[top + 1]]):
+        for m in range(n, min(after[0], top + 1)):
+            best[m] = {"n": m, "k": k}
     return best
 
 
@@ -46,7 +52,7 @@ def ours() -> dict[int, int]:
 
 
 def softness(best: dict[int, dict], lo: int, hi: int) -> list[tuple[int, int, int, int]]:
-    """(score, n, record, neighbour median defect) for lo <= n <= hi."""
+    """(score, n, bound, neighbour median defect) for lo <= n <= hi."""
     out = []
     for n in range(lo, hi + 1):
         if n not in best:
@@ -62,7 +68,7 @@ def softness(best: dict[int, dict], lo: int, hi: int) -> list[tuple[int, int, in
 
 def binary() -> Path:
     target = os.environ.get("CARGO_TARGET_DIR", str(ROOT / "target"))
-    exe = Path(target) / "release" / ("ntil.exe" if os.name == "nt" else "ntil")
+    exe = Path(target) / "release" / ("ntil4.exe" if os.name == "nt" else "ntil4")
     if not exe.exists():
         sys.exit(f"build first: cargo build --release  (looked for {exe})")
     return exe
@@ -81,11 +87,11 @@ def main() -> int:
     best = records()
     mine = ours()
     targets = softness(best, args.lo, args.hi)[: args.top]
-    print(f"{'n':>4} {'record':>7} {'defect':>7} {'nearby':>7}  next try")
+    print(f"{'n':>4} {'bound':>7} {'defect':>7} {'nearby':>7}  next try")
     plan = []
     for score, n, k, typical in targets:
         start = max(k, mine.get(n, 0))
-        step = 4 if n % 2 == 0 else 2  # rot4 needs k % 4 == 0, rot2 k % 2 == 0
+        step = 4  # quarter-turn boards have a multiple of 4 points
         goal = start + step - (start % step)
         plan.append((n, goal))
         print(f"{n:>4} {k:>7} {2 * n - k:>7} {typical:>7}  k = {goal}")
