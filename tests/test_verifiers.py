@@ -7,6 +7,7 @@ have committed. Run from the repository root:
 from __future__ import annotations
 
 import json
+import random
 import re
 import sys
 import unittest
@@ -20,6 +21,7 @@ import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
+import lattices  # noqa: E402
 import magiccube  # noqa: E402
 import maxnumber  # noqa: E402
 import multmagic  # noqa: E402
@@ -228,6 +230,21 @@ class CommittedResults(unittest.TestCase):
                 n, k = (int(p[1:]) for p in f.name.split("-")[:2])
                 report = cover.check(f, False, n, k)
                 self.assertTrue(report["valid"], report["problems"])
+
+    def test_lattices_give_fewer_than_n_points(self):
+        rows = lattices.rows()
+        top = max(r[1] for r in rows)
+        best = lattices.bounds(top)
+        self.assertEqual([n for n in range(16, top + 1) if best[n] >= n], [])
+        rng = random.Random(2)
+        for row in rows:
+            with self.subTest(row=row):
+                self.assertIsNone(lattices.check_row(row, 20, rng))
+
+    def test_lattice_checker_notices_a_corner_that_is_too_small(self):
+        rng = random.Random(3)
+        self.assertIsNone(lattices.check_row((300, 300, 13, 23, 47), 400, rng))
+        self.assertIsNotNone(lattices.check_row((300, 300, 13, 23, 0), 20000, rng))
 
     def test_difference_set_results(self):
         rows = json.loads((ROOT / "results" / "difference-sets" / "ruled-out.json").read_text())

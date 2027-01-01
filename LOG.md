@@ -35,6 +35,16 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### A theorem for dominating sets (31 Dec 2026)
+
+| run | result |
+|---|---|
+| looked for a pattern in our own sets | the 97 grid set is a 9 × 9 lattice with its middle missing |
+| lattices with spacing *m*, exact count of missed cells | the misses sit in the four corners when *m* is prime. Spacings like 256 ❌ leave huge holes |
+| proof that the corners are small | ✅ *D(n)* ≤ 64 *n*<sup>2/3</sup>, against 1100 published |
+| Lean | ✅ accepted, given Schoenfeld's 1976 theorem. 240 with nothing assumed |
+| fewer than *n* points for every *n* from 16 | ✅ 593 lattices and our sets up to 26,207, the proof after that. The first saved list ❌ had gaps because we filtered it too hard. The new checker caught it |
+
 ### No four on a circle, second try (31 Dec 2026)
 
 | run | result |

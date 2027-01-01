@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (The one exception, [difference sets](problems/difference-sets), is short.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are two exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md) one is checked by Lean.)
 
 ## Scoreboard
 
@@ -21,6 +21,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
 | [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · not yet submitted |
+| [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
 | [Multiplicative magic cubes](problems/multiplicative-cubes) | 10 × 10 × 10, smallest largest number | 511,270 ([Boyer's table](http://www.multimagie.com/English/MultiplicCubes.htm), 2017) | **43,680** | ✅ verified · [sizes 6 and 7 too](problems/multiplicative-cubes) · not yet submitted |
@@ -39,7 +40,7 @@ Points on a grid with no three collinear. <i>2n</i> is reached up to 90 × 90, a
 <td width="33%" valign="top">
 <a href="problems/dominating-sets"><img src="assets/dominating.svg" alt="dominating set"></a>
 <h3><a href="problems/dominating-sets">Dominating sets</a></h3>
-As few points as possible whose lines sweep the whole grid. Published bounds were far from tight. <b>Our biggest margins so far.</b>
+As few points as possible whose lines sweep the whole grid. Published bounds were far from tight, and we <b>proved a new one for every grid size</b>.
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/difference-sets">Difference sets</a></h3>
@@ -85,6 +86,7 @@ python tools/ntil_sweep.py --list          # softest grid bounds, live
 
 ./target/release/cover --n 96 --k 60       # shrink a dominating set
 python tools/cover_table.py                # ours against every published bound
+python verify/lattices.py                  # fewer than n points, n = 16 to 26,207
 
 python verify/diffset.py                   # re-prove the impossible difference sets
 python verify/diffset_orbits.py            # and round two
@@ -102,7 +104,8 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ```text
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
-verify/       ntil · cover · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magiccube (.py)   independent checkers
+lean/         the dominating set theorem, for the Lean proof checker
+verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
 results/      certificates (each one re-checked by CI)

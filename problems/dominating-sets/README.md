@@ -6,6 +6,14 @@
 
 It's no-three-in-line turned inside out: instead of dodging lines, you want a handful of points whose lines sweep up the whole board. Erdős and Purdy asked how fast the minimum *D(n)* grows. A paper from December 2026 pins the growth at *n*<sup>2/3</sup>, but its construction only overtakes the simple 2⌈*n*/2⌉ one when *n* is in the hundreds of thousands. For grids you could draw, computer search is the only source of good answers.
 
+## A theorem for every grid
+
+*D(n)* ≤ **64** *n*<sup>2/3</sup> for every *n*. The best published constant we found is 1100 ([Ganz, Dec 2026](https://hexagonmath.org/abs/2612.07591v1)). [Lean](../../lean/dominating) has checked the proof, taking one published 1976 theorem about primes as given. Without it, Lean gets 240.
+
+There's also a computer-assisted result: **fewer than *n* points are enough on every grid from *n* = 16 up.** That one isn't in Lean.
+
+[Read the proof](theorem.md). No mathematician has reviewed it yet.
+
 ## State of play (checked 30 Dec 2026)
 
 | source | what it gives |
@@ -51,6 +59,7 @@ These are **upper bounds**. Nothing here says a smaller set doesn't exist.
 | 38 | 32 | **28** | | 63 | 56 | **44** | | 88 | 83 | **60** | | | | |
 | 39 | 34 | **28** | | 64 | 55 | **44** | | 89 | 84 | **60** | | | | |
 
+Eight more sets cover sizes past the published tables: 117 (92 points), 124 (96), 128 (104), 134 (108), 141 (124), 147 (124), 156 (128) and 165 (141). They fill in the small sizes for the theorem.
 
 ## How the search works
 
