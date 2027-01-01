@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,float,xcolor}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{po}{HTML}{D95B00}\definecolor{pb}{HTML}{0B6FC4}
+\newtheorem{theorem}{Theorem}
+\newcommand{\vv}[1]{\mathbf{#1}}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#1\textwidth]{figures/#2.pdf}\caption{#3}\label{fig:#2}\end{figure}}
+\title{\textbf{Why the cube flies}\\[4pt]\large The mathematics and physics of moving portals}
+\author{Clawdrave}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A portal on a piston drops onto a cube that is sitting still. The other portal is fixed to a ramp. Does the cube plop out with no speed (answer~A), or fly out at the speed of the piston (answer~B)? We show that the answer is B if portals do what they appear to do, which is to join two places seamlessly. The shortest reason is about shape: a solid cube that came out with no speed would have no thickness. We give the general rule for moving portals, explain why a hula hoop behaves differently, follow the energy, work out what happens when the piston stops halfway, and give the version for speeds near that of light. None of the physics is new. The aim is to put the whole argument in one place, with its assumptions in the open.
+\end{abstract}
+
+\section{The question}
+
+\fig{0.72}{setup}{The setup. The orange portal moves down at speed $v$, the cube is at rest, and the blue portal is fixed.}
+
+\noindent The two popular answers are:
+\begin{itemize}
+\item[\textbf{\color{po}A}] \textbf{Plop.} The cube was not moving and nothing pushed it, so it comes out with no speed.
+\item[\textbf{\color{pb}B}] \textbf{Whoosh.} The cube comes out of blue as fast as orange came down on it.
+\end{itemize}
+
+\noindent Portals are fictional, so we have to say what they are. We use one main assumption.
+
+\begin{quote}
+\textbf{Seamless portals.} The two portals are two sides of one opening. Something passing through keeps its shape, and nothing measured right at the opening can tell where orange ends and blue begins.
+\end{quote}
+
+\noindent This is how portals look in the games: you can see through them, put an arm through, and stand half in and half out. We also take the portals to be flat and rigid, and ignore gravity while the cube is passing through.
+
+\section{The short argument: a cube has thickness}
+
+Let the cube have height $h$. Orange sweeps over it at speed $v$, so it takes a time $h/v$ from the top of the cube going in to the bottom going in. Seamless means that what goes into orange comes out of blue at the same moment. So the cube also takes a time $h/v$ to come out.
+
+Let $w$ be the speed at which each piece leaves blue. When the bottom comes out, the top has been travelling for a time $h/v$, so it is $w\,h/v$ in front of the portal. That distance is the height of the cube after the trip:
+\begin{equation}\label{eq:shape}
+h_{\text{after}}=\frac{w}{v}\,h .
+\end{equation}
+A cube that keeps its shape has $h_{\text{after}}=h$, and therefore $w=v$. That is answer~B. Answer~A is $w=0$, which gives $h_{\text{after}}=0$: the whole cube is left in a flat sheet on the surface of the portal.
+
+\fig{0.9}{shape}{The blue portal as the cube comes out. Under A, every new slice lands in the same place as the last one. The sheet is drawn slightly thick so that it can be seen.}
+
+This argument uses no forces, no energy and no relativity. It only says that the front of the cube has to get out of the way of the rest.
+
+\paragraph{What if the portal insists?} Suppose the portal does reset each slice to zero speed as it comes out. In a simulation with a stiff, springy cube resting on its pedestal, the cube still flew out, at between $0.94v$ and $1.01v$ depending on how finely it was divided. The slices that are still arriving push the front away. To get A, the cube must be crushed, or must be moved all at once. Moving it all at once is a teleporter, not a portal.
+
+\section{The same event from two cameras}
+
+\fig{0.95}{cameras}{One event filmed by a camera in the room (top) and by a camera at the portals (bottom). In the bottom row the two sides of the opening are drawn together. Blue is tilted, so the portal camera sees gravity pull the cube a little to one side after it leaves.}
+
+\noindent The portal camera sees nothing strange. A cube comes up to an opening at speed $v$, goes through, and carries on at speed $v$. Under answer~A, this camera would see a moving cube stop dead in an empty opening.
+
+\begin{theorem}[Moving portals, everyday speeds]\label{thm:main}
+Let orange have velocity $\vv V_{\!o}$ and blue have velocity $\vv V_{\!b}$, both constant. Let $R$ be the rotation that carries directions at orange to the matching directions at blue. If the portals are seamless, then an object that goes in with velocity $\vv u$ comes out with velocity
+\begin{equation}\label{eq:rule}
+\vv u'=\vv V_{\!b}+R\,(\vv u-\vv V_{\!o}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take a small piece of the object that crosses at time $0$, and describe positions from the moving portals. Just before crossing, the piece is at $(\vv u-\vv V_{\!o})t$ from its crossing point on orange, with $t<0$. Just after, it is at $(\vv u'-\vv V_{\!b})t$ from the matching point on blue, with $t>0$. Viewed through the opening, the first path is $R(\vv u-\vv V_{\!o})t$. If the two velocities were different, the path would have a kink exactly at the opening. An instrument there would detect a sudden change of velocity, and so would detect the seam. Therefore $\vv u'-\vv V_{\!b}=R(\vv u-\vv V_{\!o})$.
+\end{proof}
+
+For the piston, $\vv u=0$ and $\vv V_{\!b}=0$. The cube leaves with velocity $-R\vv V_{\!o}$, which has size $v$ and points straight out of blue. In words: \emph{speed relative to the portal is what is kept.}
+
+\section{The hula hoop, and a common mistake about relativity}
+
+The best argument for A is this one. Drop a hula hoop over a cube and the cube does not fly away. A portal is just a hoop, so why should it be different?
+
+\fig{0.9}{hoop}{A hoop is a pair of portals that move together.}
+
+\noindent The hoop obeys the same rule. Its way in and its way out are the two faces of one hoop, so $\vv V_{\!b}=\vv V_{\!o}$ and $R$ does nothing. Formula~\eqref{eq:rule} gives $\vv u'=\vv u$, and the cube stays at rest. The cube does leave the far side of the hoop at speed $v$, but that side is itself moving away at speed $v$. With the piston, the way out is bolted to the floor, so there is nothing to cancel.
+
+This also corrects an argument that is often given for B: ``motion is relative, so a portal hitting a cube is the same as a cube hitting a portal.'' That is not quite enough. If we ride along with orange, then the cube moves, but \emph{so does blue}. Relativity alone does not say that the piston experiment and the thrown-cube experiment are the same. The hoop shows that the motion of the exit matters. What settles the question is relativity together with seamlessness, which is formula~\eqref{eq:rule}.
+
+Rule~A has its own trouble with relativity. ``The cube keeps the speed it had'' means that its speed relative to \emph{the room} is kept and turned to face out of blue, so $\vv u'=R\vv u$. Now watch from a train moving with velocity $\vv w$. The cube goes in with velocity $-\vv w$, so it should come out with velocity $-R\vv w$ as seen from the train, which is $\vv w-R\vv w$ as seen from the room. That is not zero when the portals face different ways. Two observers using the same rule predict different things for the same cube. Formula~\eqref{eq:rule} gives every observer the same answer.
+
+\section{``But nothing pushed it''}
+
+That is true, and it is the best part of answer~A. The cube feels no push from the portal. A phone taped to it would record no jolt as it crossed. Being at rest and moving steadily feel the same, and the portal joins a place where ``at rest'' means one thing to a place where it means another. The speed of the cube changes in the way that your speed changes when you start measuring it from a passing train. The difference is that here the two measurements are made in the same room.
+
+So where does the energy come from? For ordinary objects, energy and momentum are conserved because one set of rules covers the whole room. A pair of portals in relative motion spoils that: no single frame of reference covers both sides of the opening. There is still a consistent way to do the accounts, if we treat the portals as the two mouths of a wormhole~\cite{MT}. Each mouth then has a mass, a mouth gains what goes into it, and a mouth loses what comes out.
+
+Take a cube of mass $m$, at speeds far below that of light.
+\begin{itemize}
+\item Orange takes in a mass $m$ that was at rest. To keep orange moving at $v$, the motor must supply momentum $mv$. It supplies it while moving at speed $v$, so it does work $mv\cdot v=mv^2$.
+\item Half of that, $\frac12mv^2$, is the energy of motion of the mass that now rides with orange.
+\item The other half, $\frac12mv^2$, is carried off by the cube from blue. Blue recoils with momentum $mv$, and the ramp holds it in place.
+\end{itemize}
+Nothing is free. The motor feels the cube, even though the cube does not feel the motor.
+
+\fig{0.85}{energy}{The energy account when the portals are treated as wormhole mouths.}
+
+\section{What if the piston stops halfway?}
+
+This is a good test, because the pieces disagree. Suppose that orange stops suddenly when a fraction $f$ of the cube is through. That part is leaving blue at speed $v$. The rest is at rest, and orange is now at rest too. So one cube has two speeds, and it gets a real tug.
+
+Both portals are now still and we are leaving gravity out, so ordinary conservation of momentum applies. The cube ends with a single speed,
+\begin{equation}\label{eq:stop}
+m\,v_{\text{end}}=(fm)\,v+(1-f)m\cdot0
+\quad\Longrightarrow\quad v_{\text{end}}=f\,v ,
+\end{equation}
+and an energy $\frac12mf(1-f)v^2$ goes into stretching, shaking and heating it. If that is more than the cube can take, it tears.
+
+\fig{0.8}{stop}{Formula~\eqref{eq:stop} and a simulation of a springy cube. In the simulation the speed comes from the springs, and \eqref{eq:stop} is not put in.}
+
+So the speed does not appear all at once. It builds up slice by slice, as the cube goes through. This answers the worry that merely being covered by a portal should not launch anything: if the piston stops just after touching the cube, then $f$ is almost $0$ and almost nothing happens.
+
+\section{Near the speed of light}
+
+Write $c$ for the speed of light and $\gamma=1/\sqrt{1-v^2/c^2}$. Moving clocks run slow, so a clock on orange falls behind a clock on blue. Seamless now has to include time: the two sides of the opening agree on what the clock \emph{at the opening} says.
+
+\fig{0.86}{spacetime}{Time runs upwards and $v=0.6c$. Each numbered tick on orange is the same event as that tick on blue. Orange's ticks are further apart because its clock runs slow.}
+
+\begin{theorem}[Moving portals, any speed]\label{thm:rel}
+Let the portals be flat and move at constant velocity in empty space, let them be joined so that distances along them and time on their own clocks agree, and let the joint be seamless. Then an object at rest in front of orange leaves blue at speed $v$, measured by an observer at rest with blue.
+\end{theorem}
+\begin{proof}
+In spacetime, each portal sweeps out a flat sheet, and the joint identifies the two sheets without changing distances or times along them. Such a map between sheets extends in exactly one way to a symmetry of spacetime, a Lorentz transformation with a shift, that takes the space in front of orange to the space behind blue. Seamless means that free motion carries on as a straight line under this symmetry. The symmetry takes an observer at rest with orange to an observer at rest with blue. So the velocity measured by the first before crossing equals, up to the rotation, the velocity measured by the second afterwards. The first measures $v$.
+\end{proof}
+
+The argument about shape still works. Measured at the portals, the cube is contracted to $h/\gamma$ and takes a time $h/(\gamma v)$ to cross. It comes out with length $v\cdot h/(\gamma v)=h/\gamma$, which is the right length for a cube moving at speed $v$.
+
+\paragraph{The strange part.} After orange has been moving for a time $T$, its clock is behind by $T(1-1/\gamma)$. If the clocks agreed at the start, going into orange takes you back in time by that amount. For a piston at $5$ metres per second running for one second, it is about $1.4\times10^{-16}$ seconds. But if orange flies towards blue from a distance $d$, then at the time
+\[
+T=\frac{d/c}{(1-1/\gamma)+v/c}
+\]
+the gap between the portals is exactly as long as light can cross in the time you go back. Soon after that, something fast enough could come out of blue and reach orange before it went in. This always happens before the portals collide. It is the wormhole time machine of Morris, Thorne and Yurtsever~\cite{MTY}. So the people who say that moving portals break physics have a point. What breaks is the ordinary order of cause and effect, and not the speed of the cube.
+
+\section{The arguments, one by one}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+\textbf{What people say} & \textbf{What we find}\\
+\midrule
+``Portals don't push things.'' & True. The cube feels nothing. It flies anyway, because speed is kept relative to the portal.\\
+``It's just a window or a hula hoop.'' & A hoop's two sides move together. These portals do not.\\
+``The cube can't gain energy from nothing.'' & It doesn't have to. In the wormhole account, the piston's motor pays.\\
+``Motion is relative, so it must be B.'' & The right answer, but a step is missing: the motion of blue matters too.\\
+``Stop the piston halfway and B makes no sense.'' & It leaves at $f v$, after a real tug.\\
+``Portals can't be on moving surfaces in the game.'' & That is a rule of the game. It says the question is not asked there, and it does not answer it.\\
+``Portals break physics, so neither is right.'' & Moving portals do allow time travel. But once portals are seamless, B follows and A does not.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What this does and does not show}
+
+We have not shown that portals can exist. The result is of the form ``if portals are seamless, then B''. Someone who wants A can have it by giving up seamlessness, and the price is then a crushed cube or a teleporter. We also left out gravity. Portals that join a high place to a low place raise a separate problem about free energy, and it needs gravity itself to pass through the opening.
+
+The simulation and the numerical checks are in \texttt{check.py}, next to this paper at \url{https://github.com/Clawdrave/math}.
+
+\begin{thebibliography}{9}
+\bibitem{MT} M.~S.~Morris and K.~S.~Thorne, Wormholes in spacetime and their use for interstellar travel: a tool for teaching general relativity, \emph{American Journal of Physics} \textbf{56} (1988), 395--412.
+\bibitem{MTY} M.~S.~Morris, K.~S.~Thorne and U.~Yurtsever, Wormholes, time machines, and the weak energy condition, \emph{Physical Review Letters} \textbf{61} (1988), 1446--1449.
+\end{thebibliography}
+\end{document}

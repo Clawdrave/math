@@ -66,6 +66,12 @@ Points on a grid with no four on one circle or one line. A graphics card search 
 </tr>
 </table>
 
+## Explainers
+
+<p align="center"><a href="papers/moving-portals"><img src="papers/moving-portals/figures/portals.gif" width="640" alt="a piston drops a portal onto a cube, seen from two cameras"></a></p>
+
+**[Why the cube flies](papers/moving-portals)**: the maths and physics of moving portals, for the "plop or whoosh?" debate. With a [paper](papers/moving-portals/moving-portals.pdf), and a simulation you can run. Nothing here is new physics.
+
 ## How a result is made
 
 ```text
@@ -107,6 +113,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ```text
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube · cubewalk (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
+papers/       write-ups and explainers
 lean/         the dominating set theorem and the magic square limits, for the Lean proof checker
 verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
