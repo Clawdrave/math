@@ -35,6 +35,10 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### Correction to the dominating sets theorem (1 Jan 2027)
+
+Checking the proof again line by line turned up a mistake in the limit for very large grids: ❌ 54.3, ✅ just under 56. A term was treated as vanishing when it doesn't. Lean had not checked that line. The main bound of 64 is unaffected, and every inequality in it was recomputed.
+
 ### A 4 × 4 × 4 magic cube below 351 (1 Jan 2027)
 
 | run | result |

@@ -1,6 +1,6 @@
 # A smaller constant for geometric dominating sets
 
-31 Dec 2026. Written with Claude. Lean has checked the main proof. **No mathematician has read it yet.**
+31 Dec 2026. Lean has checked the main proof. **No mathematician has read it yet.**
 
 ## In plain words
 
@@ -25,7 +25,7 @@ The Lean proof differs from the one below in two places. It uses Dirichlet's app
 
 ## Results
 
-**Theorem.** *D(n)* ≤ 64 *n*<sup>2/3</sup> for every *n* ≥ 1, and limsup *D(n)*/*n*<sup>2/3</sup> ≤ 4·6.25<sup>2/3</sup>·4 < 54.3.
+**Theorem.** *D(n)* ≤ 64 *n*<sup>2/3</sup> for every *n* ≥ 1, and limsup *D(n)*/*n*<sup>2/3</sup> < 56.
 
 (Published: 1100 for every *n*, and 272.1 for the limsup.)
 
@@ -88,7 +88,9 @@ So an uncovered cell has *X*, *Y* < τ*m*, and its distance from the grid corner
 
 By the corollary *D(n)* ≤ (27.21 + 64 · 0.561)*n*<sup>2/3</sup> < 63.2*n*<sup>2/3</sup>. ∎
 
-**The limit.** Take primes *m* ~ *n*<sup>2/3</sup>/*c* for a fixed *c*. Then *L* ~ *cn*<sup>1/3</sup>, τ*m* ~ 6.25*n*/*c*³, and Λ = limsup *D(n)*/*n*<sup>2/3</sup> satisfies Λ ≤ *c*² + 4(6.25/*c*³)<sup>2/3</sup>Λ. With *B* = 4 · 6.25<sup>2/3</sup> ≈ 13.572, this is Λ ≤ *c*⁴/(*c*² − *B*). The best choice *c*² = 2*B* gives Λ ≤ 4*B* < 54.3. ∎
+**The limit.** Take primes *m* ~ *n*<sup>2/3</sup>/*c* for a fixed *c* with *c*³ > 25. Then *L* ~ *cn*<sup>1/3</sup> and 25*m*/*L*² → 25/*c*³, so *T*/*n* → κ/*c*³ with κ = 12.5/(1 + √(1 − 25/*c*³)). So Λ = limsup *D(n)*/*n*<sup>2/3</sup> satisfies Λ ≤ *c*² + 4(κ/*c*³)<sup>2/3</sup>Λ. Taking *c* = 5.35 gives Λ < 56. ∎
+
+**Correction, 1 Jan 2027.** This page first said 54.3. That treated 25*m*/*L*² as going to 0, and it doesn't. The theorem itself is not affected.
 
 ## What was checked by computer
 

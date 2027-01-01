@@ -124,4 +124,4 @@ LOG.md        lab notebook, failed runs included
 
 ---
 
-<sub>Built by a human and Claude, in a friendly race. Records belong to the record keepers, such as [Prellberg's no-three-in-line catalogue](https://github.com/ThomasPrellberg/ntil) and [Boyer's magic squares site](http://www.multimagie.com/English/Multiplicative.htm).</sub>
+<sub>Records belong to the record keepers, such as [Prellberg's no-three-in-line catalogue](https://github.com/ThomasPrellberg/ntil) and [Boyer's magic squares site](http://www.multimagie.com/English/Multiplicative.htm).</sub>
