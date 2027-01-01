@@ -35,6 +35,14 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### Magic square limits in Lean (31 Dec 2026)
+
+| run | result |
+|---|---|
+| looked for a reason a person could check, in place of two solvers saying "impossible" | ✅ one line of arithmetic for every size from 8 to 17. No search needed |
+| Lean | ✅ all ten lower limits, and nine exact with our squares. Nothing assumed |
+| 12 false claims, including each limit one higher | all rejected, as they should be |
+
 ### A theorem for dominating sets (31 Dec 2026)
 
 | run | result |

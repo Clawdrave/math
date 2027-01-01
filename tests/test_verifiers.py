@@ -22,6 +22,7 @@ import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
 import lattices  # noqa: E402
+import magic_limits  # noqa: E402
 import magiccube  # noqa: E402
 import maxnumber  # noqa: E402
 import multmagic  # noqa: E402
@@ -245,6 +246,15 @@ class CommittedResults(unittest.TestCase):
         rng = random.Random(3)
         self.assertIsNone(lattices.check_row((300, 300, 13, 23, 47), 400, rng))
         self.assertIsNotNone(lattices.check_row((300, 300, 13, 23, 0), 20000, rng))
+
+    def test_magic_square_limits(self):
+        for n, (limit, weight) in magic_limits.REASONS.items():
+            with self.subTest(n=n):
+                _, need, can = magic_limits.scores(n, limit, weight)
+                self.assertGreater(need, can)
+                # a square reaches the limit, so the same reason must fail one step higher
+                _, need, can = magic_limits.scores(n, limit + 1, weight)
+                self.assertLessEqual(need, can)
 
     def test_difference_set_results(self):
         rows = json.loads((ROOT / "results" / "difference-sets" / "ruled-out.json").read_text())

@@ -39,24 +39,34 @@ Take 9 × 9 and suppose no number is above 152.
 2. That leaves exactly 81 usable numbers. All 81 must go in the square.
 3. Together they hold 113 factors of 2. Every row needs the same amount, so the total must be a multiple of 9. **It isn't.**
 
-The other sizes work the same way, except that a few numbers can be left out, and no choice of which ones makes every total come out right.
+In the other sizes a few usable numbers can be left out, and that isn't enough. Take 10 × 10 and suppose no number is above 189.
 
-| size | largest number tried | usable | left out | checked by |
-|:--|--:|--:|--:|:--|
-| 8 × 8 | 116 | 67 | 3 | [short program](../../verify/maxnumber.py), two solvers |
-| 9 × 9 | 152 | 81 | 0 | by hand, above |
-| 10 × 10 | 189 | 104 | 4 | short program, two solvers |
-| 11 × 11 | 230 | 129 | 8 | two solvers |
-| 12 × 12 | 275 | 148 | 4 | short program, two solvers |
-| 13 × 13 | 349 | 186 | 17 | [two solvers](../../tools/magic_limit.py) |
-| 14 × 14 | 405 | 208 | 12 | two solvers |
-| 15 × 15 | 464 | 243 | 18 | two solvers |
-| 16 × 16 | 539 | 285 | 29 | two solvers |
-| 17 × 17 | 626 | 317 | 28 | two solvers |
+1. There are 104 usable numbers and 100 places, so exactly 4 are left out.
+2. All 104 together hold 18 factors of 11. The square's share must be a multiple of 10, so the 4 left out must hold at least 8 of them.
+3. They can't. Only 121 has two factors of 11, so any 4 numbers hold 5 at most.
+
+Every size has a reason like this. Sometimes it takes several primes at once, and some count double or more:
+
+| size | largest number tried | usable | left out | factors counted | must leave out | can leave out |
+|:--|--:|--:|--:|:--|--:|--:|
+| 8 × 8 | 116 | 67 | 3 | 3, 7, 11 | 11 | 10 |
+| 9 × 9 | 152 | 81 | 0 | 2 | 5 | 0 |
+| 10 × 10 | 189 | 104 | 4 | 11 | 8 | 5 |
+| 11 × 11 | 230 | 129 | 8 | 11 | 10 | 9 |
+| 12 × 12 | 275 | 148 | 4 | 13 | 10 | 5 |
+| 13 × 13 | 349 | 186 | 17 | 5, 7, 11, and 17, 19, 23 double | 54 | 53 |
+| 14 × 14 | 405 | 208 | 12 | 17, 19 | 18 | 15 |
+| 15 × 15 | 464 | 243 | 18 | 17, 19 | 23 | 21 |
+| 16 × 16 | 539 | 285 | 29 | [nine primes](../../verify/magic_limits.py), weighted 1 to 4 | 196 | 195 |
+| 17 × 17 | 626 | 317 | 28 | 13, 19, 23 | 40 | 38 |
+
+**[Lean](../../lean/magic) has checked all ten, with nothing assumed.** It also checks our squares, so nine of the limits are proved exact. For 15 × 15 it proves "can't go lower", and Boyer's site has the square. A [short program](../../verify/magic_limits.py) checks the table above without Lean. Two solvers, CP-SAT and SCIP, [agree](../../tools/magic_limit.py) as well.
 
 Michael Quist [used divisibility in a similar way](http://www.multimagie.com/English/QuistMaxNbMMC.htm) for multiplicative magic *cubes* in 2008. We found no such argument for these squares: Boyer's site calls 117 and 153 "probably the smallest possible".
 
-The two solvers are CP-SAT and SCIP. For sizes 11 and 13 to 17 the result rests on them, because there are too many choices for the short program to list. The same test gives 45, 66 and 91 for sizes 5, 6 and 7, matching the known values.
+The OEIS [lists 160 and 225](https://oeis.org/A194941) for sizes 8 and 9 (read 31 Dec 2026). Those are out of date: the squares above reach 117 and 153. It has no values past 9.
+
+The same test gives 45, 66 and 91 for sizes 5, 6 and 7, matching the known values. No mathematician has reviewed this yet.
 
 ## One to check with a calculator
 
@@ -81,7 +91,8 @@ Every line of this 10 × 10 multiplies to 97,147,128,798,720,000:
 
 ```sh
 python verify/multmagic.py results/multiplicative-magic/*.txt
-python verify/maxnumber.py 10 189     # no 10 × 10 stays at 189 or below
+python verify/magic_limits.py         # the limits, one line of arithmetic per size
+python verify/maxnumber.py 10 189     # the same for 10 × 10, by trying every choice
 python tools/magic_limit.py 16 539    # needs OR-tools
 ```
 

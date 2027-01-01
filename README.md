@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are two exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md) one is checked by Lean.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are three exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean.)
 
 ## Scoreboard
 
@@ -24,6 +24,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
+| [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 17 × 17, smallest largest number | best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all ten sizes** | ✅ proved, [checked in Lean](lean/magic) · not yet reviewed |
 | [Multiplicative magic cubes](problems/multiplicative-cubes) | 10 × 10 × 10, smallest largest number | 511,270 ([Boyer's table](http://www.multimagie.com/English/MultiplicCubes.htm), 2017) | **43,680** | ✅ verified · [sizes 6 and 7 too](problems/multiplicative-cubes) · not yet submitted |
 
 *"Verified" means the search engine's own recount and the separate Python checker both pass. "Submitted" means the record keepers have it. Submitting is public, so it happens only when we choose to.*
@@ -50,7 +51,7 @@ Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, c
 <tr>
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-magic">Multiplicative magic squares</a></h3>
-Magic squares that multiply instead of add. Our 10 × 10 product is 65% below the best since 2005, and we worked out how small the largest number can be for every size from 8 to 17. <b>You can check it with a calculator.</b>
+Magic squares that multiply instead of add. Our 10 × 10 product is 65% below the best since 2005, and we <b>proved how small the largest number can be</b> for every size from 8 to 17. <b>You can check it with a calculator.</b>
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-cubes">Multiplicative magic cubes</a></h3>
@@ -92,6 +93,7 @@ python verify/diffset.py                   # re-prove the impossible difference 
 python verify/diffset_orbits.py            # and round two
 
 python verify/multmagic.py results/multiplicative-magic/*.txt   # check the magic squares
+python verify/magic_limits.py                                   # how small the largest number can be
 python verify/magiccube.py results/multiplicative-cubes/*.txt   # and the cubes
 
 python verify/circle.py results/circle/*.rle                    # no four on a circle
@@ -104,8 +106,8 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ```text
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
-lean/         the dominating set theorem, for the Lean proof checker
-verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magiccube (.py)   independent checkers
+lean/         the dominating set theorem and the magic square limits, for the Lean proof checker
+verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
 results/      certificates (each one re-checked by CI)
