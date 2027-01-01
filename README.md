@@ -24,7 +24,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
-| [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 17 × 17, smallest largest number | best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all ten sizes** | ✅ proved, [checked in Lean](lean/magic) · not yet reviewed |
+| [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · not yet reviewed |
 | [Multiplicative magic cubes](problems/multiplicative-cubes) | 10 × 10 × 10, smallest largest number | 511,270 ([Boyer's table](http://www.multimagie.com/English/MultiplicCubes.htm), 2017) | **43,680** | ✅ verified · [sizes 6 and 7 too](problems/multiplicative-cubes) · not yet submitted |
 
 *"Verified" means the search engine's own recount and the separate Python checker both pass. "Submitted" means the record keepers have it. Submitting is public, so it happens only when we choose to.*
@@ -51,7 +51,7 @@ Perfectly balanced sets of differences. Here we prove some <b>can't exist</b>, c
 <tr>
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-magic">Multiplicative magic squares</a></h3>
-Magic squares that multiply instead of add. Our 10 × 10 product is 65% below the best since 2005, and we <b>proved how small the largest number can be</b> for every size from 8 to 17. <b>You can check it with a calculator.</b>
+Magic squares that multiply instead of add. Our 10 × 10 product is 65% below the best since 2005, and we <b>proved how small the largest number can be</b> for every size from 8 to 25. <b>You can check it with a calculator.</b>
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-cubes">Multiplicative magic cubes</a></h3>

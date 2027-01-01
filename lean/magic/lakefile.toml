@@ -8,4 +8,4 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Magic"
-roots = ["MagicLimits", "MagicSquares"]
+roots = ["MagicLimits", "MagicSquares", "MagicLarge"]

@@ -140,7 +140,8 @@ class LargestNumber(unittest.TestCase):
         self.assertEqual([m for m in answers if answers[m]], [45])
 
     def test_committed_squares_reach_the_limit(self):
-        limit = {8: 117, 9: 153, 10: 190, 11: 231, 12: 276, 13: 350, 14: 406, 15: 465, 16: 540, 17: 627}
+        limit = {n: m for n, (m, _) in magic_limits.REASONS.items()}
+        self.assertEqual(sorted(limit), list(range(8, 26)))
         for f in (ROOT / "results" / "multiplicative-magic").glob("*.txt"):
             g = multmagic.read(f)
             self.assertGreaterEqual(max(map(max, g)), limit[len(g)], f)

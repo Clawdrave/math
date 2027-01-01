@@ -20,9 +20,27 @@ impl R {
         (self.n() >> 11) as f64 / (1u64 << 53) as f64
     }
 }
-const K: usize = 12;
-const PS: [u64; K] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+const K: usize = 16;
+const PS: [u64; K] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
 type E = [i32; K];
+/// Exact product in decimal. From size 18 on it no longer fits in 128 bits.
+fn product(xs: impl Iterator<Item = u64>) -> String {
+    const B: u128 = 1_000_000_000_000_000_000;
+    let mut a = vec![1u128];
+    for x in xs {
+        let mut carry = 0;
+        for d in a.iter_mut() {
+            let t = *d * x as u128 + carry;
+            *d = t % B;
+            carry = t / B
+        }
+        if carry > 0 {
+            a.push(carry)
+        }
+    }
+    let top = a.pop().unwrap().to_string();
+    a.iter().rev().fold(top, |s, d| s + &format!("{d:018}"))
+}
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let opt = |k: &str, d: &str| {
@@ -49,12 +67,13 @@ fn main() {
     assert!(k <= K);
     let mut e = [0i32; K];
     e[..k].copy_from_slice(&ex);
-    let target: u128 = (0..k).map(|i| (PS[i] as u128).pow(e[i] as u32)).product();
+    let target = product((0..k).flat_map(|i| std::iter::repeat_n(PS[i], e[i] as usize)));
 
     let w: Vec<f64> = (0..k)
         .map(|i| (PS[i] as f64).ln() / 2f64.ln())
         .map(|x| x.sqrt())
         .collect();
+    let most: u64 = opt("--max-number", "0").parse().unwrap();
     let mut d: Vec<(u64, E)> = vec![(1, [0; K])];
     for i in 0..k {
         let mut nd = vec![];
@@ -63,6 +82,9 @@ fn main() {
             for c in 0..=e[i] {
                 let mut y = x;
                 y[i] = c;
+                if most > 0 && q > most {
+                    break;
+                }
                 nd.push((q, y));
                 q = q.saturating_mul(PS[i])
             }
@@ -70,11 +92,14 @@ fn main() {
         d = nd
     }
     d.sort();
-    let most: u64 = opt("--max-number", "0").parse().unwrap();
     if most > 0 {
         d.retain(|x| x.0 <= most)
     }
-    let cap = if most > 0 { d.len() } else { (n * n * 5).min(d.len()) };
+    let cap = if most > 0 {
+        d.len()
+    } else {
+        (n * n * 5).min(d.len())
+    };
     assert!(cap > n * n, "too few divisors");
     d.truncate(cap);
     let mut lines: Vec<Vec<usize>> = vec![vec![]; n * n];
@@ -113,9 +138,15 @@ fn main() {
             }
         }
         let pc = |x: i32, j: usize| ((x - e[j]).abs() as f64) * w[j];
-        let mut cost: f64 = s.iter().map(|q| (0..k).map(|j| pc(q[j], j)).sum::<f64>()).sum();
+        let mut cost: f64 = s
+            .iter()
+            .map(|q| (0..k).map(|j| pc(q[j], j)).sum::<f64>())
+            .sum();
         let st = Instant::now();
-        let len = ((secs / 4.0).max(60.0).min(secs - t0.elapsed().as_secs_f64())).max(1.0);
+        let len = ((secs / 4.0)
+            .max(60.0)
+            .min(secs - t0.elapsed().as_secs_f64()))
+        .max(1.0);
         let mut t = hot;
         let mut its = 0u64;
         let mut best = cost;
@@ -199,22 +230,32 @@ fn main() {
                 best = cost
             }
             if cost < 1e-6 {
-                let v: Vec<u128> = cell.iter().map(|&c| d[c].0 as u128).collect();
+                let v: Vec<u64> = cell.iter().map(|&c| d[c].0).collect();
                 let mut u = v.clone();
                 u.sort();
                 u.dedup();
                 assert_eq!(u.len(), n * n);
                 for q in 0..n {
-                    assert_eq!((0..n).map(|c| v[q * n + c]).product::<u128>(), target);
-                    assert_eq!((0..n).map(|c| v[c * n + q]).product::<u128>(), target)
+                    assert_eq!(product((0..n).map(|c| v[q * n + c])), target);
+                    assert_eq!(product((0..n).map(|c| v[c * n + q])), target)
                 }
-                assert_eq!((0..n).map(|q| v[q * n + q]).product::<u128>(), target);
-                assert_eq!((0..n).map(|q| v[q * n + n - 1 - q]).product::<u128>(), target);
+                assert_eq!(product((0..n).map(|q| v[q * n + q])), target);
+                assert_eq!(product((0..n).map(|q| v[q * n + n - 1 - q])), target);
                 let out: String = (0..n)
-                    .map(|q| (0..n).map(|c| v[q * n + c].to_string()).collect::<Vec<_>>().join(" ") + "\n")
+                    .map(|q| {
+                        (0..n)
+                            .map(|c| v[q * n + c].to_string())
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                            + "\n"
+                    })
                     .collect();
                 std::fs::create_dir_all("results/multiplicative-magic").unwrap();
-                std::fs::write(format!("results/multiplicative-magic/n{n}-{target}.txt"), &out).unwrap();
+                std::fs::write(
+                    format!("results/multiplicative-magic/n{n}-{target}.txt"),
+                    &out,
+                )
+                .unwrap();
                 println!(
                     "found product {target} on run {run} after {:.0} s\n{out}",
                     t0.elapsed().as_secs_f64()
@@ -223,7 +264,10 @@ fn main() {
             }
         }
         gb = f64::min(gb, best);
-        println!("seed {} run {run} best {best:.2} end {cost:.2} its {its}", rng)
+        println!(
+            "seed {} run {run} best {best:.2} end {cost:.2} its {its}",
+            rng
+        )
     }
     println!("END best {gb:.2}")
 }

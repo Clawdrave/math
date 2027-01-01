@@ -25,11 +25,19 @@ The smallest product is known up to 9 × 9 ([OEIS A114060](https://oeis.org/A114
 | 12 × 12 | 276 | **276** | Boyer's site, [ours](../../results/multiplicative-magic/n12-32315020923606220800000.txt) |
 | 13 × 13 | 350 | **350** | Boyer's site, [ours](../../results/multiplicative-magic/n13-35288002848577993113600000.txt) |
 | 14 × 14 | 406 | **406** | Boyer's site, [ours](../../results/multiplicative-magic/n14-30700562478262854008832000000.txt) |
-| 15 × 15 | 465 | **465** | Boyer's site |
+| 15 × 15 | 465 | **465** | Boyer's site, [ours](../../results/multiplicative-magic/n15-11420609241913781691285504000000.txt) |
 | 16 × 16 | 848 | **540** | **[ours](../../results/multiplicative-magic/n16-25627847138854526115244670976000000.txt)** |
 | 17 × 17 | 627 | **627** | Boyer's site, [ours](../../results/multiplicative-magic/n17-34085036694676519733275412398080000000.txt) |
+| 18 × 18 | not listed | **702** | **[ours](../../results/multiplicative-magic/n18-98369415900836435950232840180858880000000.txt)** |
+| 19 × 19 | not listed | **779** | **[ours](../../results/multiplicative-magic/n19-241988763116057632437572786844912844800000000.txt)** |
+| 20 × 20 | not listed | **860** | **[ours](../../results/multiplicative-magic/n20-62433100883942869168893779005987513958400000000.txt)** |
+| 21 × 21 | not listed | **943** | **[ours](../../results/multiplicative-magic/n21-201034584846296038723837968399279794946048000000000.txt)** |
+| 22 × 22 | not listed | **1,034** | **[ours](../../results/multiplicative-magic/n22-1247218564386420624242690755949131847845281792000000000.txt)** |
+| 23 × 23 | not listed | **1,173** | **[ours](../../results/multiplicative-magic/n23-1272162935674149036727544571068114484802187427840000000000.txt)** |
+| 24 × 24 | not listed | **1,272** | **[ours](../../results/multiplicative-magic/n24-2831834694810655755755514215197622843169669214371840000000000.txt)** |
+| 25 × 25 | not listed | **1,421** | **[ours](../../results/multiplicative-magic/n25-10676016799436172199198288591295038118749652938181836800000000000.txt)** |
 
-**Every size from 8 to 17 is now settled.** Boyer's table marks all of them with "≤", meaning best known so far.
+**Every size from 8 to 25 is now settled.** Boyer's table stops at 17 and marks sizes 8 to 17 with "≤", meaning best known so far. We found no published squares for 18 to 25.
 
 ### Why it cannot go lower
 
@@ -59,8 +67,16 @@ Every size has a reason like this. Sometimes it takes several primes at once, an
 | 15 × 15 | 464 | 243 | 18 | 17, 19 | 23 | 21 |
 | 16 × 16 | 539 | 285 | 29 | [nine primes](../../verify/magic_limits.py), weighted 1 to 4 | 196 | 195 |
 | 17 × 17 | 626 | 317 | 28 | 13, 19, 23 | 40 | 38 |
+| 18 × 18 | 701 | 360 | 36 | [eleven primes](../../verify/magic_limits.py), weighted 1 to 6 | 410 | 409 |
+| 19 × 19 | 778 | 388 | 27 | 11, and 23, 29, 31 double | 68 | 67 |
+| 20 × 20 | 859 | 436 | 36 | 7, 11, 29, 31, and 23 double | 89 | 88 |
+| 21 × 21 | 942 | 485 | 44 | 17, 23, 29, 31, 37 | 59 | 58 |
+| 22 × 22 | 1,033 | 520 | 36 | 17, 29, 31, 37 | 47 | 46 |
+| 23 × 23 | 1,172 | 591 | 62 | 7, 11, 13, and 17, 19, 29, 31, 37, 41 double | 216 | 214 |
+| 24 × 24 | 1,271 | 627 | 51 | 19, 29, 31, 37 | 66 | 64 |
+| 25 × 25 | 1,420 | 703 | 78 | 19, 29, 31, 37, 41, 43, 47 | 103 | 101 |
 
-**[Lean](../../lean/magic) has checked all ten, with nothing assumed.** It also checks our squares, so nine of the limits are proved exact. For 15 × 15 it proves "can't go lower", and Boyer's site has the square. A [short program](../../verify/magic_limits.py) checks the table above without Lean. Two solvers, CP-SAT and SCIP, [agree](../../tools/magic_limit.py) as well.
+**[Lean](../../lean/magic) has checked all 18, with nothing assumed.** It also checks our squares, so all 18 limits are proved exact. A [short program](../../verify/magic_limits.py) checks the table above without Lean. For sizes 8 to 17, two solvers, CP-SAT and SCIP, [agree](../../tools/magic_limit.py) as well.
 
 Michael Quist [used divisibility in a similar way](http://www.multimagie.com/English/QuistMaxNbMMC.htm) for multiplicative magic *cubes* in 2008. We found no such argument for these squares: Boyer's site calls 117 and 153 "probably the smallest possible".
 
@@ -106,5 +122,7 @@ python tools/magic_limit.py 16 539    # needs OR-tools
 python tools/magic_score.py max 10 190
 cargo run --release --bin multmagic -- --n 10 --exponents 14,8,4,2,1,1,1,1 --max-number 190 --time 60
 ```
+
+For sizes 18 to 25 the best target was the product that leaves the most ways to choose the numbers, followed by one slow run of up to 20 minutes per try.
 
 The tool needs NumPy. Many runs miss by one or two prime factors, so expect to try several `--rng` values.

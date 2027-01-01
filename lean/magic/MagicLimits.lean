@@ -21,17 +21,17 @@ structure Magic (n : ℕ) (f : Fin n → Fin n → ℕ) : Prop where
   lines : ∃ P, (∀ i, ∏ j, f i j = P) ∧ (∀ j, ∏ i, f i j = P) ∧
     ∏ i, f i i = P ∧ ∏ i, f i (Fin.rev i) = P
 
-/-- How many times `p` divides `x`, for `0 < x < 2 ^ 10`, in a form that computes. -/
+/-- How many times `p` divides `x`, for `0 < x < 2 ^ 11`, in a form that computes. -/
 def pval (p x : ℕ) : ℕ := ((List.range 10).filter fun i => x % p ^ (i + 1) = 0).length
 
-theorem pval_eq {p x : ℕ} (hp : p.Prime) (h0 : x ≠ 0) (hx : x < 2 ^ 10) :
+theorem pval_eq {p x : ℕ} (hp : p.Prime) (h0 : x ≠ 0) (hx : x < 2 ^ 11) :
     pval p x = x.factorization p := by
   have hle : x.factorization p ≤ 10 := by
     by_contra h
     push Not at h
     have h1 : p ^ x.factorization p ≤ x := Nat.le_of_dvd (Nat.pos_of_ne_zero h0) (Nat.ordProj_dvd x p)
-    have h2 : 2 ^ 10 ≤ p ^ x.factorization p :=
-      (Nat.pow_le_pow_left hp.two_le 10).trans (Nat.pow_le_pow_right hp.pos h.le)
+    have h2 : 2 ^ 11 ≤ p ^ x.factorization p :=
+      (Nat.pow_le_pow_left hp.two_le 11).trans (Nat.pow_le_pow_right hp.pos h)
     omega
   have h1 : ∀ i, (x % p ^ (i + 1) = 0) ↔ i < x.factorization p := by
     intro i
@@ -53,7 +53,7 @@ def need (n m : ℕ) (c : List (ℕ × ℕ)) : ℕ :=
 
 /-- The certificate: the numbers left out cannot score that much. -/
 def Cert (n m t : ℕ) (c : List (ℕ × ℕ)) : Prop :=
-  m < 2 ^ 10 ∧ (∀ q ∈ c, q.1.Prime) ∧
+  m < 2 ^ 11 ∧ (∀ q ∈ c, q.1.Prime) ∧
     ((usable n m).card - n * n) * t + ∑ x ∈ usable n m, (score c x - t) < need n m c
 
 theorem sum_score (c : List (ℕ × ℕ)) (K : Finset ℕ) :
@@ -223,3 +223,35 @@ theorem lower_16 (f : Fin 16 → Fin 16 → ℕ) (hf : Magic 16 f) : ∃ i j, 54
 /-- No 17 × 17 square stays below 627. -/
 theorem lower_17 (f : Fin 17 → Fin 17 → ℕ) (hf : Magic 17 f) : ∃ i j, 627 ≤ f i j :=
   no_lower 17 626 1 [(13, 1), (19, 1), (23, 1)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 18 × 18 square stays below 702. -/
+theorem lower_18 (f : Fin 18 → Fin 18 → ℕ) (hf : Magic 18 f) : ∃ i j, 702 ≤ f i j :=
+  no_lower 18 701 11 [(2, 1), (3, 2), (5, 3), (7, 3), (11, 4), (13, 5), (17, 5), (19, 3), (23, 6), (29, 6), (31, 6)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 19 × 19 square stays below 779. -/
+theorem lower_19 (f : Fin 19 → Fin 19 → ℕ) (hf : Magic 19 f) : ∃ i j, 779 ≤ f i j :=
+  no_lower 19 778 2 [(11, 1), (23, 2), (29, 2), (31, 2)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 20 × 20 square stays below 860. -/
+theorem lower_20 (f : Fin 20 → Fin 20 → ℕ) (hf : Magic 20 f) : ∃ i j, 860 ≤ f i j :=
+  no_lower 20 859 2 [(7, 1), (11, 1), (23, 2), (29, 1), (31, 1)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 21 × 21 square stays below 943. -/
+theorem lower_21 (f : Fin 21 → Fin 21 → ℕ) (hf : Magic 21 f) : ∃ i j, 943 ≤ f i j :=
+  no_lower 21 942 1 [(17, 1), (23, 1), (29, 1), (31, 1), (37, 1)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 22 × 22 square stays below 1034. -/
+theorem lower_22 (f : Fin 22 → Fin 22 → ℕ) (hf : Magic 22 f) : ∃ i j, 1034 ≤ f i j :=
+  no_lower 22 1033 1 [(17, 1), (29, 1), (31, 1), (37, 1)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 23 × 23 square stays below 1173. -/
+theorem lower_23 (f : Fin 23 → Fin 23 → ℕ) (hf : Magic 23 f) : ∃ i j, 1173 ≤ f i j :=
+  no_lower 23 1172 3 [(7, 1), (11, 1), (13, 1), (17, 2), (19, 2), (29, 2), (31, 2), (37, 2), (41, 2)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 24 × 24 square stays below 1272. -/
+theorem lower_24 (f : Fin 24 → Fin 24 → ℕ) (hf : Magic 24 f) : ∃ i j, 1272 ≤ f i j :=
+  no_lower 24 1271 1 [(19, 1), (29, 1), (31, 1), (37, 1)] (by norm_num) (by decide +kernel) f hf
+
+/-- No 25 × 25 square stays below 1421. -/
+theorem lower_25 (f : Fin 25 → Fin 25 → ℕ) (hf : Magic 25 f) : ∃ i j, 1421 ≤ f i j :=
+  no_lower 25 1420 1 [(19, 1), (29, 1), (31, 1), (37, 1), (41, 1), (43, 1), (47, 1)] (by norm_num) (by decide +kernel) f hf

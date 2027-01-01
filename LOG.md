@@ -35,6 +35,17 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### Magic squares from 18 × 18 to 25 × 25 (1 Jan 2027)
+
+| run | result |
+|---|---|
+| same divisibility argument, sizes 18 to 25 | ✅ limits 702, 779, 860, 943, 1,034, 1,173, 1,272 and 1,421 |
+| squares at those limits, 2 to 9 threads | ✅ all eight built. 21, 23 and 25 needed a better target product and runs of about 20 minutes |
+| same argument for cubes, sizes 3 to 8 | ❌ weaker than Quist's 2008 bounds |
+| 4 × 4 × 4 cube at 351 or less, 60 products, 8 s each | ❌ nothing |
+| 15 × 15 at 465, same way | ✅ built in about 7 minutes. It was the one size we had no square for |
+| Lean, sizes 15 and 18 to 25 | ✅ all nine proved exact. Each limit one higher was rejected, as it should be |
+
 ### Magic square limits in Lean (31 Dec 2026)
 
 | run | result |
