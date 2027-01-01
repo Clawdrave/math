@@ -39,6 +39,8 @@ The smallest product is known up to 9 × 9 ([OEIS A114060](https://oeis.org/A114
 
 **Every size from 8 to 25 is now settled.** Boyer's table stops at 17 and marks sizes 8 to 17 with "≤", meaning best known so far. We found no published squares for 18 to 25.
 
+What about every size at once? For big squares the largest number must be at least about 3.26 *n*², and a simple recipe gives about *n*² ln *n*. [Short proof](all-sizes.md).
+
 ### Why it cannot go lower
 
 Take 9 × 9 and suppose no number is above 152.

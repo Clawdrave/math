@@ -25,6 +25,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
 | [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · not yet reviewed |
+| [Multiplicative magic cubes](problems/multiplicative-cubes#the-open-question-can-any-cube-stay-below-351) | any size, smallest largest number | 351, [listed as unsolved](http://www.multimagie.com/English/Problems.htm) (Shirakawa, 2010) | **280** | ✅ verified · [cube](results/multiplicative-cubes/n4-max280-13305600.txt) · not yet submitted |
 | [Multiplicative magic cubes](problems/multiplicative-cubes) | 10 × 10 × 10, smallest largest number | 511,270 ([Boyer's table](http://www.multimagie.com/English/MultiplicCubes.htm), 2017) | **43,680** | ✅ verified · [sizes 6 and 7 too](problems/multiplicative-cubes) · not yet submitted |
 
 *"Verified" means the search engine's own recount and the separate Python checker both pass. "Submitted" means the record keepers have it. Submitting is public, so it happens only when we choose to.*
@@ -55,7 +56,7 @@ Magic squares that multiply instead of add. Our 10 × 10 product is 65% below th
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-cubes">Multiplicative magic cubes</a></h3>
-The same idea in 3D. New best cubes at sizes 6, 7 and 10. For size 10, the largest number drops <b>from 511,270 to 43,680</b>.
+The same idea in 3D. Could any cube keep every number below 351? <b>Ours stays at 280 or less.</b> New best cubes at sizes 6, 7 and 10 too. For size 10, the largest number drops <b>from 511,270 to 43,680</b>.
 </td>
 <td width="33%" valign="top">
 <a href="problems/no-four-on-a-circle"><img src="assets/circle-49-92.svg" alt="no four on a circle"></a>
@@ -104,7 +105,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 ## Layout
 
 ```text
-src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
+src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube · cubewalk (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
 lean/         the dominating set theorem and the magic square limits, for the Lean proof checker
 verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube (.py)   independent checkers

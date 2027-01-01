@@ -35,6 +35,19 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### A 4 × 4 × 4 magic cube below 351 (1 Jan 2027)
+
+| run | result |
+|---|---|
+| estimated how many 4 × 4 × 4 cubes should exist at 350, treating lines as independent | a tiny fraction of one, so shuffling numbers looked hopeless |
+| new search that starts from valid cubes and never breaks a line (`cubewalk`) | reaches 480 in seconds |
+| aimed at 350, 12 threads | ✅ **320** after 22 s |
+| aimed at 319, 310 and 300, 12 threads, 12 min | ✅ **280** after 6 min |
+| aimed at 279, 275 and 270, 9 threads, 15 min | ❌ nothing |
+| 4 × 4 × 4 with a product below 4,324,320 | ❌ closest had one repeated number, at 3,603,600 |
+| 5 × 5 × 5 below 855 | ❌ nothing |
+| growth of the limit for squares | ✅ short proof: at least about 3.26 n², at most about n² ln n |
+
 ### Magic squares from 18 × 18 to 25 × 25 (1 Jan 2027)
 
 | run | result |

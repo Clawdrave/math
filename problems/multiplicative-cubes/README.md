@@ -10,6 +10,7 @@ This is the 3D version of [multiplicative magic squares](../multiplicative-magic
 
 | size | on Boyer's site | **ours** | lower by | cannot go below |
 |:--|--:|--:|--:|--:|
+| 4 × 4 × 4 | 351 (Shirakawa, 2010) | **[280](../../results/multiplicative-cubes/n4-max280-13305600.txt)** | 20% | 221 |
 | 6 × 6 × 6 | 5,225 (Shirakawa, 2010) | **[2,300](../../results/multiplicative-cubes/n6-max2300-4857356439936000.txt)** | 56% | 817 |
 | 7 × 7 × 7 | 2,912 (Shirakawa) | **[2,898](../../results/multiplicative-cubes/n7-max2898-44881973505008640000.txt)** | 0.5% | 1,381 |
 | 10 × 10 × 10 | 511,270 (Krison, 2017) | **[43,680](../../results/multiplicative-cubes/n10-max43680-8011018705971969475553525760000000000.txt)** | 91% | 4,811 |
@@ -26,59 +27,41 @@ Three things to know when reading these tables:
 - Shirakawa's size 7 cube also has magic *broken* space diagonals. Ours was not built to have them.
 - The last column is [Michael Quist's lower bound](http://www.multimagie.com/English/QuistMaxNbMMC.htm) from 2008. There is still a lot of room between it and any known cube.
 
-## The open question
+## The open question: can any cube stay below 351?
 
-The smallest largest number known for a cube of **any** size is [351](http://www.multimagie.com/English/Problems.htm), in Shirakawa's 4 × 4 × 4 cube from 2010. Nobody knows whether 350 or less is possible. We have not beaten it: our 4 × 4 × 4 tries did not even get back to 351.
+**Yes. [Ours](../../results/multiplicative-cubes/n4-max280-13305600.txt) goes down to 280.**
+
+Boyer's site lists this among its [unsolved problems](http://www.multimagie.com/English/Problems.htm): what is the smallest possible largest number in a multiplicative magic cube of *any* size? The best known was 351, in Shirakawa's 4 × 4 × 4 cube from 2010.
+
+What's left: [Quist showed](http://www.multimagie.com/English/QuistMaxNbMMC.htm) that a 4 × 4 × 4 cube can't go below 221. So the answer for that size is somewhere from 221 to 280.
 
 ## One to check with a calculator
 
-Every line of this 6 × 6 × 6 multiplies to 4,857,356,439,936,000. The 6 layers, front to back:
+Every line of this 4 × 4 × 4 multiplies to 13,305,600. The 4 layers, front to back:
 
 ```text
- 336 1610 1980  104   51  855
- 585 2280  204  115  252  616
-2208   99   28  171 2275 2040
- 595  130  456 1260   88 1242
-  55 1512  690 1190 1368   52
- 342   68 1365 1584 1380   70
+ 12 275  96  42
+ 55 216  35  32
+140   8  90 132
+144  28  44  75
 
- 306  234  380  360  770  644
-  75 1104 2079 1820  136  114
- 455 1330  510  184  648  132
-1386  108  483   17 1900 2080
- 228  238 1040 1188  414  175
-1472  550   24 1995   91 1377
+110  27  70  64
+ 24  50  48 231
+ 18  56  88 150
+280 176  45   6
 
-1925  192  368  357 1539   65
- 476   78  570  540 1232  345
-  30 1449  825  624  816  266
-1824  255  468  110  322  630
- 276 1320   42  798  650  612
- 351  665 1428  460   15 2112
+ 80  14  60 198
+ 63  16  66 200
+240 220  84   3
+ 11 270  40 112
 
- 304  102  819  198 2300  420
- 264 1050   46  952  285 1404
-2295  780 1216  315  308   23
-  92  792  210 1710  546  340
-1911   38  765 1840   48  990
- 150 1932  660   26  918 1064
-
-  69 1650  140 1596  416  459
- 912 1071  364  297  575   80
- 924   20 1863  680   95 2184
- 390 2128  425 1288  162   66
-1800  207  176  195  714  532
- 119  312  684   60 1848 1725
-
-1170  399  153 1150   84  704
- 966   22 1200  152  702 1785
-  76 1632  182 1155  138 1350
-  90  805  528  936 1020  133
- 408 1300 1197   12  385 1656
-1540  324  230 2142 1520   13
+126 128  33  25
+160  77 120   9
+ 22 135  20 224
+ 30  10 168 264
 ```
 
-**How sure we are.** The cubes are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site. We found no newer claim in a web and GitHub search on 31 Dec 2026, but we could have missed one. The cubes have not been sent to Boyer.
+**How sure we are.** The cubes are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site. We found no newer claim in a web and GitHub search on 31 Dec 2026, or in another for the 4 × 4 × 4 on 1 Jan 2027, but we could have missed one. The cubes have not been sent to Boyer.
 
 ## Check them
 
@@ -87,6 +70,22 @@ python verify/magiccube.py results/multiplicative-cubes/*.txt
 ```
 
 ## How they were found
+
+### The 4 × 4 × 4: never break a line
+
+The usual search shuffles numbers until the lines happen to match. For 4 × 4 × 4 that stalls: our own tries never got back to 351. So [`src/bin/cubewalk.rs`](../../src/bin/cubewalk.rs) turns it around:
+
+1. **Start with a cube whose lines all match**, with huge or repeated numbers in it.
+2. **Only make moves that keep every line right.** Take a box of 8 cells. Multiply 4 alternating corners by a prime, and divide the other 4 by it. Every line that meets the box gains the prime once and loses it once. Pairs of boxes take care of the space diagonals.
+3. **Push the big numbers down** until all are small and different.
+
+```sh
+cargo run --release --bin cubewalk -- --n 4 --max-number 320 --time 600
+```
+
+It reaches the 400s in seconds. The 280 took about 75 minutes of processor time, and two more hours aimed below it found nothing.
+
+### The other sizes: shuffle and repair
 
 1. **Spread the big primes.** Primes such as 11, 13, 17 and 19 are placed with a *Latin cube*, a pattern in which every line meets each of them exactly once. Those primes are then right from the start and stay right.
 2. **Fill in the small factors.** [`src/bin/magiccube.rs`](../../src/bin/magiccube.rs) puts random numbers made of 2s, 3s, 5s and so on in the rest, then swaps and replaces them until every line has the right amount of each. Most moves trade a number for a nearly identical one. It accepts some bad moves early and fewer as it cools.
