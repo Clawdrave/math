@@ -35,6 +35,15 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 | noticed n = 97 needed 60 points but n = 96 needed 68, so passed sets down to smaller grids | 19 sizes improved or added for free |
 | other symmetries for n = 13 to 45, longer `d4` runs for 46 to 111 | ✅ **better on 89 of 105 sizes**, equal on 8, worse on 8 small ones |
 
+### No four on a circle, second try (31 Dec 2026)
+
+| run | result |
+|---|---|
+| new engine: exact price table for every swap, half-turn symmetry, processor and graphics card versions | price counts agree with brute force |
+| dropping the symmetry for one extra point, and restarting from nearly finished boards | ❌ no clear gain |
+| 34/66, 35/68, 41/78, 43/82, 45/85, about 10 minutes a turn on the card | ❌ missed. Closest: 2, 2, 2, 1 and 1 bad fours |
+| **n = 49, k = 92**, graphics card, 16,384 searches | ✅ **found** after 301 s, on a later try (earlier runs got to 2). The live record was 91. Three separate checks pass |
+
 ### No four on a circle
 
 | run | result |

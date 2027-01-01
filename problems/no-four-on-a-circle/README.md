@@ -4,9 +4,19 @@
 
 Asked by Erdős and Purdy. The ceiling is ⌊(5*n* − 3)/2⌋, and nobody knows how close you can get.
 
-## Where we stand: behind
+## Result
 
-We have **no records here**. We first compared with two 2026 papers ([AlphaEvolve's table](https://arxiv.org/abs/2607.05255) up to *n* = 30 and [a tree search](https://arxiv.org/abs/2606.26399) up to 39) and looked ahead on some grids. Then we found [MinMax Arena](https://minmaxarena.com/en/problems), a live leaderboard that had already passed both.
+| *n* | best before us | ours | found |
+|--:|--:|--:|:--|
+| 49 | 91 ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), read 31 Dec 2026) | **[92](../../results/circle/n49-k92-rot2.rle)** | after 5 minutes of a graphics card run, 31 Dec 2026 |
+
+![The 92-point board](../../assets/circle-49-92.svg)
+
+The board looks the same after a half turn. Three separate checks pass: the [repo's checker](../../verify/circle.py), a determinant test on all 2,794,155 sets of four points, and an exact list of the circle or line through every three points. It hasn't been submitted to the leaderboard yet.
+
+## Everywhere else we're behind
+
+Our first engine didn't get far. We first compared with two 2026 papers ([AlphaEvolve's table](https://arxiv.org/abs/2607.05255) up to *n* = 30 and [a tree search](https://arxiv.org/abs/2606.26399) up to 39) and looked ahead on some grids. Then we found [MinMax Arena](https://minmaxarena.com/en/problems), a live leaderboard that had already passed both.
 
 | *n* | papers | MinMax Arena (30 Dec 2026) | ours |
 |--:|--:|--:|--:|
@@ -19,9 +29,22 @@ We have **no records here**. We first compared with two 2026 papers ([AlphaEvolv
 | 39 | 69 | 74 | 70 |
 | 40 | — | 76 | 72 |
 
-The leaders use half-turn symmetry with repair moves that swap several pairs at once. Ours swaps one point or one pair, and that's the first thing to fix.
+The table shows that first engine. The record came from the second one.
 
-## The engine
+## The engine behind the record
+
+[`gpu/circle/`](../../gpu/circle) keeps the exact price of every possible swap, for every pair of opposite points, and updates those prices after each move instead of working them out again. It runs 16,384 searches side by side on a graphics card. Each one picks cheap swaps most of the time and a worse one now and then, and starts over when it gets stuck. It's written for Windows with OpenCL:
+
+```sh
+cd gpu/circle
+rustc -O --edition 2021 main.rs -o circle-gpu.exe
+mkdir out
+./circle-gpu.exe 49 92 600 120 0.4 3 4000 16384 20 out
+```
+
+The numbers are grid size, points, seconds, seed, temperature, how long a move stays banned, moves without progress before a restart, searches, and steps per round.
+
+## The first engine
 
 [`src/bin/circle.rs`](../../src/bin/circle.rs) sorts the cells around each pair of points by which circle through that pair they sit on, once, as exact fractions. After that, the cost of every possible move is known exactly.
 

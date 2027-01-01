@@ -20,16 +20,14 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No three in line](problems/no-three-in-line) | 131 more grids, 207 to 600 | [full table](problems/no-three-in-line#results) | **all larger** | ✅ verified · [boards](results/ntil) · not yet submitted |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
+| [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · not yet submitted |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
 | [Multiplicative magic cubes](problems/multiplicative-cubes) | 10 × 10 × 10, smallest largest number | 511,270 ([Boyer's table](http://www.multimagie.com/English/MultiplicCubes.htm), 2017) | **43,680** | ✅ verified · [sizes 6 and 7 too](problems/multiplicative-cubes) · not yet submitted |
-| [Constant-weight codes](problems/constant-weight-codes) | live targets from Brouwer's table | — | — | 🔎 engine ready, hunting |
-| [Ramsey numbers](problems/ramsey) | R(6,8) | ≥ 135 ([Cremer](https://arxiv.org/abs/2610.12122), Oct 2026) | — | 🌙 moonshot, engine at 186 conflicts |
-| [No four on a circle](problems/no-four-on-a-circle) | 39 × 39 grid | 74 points ([MinMax Arena](https://minmaxarena.com/en/problems), Dec 2026) | 70 | 📉 behind, engine needs better moves |
 
 *"Verified" means the search engine's own recount and the separate Python checker both pass. "Submitted" means the record keepers have it. Submitting is public, so it happens only when we choose to.*
 
-## The hunts
+## What we found
 
 <table>
 <tr>
@@ -39,26 +37,9 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 Points on a grid with no three collinear. <i>2n</i> is reached up to 90 × 90, and bigger grids are a busy race. A faster search gave us <b>138 new best boards</b>.
 </td>
 <td width="33%" valign="top">
-<h3><a href="problems/constant-weight-codes">Constant-weight codes</a></h3>
-Binary words of fixed weight, pairwise far apart. Thousands of open cells in a table that has been kept since 1990, and one extra word is a new record. A target finder skips the cells mined in the December 2026 rush.
-<br><br>
-<code>A(n, d, w) ≥ m</code>
-</td>
-<td width="33%" valign="top">
-<a href="problems/ramsey"><img src="assets/ramsey-r44-k17.svg" alt="Ramsey colouring"></a>
-<h3><a href="problems/ramsey">Ramsey numbers</a></h3>
-Colour every edge red or blue and avoid one-colour cliques. Google's AlphaEvolve and an OpenAI-assisted search both worked this in 2026. <b>The moonshot.</b>
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
 <a href="problems/dominating-sets"><img src="assets/dominating.svg" alt="dominating set"></a>
 <h3><a href="problems/dominating-sets">Dominating sets</a></h3>
 As few points as possible whose lines sweep the whole grid. Published bounds were far from tight. <b>Our biggest margins so far.</b>
-</td>
-<td width="33%" valign="top">
-<h3><a href="problems/no-four-on-a-circle">No four on a circle</a></h3>
-Erdős and Purdy's cousin of no-three-in-line. There's a fast-moving live leaderboard, and right now it's ahead of us.
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/difference-sets">Difference sets</a></h3>
@@ -73,6 +54,11 @@ Magic squares that multiply instead of add. Our 10 × 10 product is 65% below th
 <td width="33%" valign="top">
 <h3><a href="problems/multiplicative-cubes">Multiplicative magic cubes</a></h3>
 The same idea in 3D. New best cubes at sizes 6, 7 and 10. For size 10, the largest number drops <b>from 511,270 to 43,680</b>.
+</td>
+<td width="33%" valign="top">
+<a href="problems/no-four-on-a-circle"><img src="assets/circle-49-92.svg" alt="no four on a circle"></a>
+<h3><a href="problems/no-four-on-a-circle">No four on a circle</a></h3>
+Points on a grid with no four on one circle or one line. A graphics card search put <b>92 points on the 49 × 49 grid</b>, one more than the live leaderboard.
 </td>
 </tr>
 </table>
@@ -106,12 +92,7 @@ python verify/diffset_orbits.py            # and round two
 python verify/multmagic.py results/multiplicative-magic/*.txt   # check the magic squares
 python verify/magiccube.py results/multiplicative-cubes/*.txt   # and the cubes
 
-python tools/cwc_targets.py --top 20       # softest code-table cells, live
-python tools/fetch_seeds.py cwc d12/a26.12.11.42H
-./target/release/cwc --n 26 --d 12 --w 11 --m 43 --seed seeds/cwc/a26.12.11.42H
-
-python tools/fetch_seeds.py ramsey R6_8/n134-gpt-6.1-sol.txt
-./target/release/ramsey --r 6 --s 8 --n 135 --seed seeds/ramsey/n134-gpt-6.1-sol.txt
+python verify/circle.py results/circle/*.rle                    # no four on a circle
 ```
 
 Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<problem>/` only when it has a valid answer.
@@ -120,6 +101,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 
 ```text
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube (.rs)   search engines
+gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
 verify/       ntil · cover · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
@@ -136,4 +118,4 @@ LOG.md        lab notebook, failed runs included
 
 ---
 
-<sub>Built by a human and Claude, in a friendly race. Records belong to the record keepers: [Prellberg's no-three-in-line catalogue](https://github.com/ThomasPrellberg/ntil), [Brouwer's code tables](https://aeb.win.tue.nl/codes/Andw.html) and [Radziszowski's survey](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1).</sub>
+<sub>Built by a human and Claude, in a friendly race. Records belong to the record keepers, such as [Prellberg's no-three-in-line catalogue](https://github.com/ThomasPrellberg/ntil) and [Boyer's magic squares site](http://www.multimagie.com/English/Multiplicative.htm).</sub>
