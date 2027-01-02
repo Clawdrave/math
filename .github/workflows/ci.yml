@@ -53,3 +53,19 @@ jobs:
           python check_fence.py
           python check_fence_exact.py
           python -m unittest test_fence
+
+  mass-limit:
+    name: Mass limit for any matter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy sympy
+      - working-directory: papers/mass-limit
+        run: |
+          python check_mass.py
+          python check_mass_exact.py
+          python uniform_star.py
+          python -m unittest test_mass

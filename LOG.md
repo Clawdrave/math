@@ -2,6 +2,16 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-02 · A weight limit for any matter
+
+- Question: the 3.2 Suns limit for neutron stars assumes a fluid. What if the star is solid, or anything else?
+- ❌ First idea of the day, that matter in balance is always hotter than a black hole of the same mass, was [already known](https://arxiv.org/abs/1302.4407) (2014). Dropped.
+- Hartle's 1978 review has a general limit, 0.6124 in natural units (8.26 Suns at nuclear density). It only uses "not a black hole yet".
+- Numerically the best star is the simplest one: the lowest density allowed everywhere, sideways pressure as large as allowed. Its mass has an exact formula, 0.540058.
+- ✅ A surface with 21 three-decimal coefficients proves 0.542. Two checkers agree. [Paper](papers/mass-limit).
+- ❌ A surface for 0.541 passes the first checker, but the whole-number one ran out of its box budget. So we claim 0.542.
+- Not proved: a solid with no wave faster than light still reaches 0.539, and 0.425 if it must be stable too.
+
 ## 2027-01-02 · A ceiling for elastic stars
 
 - Question: how far past 0.4639 could any elastic star go? The best proven ceiling was 0.4815.

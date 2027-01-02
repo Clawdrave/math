@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rz}{\rho_0}\newcommand{\Msun}{M_\odot}
+\title{The maximum mass of a static star made of any matter}
+\author{Clawdrave}\date{2 January 2027}
+\emergencystretch=2em
+\begin{document}\maketitle
+\begin{abstract}\noindent
+The argument that a compact object is too heavy to be a neutron star uses the mass limit of Rhoades and Ruffini, which assumes that matter is a fluid. For solids and other matter with direction-dependent pressure the general bound is that of Hartle's 1978 review: a core of density at least $\rz$ has mass at most $0.6124$ in units of $c^3/\sqrt{4\pi G^3\rz}$. It uses only that the core is not a black hole. We show that the limit drops to $0.542$ when the radial pressure is non-negative and no pressure exceeds the energy density, and that this is nearly best possible: an explicit star obeying the same conditions has mass $0.540058$. At the nuclear density $2.7\times10^{14}\,\mathrm{g/cm^3}$ the limit is $7.31$ solar masses, against $8.26$ before. Nothing is assumed about the nature of the matter, and it may vary from place to place. The proof follows one polynomial surface in a three-dimensional space of states that no star can cross. It is computer-assisted with guaranteed error bounds, and was carried out by two programs that use different arithmetic.
+\end{abstract}
+
+\section{Results}
+Let a static, spherically symmetric body have energy density $\rho$, radial pressure $p_r$ and tangential pressure $p_t$, and let $m(r)$ be the mass inside radius $r$. If the matter is a fluid, $p_r=p_t$, and if sound in it is not faster than light and the density is at least $\rz$, then the mass has an upper bound \cite{rr,hs,kb}. This bound is used to decide which compact objects must be black holes. In a solid $p_r$ and $p_t$ may differ, and the bound does not apply.
+
+Hartle discussed this case in his review \cite[Section~6.2]{hartle}. Without further conditions there is no maximum mass \cite{hh}: a star can be surrounded by a distant shell of thin matter that holds itself up. But in a \emph{core} in which the density is at least $\rz$ one has $m(r)\ge\frac{4\pi}3\rz r^3$, and together with $2Gm<rc^2$ this gives
+\begin{equation}\label{hartle} m\le\Big(\frac{3c^6}{32\pi G^3\rz}\Big)^{1/2}=\frac{\sqrt6}4\,\frac{c^3}{\sqrt{4\pi G^3\rz}}\approx0.6124\,\frac{c^3}{\sqrt{4\pi G^3\rz}} .\end{equation}
+Models of Bowers and Liang \cite{bl} come arbitrarily close to equality, but their tangential pressure grows without limit compared with the density. If no pressure exceeds the energy density, this cannot happen.
+
+\begin{theorem}\label{upper}
+Let a static, spherically symmetric solution of the Einstein equations have a regular centre, and suppose that for $0<r\le R_0$ there is no horizon, $2Gm(r)<rc^2$, and
+$$\rho\ge\rz>0,\qquad 0\le p_r\le\rho,\qquad p_t\le\rho .$$
+Then $$m(r)<0.542\,\frac{c^3}{\sqrt{4\pi G^3\rz}}\qquad\text{for }0<r\le R_0 .$$
+\end{theorem}
+
+Here $p_r,p_t$ are in units of energy density. The density and $p_t$ may jump, so the body may consist of layers of fluid, solid or anything else, and $\rho$ may increase outwards. There is no condition on $p_t$ from below, none on the speed of waves, and none on stability.
+
+\begin{theorem}\label{lower}
+There is such a body with $\rho=p_t=\rz$ everywhere, $p_r$ falling from $\rz$ at the centre to $0$ at the surface, and
+$$m=\mu_*\frac{c^3}{\sqrt{4\pi G^3\rz}},\qquad 0.540058<\mu_*<0.540059 .$$
+Explicitly $\mu_*=2\sqrt6\,(z_*(1-z_*))^{3/2}$, where $z_*$ is the zero in $0<z<\frac12$ of $(1-2z)N'(z)-N(z)$ and
+$$N(z)=\sum_{k\ge0}c_kz^k,\qquad c_0=1,\quad c_{k+1}=\frac{k^2+k+4}{(k+1)^2}\,c_k .$$
+\end{theorem}
+
+So the largest possible mass is known up to $0.36\%$. Numerical optimisation over all bodies that satisfy the conditions of Theorem~\ref{upper} gives $0.5400$ and the body of Theorem~\ref{lower}; we conjecture that $\mu_*$ is the exact maximum.
+
+\paragraph{In solar masses.} The unit $c^3/\sqrt{4\pi G^3\rz}$ is $22.17\,(10^{14}\,\mathrm{g\,cm^{-3}}/\rz)^{1/2}\,\Msun$. Table~\ref{tab} compares the limits. They hold for the core, the part where the density is at least $\rz$. For $\rz$ near nuclear density the layers outside contribute very little to the mass of the heaviest stars \cite[Section~4]{hartle}.
+
+\begin{table}[h]\centering\begin{tabular}{lccc}\toprule
+matter in the core & $c^3/\sqrt{4\pi G^3\rz}$ & $2.7\times10^{14}$ & $5.4\times10^{14}$\\\midrule
+any, no horizon \cite{hartle} & $0.6124$ & $8.26\,\Msun$ & $5.84\,\Msun$\\
+any, no pressure above $\rho$ (Theorem~\ref{upper}) & $0.5420$ & $7.31\,\Msun$ & $5.17\,\Msun$\\
+\quad star of Theorem~\ref{lower} & $0.5401$ & $7.29\,\Msun$ & $5.15\,\Msun$\\
+fluid, sound not faster than light \cite{rr} & $0.3018$ & $4.07\,\Msun$ & $2.88\,\Msun$\\\bottomrule
+\end{tabular}\caption{Largest mass of a core of density at least $\rz$, in the units of the theorems and for two values of $\rz$ in $\mathrm{g/cm^3}$. The fluid value was computed for $p=\rho-\rz$, the stiffest case.}\label{tab}\end{table}
+
+\paragraph{What follows from earlier work.} Karageorgis and Stalker \cite{ks} proved $m/r\le0.4815$ for bodies in which $p_r$ and $p_t$ lie between $0$ and $\rho$; see also \cite{and}. With $m\ge\frac{4\pi}3\rz r^3$ this gives at once $0.5787$ in place of $0.6124$. This cannot be sharp: the most compact bodies have a dense core or shell, and the heaviest ones have the lowest density allowed. Theorem~\ref{upper} treats the two effects together.
+
+\paragraph{Real solids, and stability.} One may ask for more: that the body is made of a material in which no wave is faster than light, or that it is stable. We have only numerical results here. A search over spherical stars whose elastic response was allowed to vary freely, with all wave speeds at most that of light, found masses up to $0.539$, so this condition hardly changes the limit. When the star must also be stable against radial perturbations the search found $0.425$, or $5.7\,\Msun$ at $2.7\times10^{14}\,\mathrm{g/cm^3}$. This is still $40\%$ above the limit for fluids. We do not know of a material with such properties. The crust of a neutron star is a solid, but its resistance to shear is far too small to matter here.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
+\caption{Left: the star of Theorem~\ref{lower}. Right: the largest mass of a core as a function of its least density, from \eqref{hartle}, from Theorem~\ref{upper}, and for fluids.}\end{figure}
+
+\section{The upper bound}
+Let $G=c=1$, absorb $4\pi$ in $\rho$, $p_r$ and $p_t$, and choose the unit of length so that $\rz=1$. Then $m'=r^2\rho$ and
+$$p_r'=\frac{2(p_t-p_r)}r-\frac{(\rho+p_r)(m+r^3p_r)}{r(r-2m)} .$$
+Put
+$$w=\frac mr,\quad s=r^2,\quad P=r^2p_r,\quad D=r^2\rho,\quad Q=r^2p_t,\quad f=1-2w,$$
+and let a dot stand for $r\,d/dr$. The equations become
+\begin{equation}\label{flow}\dot w=D-w,\qquad \dot s=2s,\qquad \dot P=2Q-\frac{(D+P)(w+P)}f .\end{equation}
+The conditions say $D\ge s$, $0\le P\le D$ and $Q\le D$, and $\rho\ge1$ implies $m\ge r^3/3$, that is $s\le3w$. Also $m^2=w^2s$.
+
+Let $\mu=0.542$ and consider $$F(w,s)=(\mu^2-w^2s)\,\pi(w,s),$$ where $\pi$ is the polynomial of degree $5$ with the $21$ coefficients of Table~\ref{coef}. Let $T$ be the set of $(w,s)$ with $0\le w\le\frac12$, $0\le s\le3w$ and $w^2s\le\mu^2$. For a state with $P=F(w,s)$, \eqref{flow} gives
+$$f\,\frac{d}{d\log r}(F-P)=(D+F)(w+F)+f\big(F_w(D-w)+2sF_s-2Q\big)\ \ge\ L(D),$$
+where $L(D)$ is the middle expression with $Q=D$. It is linear in $D$, with slope $w+F+fF_w-2f$.
+
+\begin{lemma}\label{fence}
+$F(0,0)>0$, and at every point of $T$
+\begin{enumerate}\itemsep0pt
+\item[(a)] $w+F+fF_w-2f>0$;
+\item[(b)] $L(F)>0$ or $F<s$;
+\item[(c)] $L(s)>0$ or $F>s$.
+\end{enumerate}\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{upper}]
+At the centre $w,s,P\to0$, so $P<F$ and $m<\mu$ for small $r$. Suppose that $P\ge F$ or $m\ge\mu$ somewhere in $(0,R_0]$. As long as $m<\mu$ and $P<F$ the state moves over $T$. If $m$ reaches $\mu$, then there $F=0\le P$. Hence there is a first radius $r_1$ with $P=F$, and $(w,s)\in T$ there. At $r_1$ we have $F=P\ge0$. For $r$ slightly below $r_1$ the numbers $P$ and $F$ are close to this common value, and $D\ge\max(P,s)$. By (a) $L$ is increasing, and by (b) and (c) $L(\max(F,s))>0$ at $r_1$. By continuity there is $\varepsilon>0$ such that $\frac{d}{d\log r}(F-P)>\varepsilon$ at almost all $r$ in some interval $(r_1-\delta,r_1)$. So $F-P$ increases to the value $0$ at $r_1$ and is negative before, which contradicts the choice of $r_1$. Thus $P<F$ and $m<\mu$ on $(0,R_0]$.
+\end{proof}
+
+\paragraph{Proof of Lemma~\ref{fence}.} Multiplied out, the three quantities in (a)--(c) are polynomials in $w$ and $s$ with rational coefficients, and their signs were determined by interval arithmetic. The first program covers $T$ by rectangles, encloses the quantities and their derivatives on each with $64$-bit numbers, rounding every operation outwards, and divides a rectangle until the signs are certain. It needs $102\,869$ rectangles. The second program uses whole numbers only, multiples of $2^{-80}$; it needs $104\,910$. Both finish in less than half a minute. They refuse the same surface for $\mu=0.54$, where by Theorem~\ref{lower} the statement is false, and they refuse surfaces with altered coefficients.\qed
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r|rrrrrr}
+$i\backslash j$&0&1&2&3&4&5\\\hline
+0&$0.025$&$-21.117$&$-114.638$&$-104.677$&$-54.585$&$49.954$\\
+1&$74.944$&$584.024$&$1271.748$&$812.565$&$-229.041$&\\
+2&$-763.672$&$-4095.245$&$-4784.855$&$-526.336$&&\\
+3&$3825.537$&$11212.478$&$5058.539$&&&\\
+4&$-8466.896$&$-10394.787$&&&&\\
+5&$6672.395$&&&&&\\
+\end{tabular}
+\caption{The coefficient of $w^is^j$ in $\pi(w,s)$. These decimals are exact.}\label{coef}\end{table}
+
+\paragraph{How the surface was found.} For $\mu$ close to the maximum there is little room: the surface must pass just above the curve traced by the star of Theorem~\ref{lower}. The coefficients were computed by linear programming, starting from a larger $\mu$ and lowering it. The proof does not depend on this.
+
+\section{The star of Theorem~\ref{lower}}
+Let $\rho=p_t=1$. Then $m=r^3/3$. Write $r=\sqrt{3/2}\,\sin\chi$ and $z=\sin^2(\chi/2)$, so that $f=\cos^2\chi=(1-2z)^2$ and $r^2=6z(1-z)$. If the metric is $-N^2dt^2+dr^2/f+r^2d\Omega^2$, then
+\begin{equation}\label{N}\frac{N'(r)}N=\frac{m+r^3p_r}{r^2f}, \end{equation}
+and the condition $p_t=\rho$ is a linear equation for $N$, which in the variable $z$ reads
+$$z(1-z)N''+(1-2z)N'-4N=0 .$$
+Its solution that is regular at the centre is the series of Theorem~\ref{lower}; it is the Legendre function $P_\nu(\cos\chi)$ with $\nu(\nu+1)=-4$. The series converges for $|z|<1$ and has positive coefficients. From \eqref{N},
+$$p_r=\frac13\Big((1-2z)\frac{N'(z)}{N(z)}-1\Big),$$
+and $p_r=1$ at the centre because $c_1=4$.
+
+If $p_r=1$ at some $r>0$, the equation for $p_r'$ gives $p_r'<0$; so $p_r<1$ for $r>0$. If $p_r$ decreases to $0$ at some radius, then $2\le w/f$ there, because $rp_r'=2-w/f$ at $p_r=0$, and since $w/f$ increases with $r$, $p_r$ cannot become positive again. Hence there is at most one change of sign. The series, summed with fractions and with a bound for the remainder, has such a sign change at $z_*=0.35825847\ldots$ The mass there is $m=r^3/3=2\sqrt6\,(z(1-z))^{3/2}$, which gives the stated interval. At $z_*$ we have $p_r=0$ and $m/r=2z(1-z)\approx0.4598<\frac12$, so the interior can be joined to the Schwarzschild solution.\qed
+
+\section{Remarks}
+The energy condition used here, that no pressure exceeds the energy density, is what the dominant energy condition requires of positive pressures. It states that energy does not flow faster than light for any observer. Apart from the sign of $p_r$, this is the whole input. Theorem~\ref{upper} therefore shows how far general relativity alone limits the mass: to go from $7.3$ to about $4\,\Msun$ at nuclear density one must know that the matter is close to a fluid. Conversely, if a static spherical object has more than $7.31\,\Msun$ inside a sphere in which the density is nowhere below $2.7\times10^{14}\,\mathrm{g/cm^3}$, then it is a black hole, or its matter is under radial tension or has a pressure larger than its energy density.
+
+The result is for static spheres. Rotation increases the maximum mass of fluid stars, and a solid star need not be a sphere; neither case is covered.
+
+\begin{thebibliography}{9}\itemsep2pt
+\bibitem{rr} C.~E. Rhoades, R. Ruffini, Maximum mass of a neutron star, \emph{Phys. Rev. Lett.} 32 (1974) 324--327.
+\bibitem{hartle} J.~B. Hartle, Bounds on the mass and moment of inertia of non-rotating neutron stars, \emph{Phys. Rep.} 46 (1978) 201--247.
+\bibitem{hs} J.~B. Hartle, A.~G. Sabbadini, The equation of state and bounds on the mass of nonrotating neutron stars, \emph{Astrophys. J.} 213 (1977) 831--835.
+\bibitem{kb} V. Kalogera, G. Baym, The maximum mass of a neutron star, \emph{Astrophys. J.} 470 (1996) L61--L64.
+\bibitem{bl} R.~L. Bowers, E.~P.~T. Liang, Anisotropic spheres in general relativity, \emph{Astrophys. J.} 188 (1974) 657--665.
+\bibitem{hh} H. Heintzmann, W. Hillebrandt, Neutron stars with an anisotropic equation of state: mass, redshift and stability, \emph{Astron. Astrophys.} 38 (1975) 51--55.
+\bibitem{ks} P. Karageorgis, J.~G. Stalker, Sharp bounds on $2m/r$ for static spherical objects, \emph{Class. Quantum Grav.} 25 (2008) 195021.
+\bibitem{and} H. Andr\'easson, Sharp bounds on $2m/r$ of general spherically symmetric static objects, \emph{J. Differential Equations} 245 (2008) 2243--2266.
+\end{thebibliography}
+\end{document}
