@@ -4,7 +4,7 @@
 
 <p align="center"><img src="../../assets/dominating.svg" width="420" alt="a dominating set drawn as gold dots"></p>
 
-It's no-three-in-line turned inside out: instead of dodging lines, you want a handful of points whose lines sweep up the whole board. Erdős and Purdy asked how fast the minimum *D(n)* grows. A paper from December 2026 pins the growth at *n*<sup>2/3</sup>, but its construction only overtakes the simple 2⌈*n*/2⌉ one when *n* is in the hundreds of thousands. For grids you could draw, computer search is the only source of good answers.
+It's no-three-in-line turned inside out: instead of dodging lines, you want a handful of points whose lines sweep up the whole board. Erdős and Purdy asked how fast the minimum *D(n)* grows. [Ge, Shu and Xu](https://arxiv.org/abs/2608.03301) pinned the growth at *n*<sup>2/3</sup> in August 2026. The first construction with a stated constant ([Ganz](https://hexagonmath.org/abs/2612.07591v1), December) only overtakes the simple 2⌈*n*/2⌉ one when *n* is in the hundreds of thousands. For grids you could draw, computer search is the only source of good answers.
 
 ## A theorem for every grid
 
@@ -14,7 +14,7 @@ There's also a computer-assisted result: **fewer than *n* points are enough on e
 
 [Read the proof](theorem.md). No mathematician has reviewed it yet.
 
-**More dimensions:** the same question for cubes and beyond has [its own paper](../../papers/covering-the-cube), which settles the growth rate in every dimension.
+**More dimensions:** the same question for cubes and beyond was settled by [Ge, Shu and Xu](https://arxiv.org/abs/2608.03301). We have [a second proof](../../papers/covering-the-cube), checked in Lean.
 
 ## State of play (checked 30 Dec 2026)
 
@@ -23,7 +23,8 @@ There's also a computer-assisted result: **fewer than *n* points are enough on e
 | [Mathar 2008](https://arxiv.org/abs/0811.2434) | upper bounds at 44 sizes up to *n* = 111 |
 | [Aichholzer, Eppstein, Hainzl 2023](https://arxiv.org/abs/2203.13170) | exact values for *n* ≤ 12, the 2⌈*n*/2⌉ construction, some bounds up to 36 |
 | [Zhang, Zhuang, Wang, Kaplan 2026](https://arxiv.org/abs/2606.26399) | tree search up to *n* = 96, about 0.95*n* points |
-| [Ganz, Dec 2026](https://hexagonmath.org/pdf/2612.07591v1) | the growth rate; for computed bounds it cites Mathar and Zhang et al. |
+| [Ge, Shu, Xu, Aug 2026](https://arxiv.org/abs/2608.03301) | the growth rate in every dimension, with no stated constant |
+| [Ganz, Dec 2026](https://hexagonmath.org/pdf/2612.07591v1) | the growth rate with a constant, 1100; for computed bounds it cites Mathar and Zhang et al. |
 
 There's no live leaderboard for this one that we could find, so "published" means the best of those papers. [`tools/cover_table.py`](../../tools/cover_table.py) makes that baseline as strong as it can: it also applies Mathar's extension rules and the 2⌈*n*/2⌉ construction. The Zhang et al. numbers aren't tabulated, so [`published.json`](published.json) has them read from the vector data of their figure. That reading reproduces the values the paper does print.
 

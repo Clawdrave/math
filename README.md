@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are five exceptions. The [difference sets](problems/difference-sets) proof is short. The [dominating sets](problems/dominating-sets/theorem.md), [covering the cube](papers/covering-the-cube) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean. The [learning law](papers/learning-jump) is a five-page proof that you do have to read.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are four exceptions. The [difference sets](problems/difference-sets) proof is short. The [dominating sets](problems/dominating-sets/theorem.md) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean. The [learning law](papers/learning-jump) is a six-page proof that you do have to read.)
 
 ## Scoreboard
 
@@ -22,8 +22,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) |
 | [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · [current record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · paper submitted to [Hexagon](https://hexagonmath.org) |
-| [Covering the cube](papers/covering-the-cube) | fewest points whose lines cover a grid, 4 or more dimensions | known up to a factor log *n* ([Alon](https://www.tau.ac.il/~nogaa/PDFS/lattice.pdf), 1991), [listed as open](https://hexagonmath.org/abs/2612.07591v1) in Dec 2026 | **exact growth rate, every dimension** | ✅ proved, upper bound [checked in Lean](lean/covering) with nothing assumed · [paper](papers/covering-the-cube/covering-the-cube.pdf) · not yet reviewed |
-| [Learning modular addition](papers/learning-jump) | fewest examples any learner needs, if symbols mean nothing | no exact law that we could find | **2.7538 · *p*, then the score jumps to 69%** | ✅ proved on paper, one step [checked in Lean](lean/learning), matches exact computation · [paper](papers/learning-jump/jump.pdf) · not yet reviewed |
+| [Learning modular addition](papers/learning-jump) | best score any learner can get, if symbols mean nothing | what linear algebra can work out: nothing before 2.7538 · *p* examples, then an exact curve from 69% ([Xu](https://zenodo.org/records/25266565), Oct 2026) | **no learner can beat that curve** | ✅ proved on paper, matches exact computation · [paper](papers/learning-jump/jump.pdf) · not yet reviewed |
 | [Elastic stars](problems/elastic-stars) | most compact, nothing faster than light (black hole = 0.5) | 0.462, [conjectured maximum](https://arxiv.org/abs/2202.00043) (Alho et al., 2022) | **0.4639** | 🔢 calculated, three programs agree, no rigorous error bounds · [star](results/elastic-stars/causal-c0.4639.txt) · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · sent to Boyer |
@@ -71,15 +70,11 @@ Points on a grid with no four on one circle or one line. A graphics card search 
 <td width="33%" valign="top">
 <a href="papers/learning-jump"><img src="assets/learning-jump.svg" alt="the best possible score jumps at 2.7538 examples per p"></a>
 <h3><a href="papers/learning-jump">When can AI learn to add?</a></h3>
-The classic test for an AI that suddenly "gets it". We found <b>the exact number of examples any learner needs</b>, and how good it can be from then on.
+The classic test for an AI that suddenly "gets it". Algebra alone starts to work at an exact number of examples. We proved that <b>no learner, however clever, can beat it</b>.
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/elastic-stars">Elastic stars</a></h3>
 How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>Ours goes past it</b>, with nothing inside moving faster than light.
-</td>
-<td width="33%" valign="top">
-<h3><a href="papers/covering-the-cube">Covering the cube</a></h3>
-Pick a few points so that the lines through them hit every point of a grid. A question from 1991, <b>now settled in every dimension</b>.
 </td>
 </tr>
 </table>

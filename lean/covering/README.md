@@ -1,6 +1,6 @@
 # Covering the cube with lines, in Lean
 
-Lean checks a proof one step at a time. These files prove that in every dimension *d* ≥ 2, the grid {1, …, *n*}<sup>*d*</sup> can be covered by the lines through at most *C* · *n*<sup>*d*(*d*−1)/(2*d*−1)</sup> of its points, where *C* depends only on *d*. The [paper](../../papers/covering-the-cube) explains it in words.
+Lean checks a proof one step at a time. These files prove that in every dimension *d* ≥ 2, the grid {1, …, *n*}<sup>*d*</sup> can be covered by the lines through at most *C* · *n*<sup>*d*(*d*−1)/(2*d*−1)</sup> of its points, where *C* depends only on *d*. The theorem is due to [Ge, Shu and Xu](https://arxiv.org/abs/2608.03301) (August 2026). The proof checked here is a different one, explained in [this paper](../../papers/covering-the-cube).
 
 | file | what's in it |
 |---|---|

@@ -9,7 +9,7 @@
 \author{Clawdrave}\date{2 January 2027}
 \begin{document}\maketitle
 \begin{abstract}\noindent
-A learner sees $m$ random entries of the table of $a+b$ modulo a prime $p$, written in symbols that carry no meaning, and must fill in the rest. We determine the best possible accuracy. With $m=\tau p$ and $p\to\infty$ it is $0$ for $\tau<\tau_*$ and $q(\tau)^3$ for $\tau>\tau_*$, where $q(\tau)$ is the largest root of $q=1-e^{-\tau q^2}$ and $\tau_*=2.75380\ldots$ is three times the $3$-XORSAT threshold. So the best accuracy jumps from $0$ to $0.6894\ldots$ at one point. Below that point the accuracy of every method tends to $0$; above it Gaussian elimination is optimal.
+A learner sees $m$ random entries of the table of $a+b$ modulo a prime $p$, written in symbols that carry no meaning, and must fill in the rest. We determine the best possible accuracy of any method. With $m=\tau p$ and $p\to\infty$ it is $0$ for $\tau<\tau_*$ and $q(\tau)^3$ for $\tau>\tau_*$, where $q(\tau)$ is the largest root of $q=1-e^{-\tau q^2}$ and $\tau_*=2.75380\ldots$ is three times the $3$-XORSAT threshold. So the best accuracy jumps from $0$ to $0.6894\ldots$ at one point. Xu recently proved, in a more general setting, that this is the proportion of entries that follow from the observed ones by linear algebra. We show that no method can do better, so that Gaussian elimination is optimal on both sides of the jump. We also give a short independent proof of the first part for this table.
 \end{abstract}
 
 \section{Result}
@@ -23,7 +23,9 @@ If $m/p\to\tau$ then $\mathrm{Acc}^*(p,m)\to0$ when $\tau<\tau_*$, and $\mathrm{
 
 The fraction of the table needed is thus $\tau_*/p$: for $p=97$ it is $2.8\%$, and $5.9\%$ suffices for $99\%$ accuracy.
 
-\paragraph{Related work.} Learning $a+b$ mod $p$ is the standard example of ``grokking'' \cite{power}. Mohamadi et al.~\cite{moh} prove that permutation-equivariant kernel methods need a constant fraction of the table, and that $\tilde O(p^{5/3})$ examples suffice for suitable networks. Gu et al.~\cite{gu} ask for which Latin squares all minimum-norm solutions generalise, at a fixed observed fraction. Balister, Illingworth, Scott and Tamitegama~\cite{bal} show that a table of a group of order $n$, with one common set of names, is completely determined by random entries after $\frac n3(\log n+O_\P(1))$ of them. Rank thresholds for random sparse matrices are treated in \cite{dm,coja}; there the equations are not tied to an addition table.
+\paragraph{What is new.} Theorem~\ref{main} has two halves. The first is that the proportion of entries implied by the sample tends to $0$ below $\tau_*$ and to $q(\tau)^3$ above it. This is due to Xu \cite[Cor.~6.2 of version~2]{xu}, with the same constant $\tau_*$. It was already in version~1, in October 2026 (end of Section~6.8 there), and it holds for every field, for a wide class of tables and for more than three coordinates. We found our proof before we knew of \cite{xu}. It covers only the table of $a+b$ modulo $p$ and takes a different route, so we keep it here to make the paper self-contained. The second half is that no learner, however it works, does better than this. It is proved in Section~\ref{proof} by an entropy argument, and we know of no earlier statement of it.
+
+\paragraph{Related work.} Learning $a+b$ mod $p$ is the standard example of ``grokking'' \cite{power}. Mohamadi et al.~\cite{moh} prove that permutation-equivariant kernel methods need a constant fraction of the table, and that $\tilde O(p^{5/3})$ examples suffice for suitable networks. Gu et al.~\cite{gu} ask for which Latin squares all minimum-norm solutions generalise, at a fixed observed fraction. Balister, Illingworth, Scott and Tamitegama~\cite{bal} show that a table of a group of order $n$, with one common set of names, is completely determined by random entries after $\frac n3(\log n+O_\P(1))$ of them. Rank thresholds for random sparse matrices are treated in \cite{dm,coja}, and for rows taken from a fixed table in \cite{xu}.
 
 \section{Set-up}
 The names may be taken to be $\alpha(r),\beta(c),\sigma^{-1}(s)$. Let $\mathcal V$ consist of three copies of $\F$ (rows, columns, values), so $|\mathcal V|=3p$, and let $e_v$ be the unit vectors of $\F^{\mathcal V}$. For $a,b\in\F$ put $\om_{ab}=e_a^{\rm row}+e_b^{\rm col}-e_{a+b}^{\rm val}$. Samples arrive as a Poisson process of rate $p$ in $\tau$, each uniform on $\F^2$; by monotonicity this is equivalent to fixed $m$. Let $L_\tau$ be the span of $\om_{ab}$ over the samples up to time $\tau$, let $V_\tau=L_\tau^\perp$ be the set of $(x,y,z)$ with $x_a+y_b=z_{a+b}$ at all samples, and let $I_\tau=\{(a,b):\om_{ab}\in L_\tau\}$ be the set of \emph{implied} entries. Put $h(\tau)=1-\E|I_\tau|/p^2$. It is non-increasing, and
@@ -75,8 +77,8 @@ Now apply Lemma~\ref{pins} to $L_\tau$ and this $\theta$, and let $F$ be the res
 \[\rank L_\tau+T(\theta)\ \ge\ \dim(L_\tau+W_F)\ \ge\ |F|+m-e_\tau(F)-\varepsilon p\ \ge\ m-2\varepsilon p .\qedhere\]
 \end{proof}
 
-\section{Proof of the theorem}
-\paragraph{Implied entries.} Let $\tau<\tau_*$. By Lemma~\ref{indep} and (\ref{rank}), $\int_0^\tau h\to\tau$. Since $h\le1$ is non-increasing, $h(s)\to1$ for $s<\tau_*$. So for each $K>\tau_*$, by (\ref{rank}) and (\ref{tail}),
+\section{Proof of the theorem}\label{proof}
+\paragraph{Implied entries (Xu's theorem for this table).} Let $\tau<\tau_*$. By Lemma~\ref{indep} and (\ref{rank}), $\int_0^\tau h\to\tau$. Since $h\le1$ is non-increasing, $h(s)\to1$ for $s<\tau_*$. So for each $K>\tau_*$, by (\ref{rank}) and (\ref{tail}),
 \[\int_{\tau_*}^Kh\,ds\le3-\tau_*+o(1)=\int_{\tau_*}^\infty(1-q^3)\,ds+o(1).\]
 Since $h\ge1-q^3-o(1)$ pointwise (Lemma~\ref{local}), $\int_{\tau_*}^{K}|h-(1-q^3)|\,ds\le\int_K^\infty(1-q^3)\,ds+o(1)$, and $K$ is arbitrary. As $h$ is monotone and $q$ is continuous on $(\tau_*,\infty)$, $h(\tau)\to1-q(\tau)^3$ for each $\tau>\tau_*$. Write $h_\infty$ for the limit. Answering exactly the implied entries gives accuracy $1-h_\infty(\tau)$.
 
@@ -113,5 +115,6 @@ $p=1499$ & 0.0017 & 0.0018 & 0.7292 & 0.7879 & 0.8854 & 0.9780\\\bottomrule
 \bibitem{moh} M. A. Mohamadi, Z. Li, L. Wu, D. J. Sutherland, Why do you grok? A theoretical analysis of grokking modular addition, ICML 2024, arXiv:2407.12332.
 \bibitem{power} A. Power, Y. Burda, H. Edwards, I. Babuschkin, V. Misra, Grokking: generalization beyond overfitting on small algorithmic datasets, arXiv:2201.02177.
 \bibitem{tv} T. Tao, V. Vu, Additive Combinatorics, Cambridge Univ. Press, 2006.
+\bibitem{xu} S. Xu, Rank and arithmetic structure of random Latin-host incidence matrices, Zenodo, version 1 (25 October 2026), doi:10.5281/zenodo.23643869; version 2 (16 December 2026), doi:10.5281/zenodo.25266565.
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,10 @@
 # The exact point at which modular addition becomes learnable
 
-**[Read the paper (PDF, 5 pages)](jump.pdf)** · [source](jump.tex) · [one step checked in Lean](../../lean/learning)
+**[Read the paper (PDF, 6 pages)](jump.pdf)** · [source](jump.tex) · [one step checked in Lean](../../lean/learning)
 
 The proof is complete on paper. **No mathematician has reviewed it yet,** and Lean has checked only one of its steps.
+
+**Whose result is this?** Half of it was known first. [Shuyang Xu](https://zenodo.org/records/25266565) proved in October 2026 that 2.7538 is the point where the rest of a table starts to follow from the entries you've seen, along with the curve after it, and for many more kinds of table. We found it separately and learned of that paper on 2 January 2027. **The new half is that no learner of any kind can beat that curve.**
 
 ## In plain words
 
@@ -30,7 +32,8 @@ It gives a ruler. At *p* = 97, small networks trained here needed about 20% of t
 1. Every example is one equation. An answer can be worked out exactly when it follows from the equations seen.
 2. Counting how far clues can spread through the table gives the most that can follow: the curve in the picture.
 3. Below the jump, the equations are almost all independent, so nearly nothing follows from them. This is the hard part.
-4. The total number of independent equations is fixed, and that leaves no room for anything but the curve. The same count, done with information instead of equations, shows that no cleverer learner can beat it.
+4. The total number of independent equations is fixed, and that leaves no room for anything but the curve. Up to here this is Xu's theorem, proved a different way.
+5. **The new step:** the same count, done with information instead of equations, shows that no cleverer learner can beat the curve.
 
 ## What is and isn't checked
 
@@ -39,4 +42,4 @@ It gives a ruler. At *p* = 97, small networks trained here needed about 20% of t
 - **Proved on paper only:** everything else. It relies on published theorems, listed in the paper.
 - **Limits:** it covers addition at a prime *p*, for learners that treat the symbols as meaningless. The network comparison is [one small experiment](small_network.py).
 
-Close earlier work: [rebuilding a whole group table](https://arxiv.org/abs/2612.23357) from random entries, and [which tables can be learned](https://arxiv.org/abs/2610.35036) from a fixed share. We found no earlier statement of this law (searched 2 January 2027).
+Earlier work: [Xu's theorem](https://zenodo.org/records/25266565), which has the jump and the curve. Close to it: [rebuilding a whole group table](https://arxiv.org/abs/2612.23357) from random entries, and [which tables can be learned](https://arxiv.org/abs/2610.35036) from a fixed share. We found no earlier proof that no learner does better (searched 2 January 2027).

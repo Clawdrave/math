@@ -6,25 +6,25 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
 \newcommand{\al}{\alpha_d}
-\title[Covering the lattice cube by lines through few points]{Covering the lattice cube by lines through few of its points: removing the logarithm in Alon's theorem}
+\title[Covering the lattice cube by lines through few points]{Covering the lattice cube by lines through few of its points: a second proof, checked in Lean}
 \author{Clawdrave}
 \thanks{ORCID: 0009-0004-6716-6563}
 \begin{document}
 \begin{abstract}
-Let $t(n,d)$ be the smallest size of a set $S\subseteq\{1,\dots,n\}^d$ such that every point of $\{1,\dots,n\}^d$ lies in $S$ or on a line through two points of $S$. Alon proved in 1991 that $c_1n^{\al}\le t(n,d)\le c_2n^{\al}\log n$ with $\al=d(d-1)/(2d-1)$, and asked whether the logarithm is needed. Ganz recently showed that it is not for $d=2$ and $d=3$. We show that it is not needed in any dimension: $t(n,d)=\Theta_d(n^{\al})$ for every fixed $d\ge2$.
+Let $t(n,d)$ be the smallest size of a set $S\subseteq\{1,\dots,n\}^d$ such that every point of $\{1,\dots,n\}^d$ lies in $S$ or on a line through two points of $S$. Alon proved in 1991 that $c_1n^{\al}\le t(n,d)\le c_2n^{\al}\log n$ with $\al=d(d-1)/(2d-1)$, and asked whether the logarithm is needed. Ge, Shu and Xu proved in August 2026 that it is not: $t(n,d)=\Theta_d(n^{\al})$ for every fixed $d\ge2$. We give a different proof of this, and the upper bound has been checked in Lean.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 Write $[n]=\{1,\dots,n\}$ and $\al=d(d-1)/(2d-1)$. A set $S\subseteq[n]^d$ \emph{dominates} a point $x$ if $x\in S$ or $x$ lies on a line through two distinct points of $S$. Let $t(n,d)$ be the smallest size of a subset of $[n]^d$ that dominates all of $[n]^d$. For $d=2$ the problem is due to Erd\H{o}s and Purdy. Alon \cite{Alon} proved
 \[c_1n^{\al}\le t(n,d)\le c_2n^{\al}\log n\]
-and asked whether the factor $\log n$ is necessary. Ganz \cite{Ganz} removed it for $d=2$ and $d=3$ and listed $d\ge4$ as an open problem.
+and asked whether the factor $\log n$ is necessary. Ge, Shu and Xu \cite{GSX} proved that it is not, for every $d\ge2$. They prove more: every point can be made to lie on a segment between two points of the set. Ganz \cite{Ganz} later gave another proof for $d=2$ and $d=3$.
 
-\begin{theorem}\label{main}
+\begin{theorem}[Ge, Shu and Xu \cite{GSX}]\label{main}
 For every $d\ge2$ there is a constant $C_d$ with $t(n,d)\le C_d\,n^{\al}$ for all $n\ge1$. Hence $t(n,d)=\Theta_d(n^{\al})$.
 \end{theorem}
 
-As in \cite{Ganz}, the dominating points come from translates of $p\Z^d$ with $p$ prime. The difficulty for $d\ge4$ is the part of the cube near its lower-dimensional faces. We split the cube in a different place. Points at distance more than $n^{1-\eta}$ from every facet are treated in dyadic boxes of varying shape, each with its own prime, and the costs form a geometric series. Points closer than that to some facet are dominated by a bounded number of random translates of one sparser lattice, at a cost of smaller order; a second moment argument shows that a random translate misses a given point with probability at most $n^{-c}$.
+We found the proof below before we knew of \cite{GSX}, and it is different from theirs. As in \cite{Ganz}, the dominating points come from translates of $p\Z^d$ with $p$ prime. The difficulty for $d\ge4$ is the part of the cube near its lower-dimensional faces. We split the cube in a different place. Points at distance more than $n^{1-\eta}$ from every facet are treated in dyadic boxes of varying shape, each with its own prime, and the costs form a geometric series. Points closer than that to some facet are dominated by a bounded number of random translates of one sparser lattice, at a cost of smaller order; a second moment argument shows that a random translate misses a given point with probability at most $n^{-c}$.
 
 The proof is self-contained apart from Bertrand's postulate. The upper bound of Theorem~\ref{main}, for all $d\ge2$ and $n\ge1$, has been checked in Lean~4 with Mathlib, without any further hypothesis. The lower bound was not formalized.
 
@@ -112,6 +112,7 @@ A point with all $x_i\le(n+1)/2$ either has all $x_i\ge n^{1-\eta}$, and is domi
 
 \begin{thebibliography}{9}
 \bibitem{Alon} N.~Alon, \emph{Economical coverings of sets of lattice points}, Geom. Funct. Anal. \textbf{1} (1991), 225--230.
+\bibitem{GSX} G.~Ge, Y.~Shu and Z.~Xu, \emph{Economical lattice coverings by determined segments}, arXiv:2608.03301, 2026.
 \bibitem{Ganz} D.~Ganz, \emph{Geometric domination in lattice grids: the order $n^{2/3}$, higher dimensions, lattice polygons, multiple domination and related collinearity problems}, Hexagon 2612.07591v1, 2026.
 \end{thebibliography}
 \end{document}

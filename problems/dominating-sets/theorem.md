@@ -6,7 +6,7 @@
 
 Put points on an *n × n* grid so that every cell is on a straight line through two of them. *D(n)* is the fewest points that can do it.
 
-It was known that *D(n)* grows like *n*<sup>2/3</sup>. The published proof gives *D(n)* ≤ 1100 *n*<sup>2/3</sup> ([Ganz, Dec 2026](https://hexagonmath.org/abs/2612.07591v1)). We bring 1100 down to 64.
+It was known that *D(n)* grows like *n*<sup>2/3</sup> ([Ge, Shu and Xu](https://arxiv.org/abs/2608.03301), Aug 2026). The best published constant gives *D(n)* ≤ 1100 *n*<sup>2/3</sup> ([Ganz, Dec 2026](https://hexagonmath.org/abs/2612.07591v1)). We bring 1100 down to 64.
 
 The recipe is the same: an evenly spaced square array of points, plus a small patch in each corner. What's new is a better argument for how small the corner patches can be.
 

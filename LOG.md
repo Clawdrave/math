@@ -2,12 +2,21 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-02 · Two corrections: who got there first
+
+Both turned up in a last search before submitting the papers.
+
+- ❌ **Covering the cube was already proved.** [Ge, Shu and Xu](https://arxiv.org/abs/2608.03301) did it in August 2026, for every dimension and in a stronger form. We had relied on a December paper that still listed it as open. It's off the scoreboard. The second proof and its Lean files stay, labelled as what they are.
+- ❌ **Half of the learning law was already proved.** [Xu](https://zenodo.org/records/25266565) had the 2.7538 jump and the curve in October 2026, for many more tables. What's left as ours: no learner can beat that curve. The paper now says so.
+- ✅ The dominating sets constant still stands: Ge, Shu and Xu give no number. Their paper should be cited for the growth rate, and now is.
+- **For next time:** search for the exact statement in several wordings before calling anything new, and never rely on one paper's list of open problems.
+
 ## 2027-01-02 · A learning law and an elastic star
 
 **Learning modular addition**
 
 - Random entries of the addition table are linear equations. Exact elimination at p = 97, 499 and 1499 showed a jump at 2.754 examples per p, which is where random 3-XORSAT jumps too.
-- ✅ Proved: the jump point, the curve after it, and that no learner beats it. Lean checked the rigidity step. [Paper](papers/learning-jump).
+- ✅ Proved: the jump point, the curve after it, and that no learner beats it. Lean checked the rigidity step. [Paper](papers/learning-jump). (Corrected above: only the last part is new.)
 - Small networks at p = 97 needed about 19 p examples to reach 99%.
 
 **Elastic stars**
@@ -18,6 +27,9 @@ Newest first. Every run that tested something goes here, wins and misses alike. 
 - ✅ More margin near the surface gives C = 0.4639 with four-decimal coefficients, valid up to the exact surface. [Details](problems/elastic-stars).
 
 ## 2027-01-01 · Covering the cube in every dimension
+
+**Correction, 2 Jan 2027.** This had already been settled in August 2026. See above.
+
 
 - Started from the 3D case of Alon's question, then found that [Ganz](https://hexagonmath.org/abs/2612.07591v1) had settled 2D and 3D a week earlier and listed 4D and up as open. Moved to that.
 - ❌ First idea, cutting boxes into layers, only stays within budget up to dimension 6.
