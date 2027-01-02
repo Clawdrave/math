@@ -14,7 +14,7 @@ Show a learner some random sums, written in symbols that mean nothing to it, and
 
 **2.7538 × *p* of them.** With fewer, even a perfect learner gets almost nothing right. Just past that point the best possible score jumps straight to 69%, then climbs along an exact curve.
 
-<p align="center"><img src="../../assets/learning-jump.svg" width="640" alt="best possible accuracy jumps from 0 to 69 percent at 2.7538 examples per p; small trained networks need about 19"></p>
+<p align="center"><img src="../../assets/learning-jump.svg" width="640" alt="best possible accuracy jumps from 0 to 69 percent at 2.7538 examples per p; small networks need about 19 after a short training run"></p>
 
 | examples ÷ *p* | 2.65 | 2.85 | 3.00 | 3.50 | 5.00 |
 |---|--:|--:|--:|--:|--:|
@@ -25,7 +25,7 @@ The law is exact as *p* grows. For a fixed *p* the jump is slightly blurred.
 
 ## Why it matters
 
-It gives a ruler. At *p* = 97, small networks trained here needed about 20% of the table to reach 99%. A perfect learner needs about 6%.
+It gives a ruler. At *p* = 97, small networks trained here needed about 20% of the table to reach 99%, or about 15% when trained ten times longer. A perfect learner needs about 6%.
 
 ## How it works
 
@@ -38,8 +38,8 @@ It gives a ruler. At *p* = 97, small networks trained here needed about 20% of t
 ## What is and isn't checked
 
 - **Checked in Lean:** the rigidity step. If nearly every entry is explained, the explanation is the true one.
-- **Checked by computer, not proof:** the formula, against exact elimination, by [two](exact_check.rs) [programs](../../verify/learning_jump.py).
+- **Checked by computer, not proof:** the formula, against exact elimination, by three separate programs ([one](exact_check.rs), [two](../../verify/learning_jump.py), [three](reproduction)).
 - **Proved on paper only:** everything else. It relies on published theorems, listed in the paper.
-- **Limits:** it covers addition at a prime *p*, for learners that treat the symbols as meaningless. The network comparison is [one small experiment](small_network.py).
+- **Limits:** it covers addition at a prime *p*, for learners that treat the symbols as meaningless. The network comparison is [one small experiment](reproduction), and it depends on how the network is trained.
 
 Earlier work: [Xu's theorem](https://zenodo.org/records/25266565), which has the jump and the curve. Close to it: [rebuilding a whole group table](https://arxiv.org/abs/2612.23357) from random entries, and [which tables can be learned](https://arxiv.org/abs/2610.35036) from a fixed share. We found no earlier proof that no learner does better (searched 2 January 2027).

@@ -17,7 +17,7 @@ Both turned up in a last search before submitting the papers.
 
 - Random entries of the addition table are linear equations. Exact elimination at p = 97, 499 and 1499 showed a jump at 2.754 examples per p, which is where random 3-XORSAT jumps too.
 - ✅ Proved: the jump point, the curve after it, and that no learner beats it. Lean checked the rigidity step. [Paper](papers/learning-jump). (Corrected above: only the last part is new.)
-- Small networks at p = 97 needed about 19 p examples to reach 99%.
+- Small networks at p = 97 needed about 19 p examples to reach 99%. Trained ten times longer, they needed about 15 p. [Scripts and results](papers/learning-jump/reproduction).
 
 **Elastic stars**
 
