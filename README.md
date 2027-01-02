@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are four exceptions. The [difference sets](problems/difference-sets) proof is short. The [dominating sets](problems/dominating-sets/theorem.md) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean. The [learning law](papers/learning-jump) is a six-page proof that you do have to read.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are five exceptions. The [difference sets](problems/difference-sets) proof is short. The [dominating sets](problems/dominating-sets/theorem.md) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean. The [learning law](papers/learning-jump) is a six-page proof that you do have to read. The [ceiling for elastic stars](papers/elastic-star#the-ceiling) is a two-page argument plus a surface that two programs check.)
 
 ## Scoreboard
 
@@ -24,6 +24,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · [paper on Hexagon](https://hexagonmath.org/2701.01424v1) · not yet reviewed |
 | [Learning modular addition](papers/learning-jump) | best score any learner can get, if symbols mean nothing | what linear algebra can work out: nothing before 2.7538 · *p* examples, then an exact curve from 69% ([Xu](https://zenodo.org/records/25266565), Oct 2026) | **no learner can beat that curve** | ✅ proved on paper, matches exact computation · paper on [Hexagon](https://hexagonmath.org/2701.01491) and [Zenodo](https://doi.org/10.5281/zenodo.25891836) · not yet reviewed |
 | [Elastic stars](problems/elastic-stars) | most compact, nothing faster than light (black hole = 0.5) | 0.462, [conjectured maximum](https://arxiv.org/abs/2202.00043) (Alho et al., 2022) | **0.4639** | ✅ proved with guaranteed error bounds, by two separate programs · [paper](papers/elastic-star) · not yet reviewed |
+| [Elastic stars](papers/elastic-star#the-ceiling) | lowest ceiling proved for all of them (non-negative pressure) | 0.4815 ([Karageorgis and Stalker](https://arxiv.org/abs/0707.3632), 2007) | **0.4652** | ✅ proved, two separate programs agree · [paper](papers/elastic-star) · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · sent to Boyer |
 | [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · sent to Boyer |
@@ -74,7 +75,7 @@ The classic test for an AI that suddenly "gets it". Algebra alone starts to work
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/elastic-stars">Elastic stars</a></h3>
-How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>We proved that ours goes past it</b>, with nothing inside moving faster than light.
+How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>We proved that ours goes past it</b>, and that no such star reaches 0.4652. The true limit is now known to within 0.0013.
 </td>
 </tr>
 </table>
@@ -118,6 +119,7 @@ python verify/magiccube.py results/multiplicative-cubes/*.txt   # and the cubes
 
 python verify/circle.py results/circle/*.rle                    # no four on a circle
 python verify/elastic_star.py results/elastic-stars/*.txt       # the elastic star
+python papers/elastic-star/check_fence.py papers/elastic-star/fence.json   # no elastic star is more compact than 0.4652
 python verify/learning_jump.py                                  # the learning law against exact elimination
 ```
 

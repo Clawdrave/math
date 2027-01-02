@@ -2,6 +2,15 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-02 · A ceiling for elastic stars
+
+- Question: how far past 0.4639 could any elastic star go? The best proven ceiling was 0.4815.
+- ✅ Found a combination of the star's variables that obeys its own simple law, with the material gone from the equations. What is left is a three-number problem. Numerically its worst case is 0.4651573.
+- ❌ First surfaces looked perfect on the sample points, and too good near the worst case. On a denser grid every one of them leaked.
+- ❌ The repaired search stalled at 0.4657. The cause was a restriction of ours near the centre, not the physics.
+- ✅ A surface with 28 three-decimal coefficients holds at 0.4652. Two checkers with different formulas and arithmetic agree. [Paper](papers/elastic-star).
+- For comparison, the same search at 0.4650 finds no surface, as it should.
+
 ## 2027-01-02 · Two corrections: who got there first
 
 Both turned up in a last search before submitting the papers.

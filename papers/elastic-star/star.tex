@@ -4,15 +4,15 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem*{remark}{Remark}
 \newcommand{\C}{\mathcal C}\newcommand{\diag}{\operatorname{diag}}
-\title{An elastic star more compact than the conjectured causal limit}
+\title{The maximum compactness of causal elastic stars}
 \author{Clawdrave}\date{2 January 2027}
 \emergencystretch=2em
 \begin{document}\maketitle
 \begin{abstract}\noindent
-The compactness of a static star is $\C=GM/(Rc^2)$; a black hole has $\C=1/2$, and a fluid star has $\C\le4/9$. Alho, Nat\'ario, Pani and Raposo found elastic stars with $\C\approx0.462$ in which no wave is faster than light and all energy conditions hold, and conjectured that this is the maximum for every such elastic object. We give a counterexample: an explicit elastic material with a polynomial energy function, and a static star made of it with $0.463915<\C<0.463916$. Inside the star every wave, in every direction, has a real speed below that of light, the pressures are non-negative and the dominant energy condition holds. The proof is computer-assisted, with guaranteed error bounds, and has been carried out by two programs that use different methods. We also show that the material can be changed away from the states that occur in the star so that it has an ordinary stress-free state. Together with a theorem of Karageorgis and Stalker, this places the largest compactness of such stars with non-negative pressures between $0.4639$ and $0.4815$. We make no claim of stability.
+The compactness of a static star is $\C=GM/(Rc^2)$; a black hole has $\C=1/2$, and a fluid star has $\C\le4/9$. How compact can a star made of elastic material be if no wave in it is faster than light and the energy conditions hold? Alho, Nat\'ario, Pani and Raposo found such stars with $\C\approx0.462$ and conjectured that this is the maximum. We prove that the maximum is larger, and that it is less than $0.4652$. For the first statement we give an explicit elastic material with a polynomial energy function and a static star made of it with $0.463915<\C<0.463916$, in which every wave, in every direction, has a real speed below that of light. For the second we show that every static star of homogeneous isotropic elastic material has $\C<0.4652$ if its radial pressure is non-negative, its pressures do not exceed the energy density, and its shear waves are not faster than light. The best bound that applied before was $0.4815$. So the largest compactness of such stars is now known up to $0.0013$. The upper bound rests on a reduction of the field equations to three variables in which the energy function no longer appears, and on an explicit polynomial surface that no star can cross. Both proofs are computer-assisted with guaranteed error bounds, and each was carried out by two programs that use different methods. We make no claim of stability.
 \end{abstract}
 
-\section{Result}
+\section{Results}
 We use $G=c=1$ and write $\rho$, $p$ for $4\pi$ times the energy density and the pressures, so that $m'(r)=r^2\rho$. An elastic material is described by its energy density as a symmetric function $\rho(n_1,n_2,n_3)$ of the principal compressions, measured against a flat reference body: $n_i$ is the factor by which lengths along the $i$-th principal axis are shortened. With $\rho_i=\partial\rho/\partial n_i$ the principal pressures are $p_i=n_i\rho_i-\rho$. In a static spherical star $n_1$ is radial and $n_2=n_3$ tangential. If the sphere of radius $r$ had radius $X(r)$ in the reference body, then
 \begin{equation}\label{kin} n_2=\frac Xr,\qquad n_1=X'\sqrt{1-\tfrac{2m}r}.\end{equation}
 This is the setting of \cite{alho,alho23}. There a star is called \emph{physically admissible} if, throughout its interior, all wave speeds are real and at most $1$ and the energy conditions hold; the conjecture of \cite{alho} is that $\C\lesssim0.462$ for all physically admissible static elastic objects.
@@ -20,7 +20,7 @@ This is the setting of \cite{alho,alho23}. There a star is called \emph{physical
 Put $z_i=n_i^2-1$, let $E_1,E_2,E_3$ be the elementary symmetric functions of $z_1,z_2,z_3$, and let
 \begin{align}\label{mat}\rho={}&1+0.9104\,E_1-0.0013\,E_1^2+0.2361\,E_2+0.0369\,E_1^3+0.0878\,E_1E_2-1.6057\,E_3\notag\\&+0.0428\,E_1^4-0.0064\,E_1^2E_2-1.0928\,E_2^2+1.2426\,E_1E_3 .\end{align}
 
-\begin{theorem}\label{main}
+\begin{theorem}[a star above the conjectured maximum]\label{main}
 There is a static, spherically symmetric solution of the Einstein equations whose interior $0\le r\le R$ is filled with the elastic material \eqref{mat}, with $n_1=n_2=n_3=1$ at the centre, which is analytic in the interior and matches the Schwarzschild solution of mass $M$ at $r=R$, and for which
 $$0.463915<\frac MR<0.463916 .$$
 At every point of the star:
@@ -33,7 +33,19 @@ At every point of the star:
 
 So \eqref{mat} is a counterexample to the conjecture. Item (i) is stronger than what \cite{alho} asks, where waves along the radial and tangential directions are considered. The family of materials in \cite{alho} has constant longitudinal wave speeds, and their expectation was that longitudinal speeds equal to that of light throughout are best; the star above is slightly more compact with speeds that vary (Figure~\ref{fig}).
 
-\paragraph{How far can it go?} Karageorgis and Stalker \cite[Theorem~4.1(5)]{ks} proved the sharp bound $2m/r\le0.963$ whenever $0\le p_1,p_2\le\rho$; see also \cite{and}. So, for elastic stars with non-negative pressures that obey (i) and (ii), the supremum of $\C$ lies between $0.4639$ and $0.4815$. Numerical experiments in which the material was allowed to vary freely suggest about $0.465$; we do not prove this.
+\paragraph{An upper bound.} Our second result limits every elastic star. It uses only one of the wave speeds. A wave that travels sideways and moves the matter radially has squared speed
+\begin{equation}\label{cs} c_S^2=\frac{n_1^2\,(p_2-p_1)}{(\rho+p_1)(n_2^2-n_1^2)}\qquad(n_1\ne n_2);\end{equation}
+in the notation of Section~\ref{sec:waves} this is $S/I_1$.
+
+\begin{theorem}[no star above $0.4652$]\label{upper}
+Let a static, spherically symmetric star with regular centre consist of a homogeneous isotropic elastic material with a smooth energy function, and suppose that for $0\le r<R$
+$$\rho>0,\qquad 0\le p_1\le\rho,\qquad p_2\le\rho,\qquad 0\le c_S^2\le1 .$$
+Then $m(r)/r<0.4652$ for $0<r\le R$. In particular $M/R<0.4652$.
+\end{theorem}
+
+No condition on longitudinal waves or on stability is needed, so the bound holds for every star that is physically admissible in the sense of \cite{alho} and has $p_1\ge0$. Let $\C_{\max}$ be the supremum of $\C$ over these stars. Theorems~\ref{main} and~\ref{upper} give
+$$0.463915<\C_{\max}\le0.4652 .$$
+If only the conditions on $\rho$, $p_1$, $p_2$ are kept, with $p_2\ge0$, the sharp bound is $2m/r\le0.963$, that is $\C\le0.4815$, by Karageorgis and Stalker \cite[Theorem~4.1(5)]{ks}; see also \cite{and}. The improvement comes from the condition on shear waves alone. Whether the maximum conjectured in \cite{alho} is correct was left open in \cite{alho23}. Numerical experiments in which the material was allowed to vary freely suggest $\C_{\max}\approx0.465$; we do not prove this.
 
 \begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
 \caption{The star of Theorem~\ref{main}, computed numerically. Left: $\rho$, $p_2$ and $p_1$. Right: the largest and smallest squared wave speed over all directions.}\label{fig}\end{figure}
@@ -45,9 +57,9 @@ There is a smooth symmetric function $\hat\rho(n_1,n_2,n_3)$ which equals $\rho$
 \end{prop}
 Thus the material can be squeezed uniformly from its relaxed state to the state at the centre of the star without leaving the admissible range. Here $\nu\approx0.67$.
 
-\paragraph{What is not claimed.} We do not claim that the star is stable, and \cite{alho} find a much lower maximum, about $0.389$, for stars that are also radially stable. The material is a mathematical example, not a known substance.
+\paragraph{What is not claimed.} We do not claim that the star of Theorem~\ref{main} is stable, and \cite{alho} find a much lower maximum, about $0.389$, for stars that are also radially stable. The material is a mathematical example, not a known substance.
 
-\section{The equations}
+\section{The equations of the star}
 Write subscripts of $\rho$ for partial derivatives, $a=n_1$, $b=n_2$, $s=r^2$, $\mu=m/r^3$ and $q=(1-2\mu s)^{-1/2}$. Since $r\,d/dr=2s\,d/ds$, \eqref{kin} gives $2s\,b'=aq-b$, with primes for $d/ds$. From $p_1=a\rho_1-\rho$ and $\rho_2=\rho_3$,
 $$p_1'=a\rho_{11}a'+2(a\rho_{12}-\rho_2)\,b' .$$
 Inserting this into the Tolman--Oppenheimer--Volkoff equation for anisotropic matter,
@@ -67,7 +79,7 @@ $$M_0:=\partial_uG(0,u_0)=\begin{pmatrix}-3&\rho_1&2\rho_1\\0&-2&2\\0&1&-1\end{p
 Hence $v$ satisfies $2s\,v'=\hat G(s,v)-2v$ with $\hat G(s,v)=G(s,u_0+sv)/s$ analytic and $\partial_v\hat G(0,v)=M_0$. The linear part $(M_0-2)/2$ has eigenvalues $-\frac52,-\frac52,-1$, none a positive integer, so by the theorem of Briot and Bouquet there is a unique analytic solution \cite{hille}. Since the eigenvalues are negative, the difference of two bounded solutions decreases at least like a negative power of $s$ as $s$ grows, which forces it to vanish when followed back to $s=0$.
 \end{proof}
 
-\section{Waves in every direction}
+\section{Waves in every direction}\label{sec:waves}
 Let $F_{Ai}=\partial X^A/\partial x^i$ be the deformation matrix in an orthonormal rest frame. The energy density is a function $W(F)=\rho(n_1,n_2,n_3)$, where $n_i^2$ are the eigenvalues of $FF^{T}$, and for a moving medium $FF^{T}$ is replaced by $FF^{T}-\dot X\dot X^{T}$. Expanding the Lagrangian $-\rho$ to second order about $F=\diag(n_1,n_2,n_3)$, a wave with direction $k$, $|k|=1$, has squared speeds $c^2$ given by
 $$\det\Bigl(\sum_{i,j}W_{Ai,Bj}\,k_ik_j-c^2\,\delta_{AB}I_A\Bigr)=0,\qquad I_A=\frac{\rho_A}{n_A},$$
 where, for an isotropic material, the only non-zero second derivatives are
@@ -91,7 +103,7 @@ For a polynomial in $E_1,E_2,E_3$ the quotients are polynomials: with $D_k=\part
 $$W_{ij,ij}=2\Bigl(\tfrac{\partial\rho}{\partial z_i}-n_j^2(D_2+D_3z_k)\Bigr),\qquad W_{ij,ji}=-2n_in_j(D_2+D_3z_k),$$
 so nothing is singular when two compressions coincide.
 
-\section{The computation}
+\section{The computation for Theorem~\ref{main}}
 Errors are measured by $\|e\|=\max(|e_\mu|/2,|e_a|,|e_b|)$. For a matrix $J$ let $\lambda(J)=\max_i\bigl(J_{ii}+\sum_{j\ne i}|J_{ij}|w_j/w_i\bigr)$ with $w=(2,1,1)$, its logarithmic norm.
 
 \begin{lemma}\label{gron}
@@ -121,6 +133,54 @@ last $K$ condition, over $I_1I_2$ & 0.0014 & first $K$ condition, over $I_1I_2$ 
 
 Each program takes less than a minute. This proves Theorem~\ref{main}.\qed
 
+\section{Three variables that determine every star}\label{sec:three}
+We turn to Theorem~\ref{upper}. Consider any star as described there, write $\dot u=r\,du/dr$ and put
+$$w=\frac mr,\qquad D=r^2\rho,\qquad P=r^2p_1,\qquad Q=r^2p_2,\qquad f=1-2w,\qquad g=\frac{w+P}f .$$
+The definition of $m$ and the balance of forces read $\dot w=D-w$ and $\dot P=2Q-(D+P)g$. Define
+$$Y=r^2n_2\,\rho_1=(D+P)\frac{n_2}{n_1},\qquad x=\sqrt f\,Y-w-P .$$
+\begin{lemma}\label{law} In the star $\dot x=2D-x-x\,(D+P)/f$ and $0\le x\le2w$.\end{lemma}
+\begin{proof} By \eqref{kin}, $\dot n_2=n_1/\sqrt f-n_2$. Differentiating $p_1=n_1\rho_1-\rho$ gives $\dot p_1=n_1(\rho_1)^{\textstyle\cdot}-2\rho_2\,\dot n_2$. Together with the balance of forces $\dot p_1=2(p_2-p_1)-(\rho+p_1)g$ and with $n_i\rho_i=\rho+p_i$ this yields $(\rho_1)^{\textstyle\cdot}=2\rho_2/\sqrt f-(2+g)\rho_1$, and therefore
+$$\dot Y=\frac{3D+P+2Q}{\sqrt f}-(1+g)Y .$$
+Insert this and $\dot f=-2(D-w)$ in $\dot x$. All terms with $Q$ cancel and the stated law remains. At a regular centre $x\to0$. The law is linear in $x$ with source $2D\ge0$, so $x\ge0$. Moreover $(2w-x)^{\textstyle\cdot}=-(2w-x)+x(D+P)/f$, so $\frac{d}{dr}\bigl(r(2w-x)\bigr)\ge0$ and $x\le2w$.\end{proof}
+The energy function has disappeared. What remains of it is the number $x$ and the following restriction.
+\begin{lemma}\label{shear} At each point either $Q\le P$, or $P\le Q$ and $(D+P)(D+Q)\le Y^2=(x+w+P)^2/f$.\end{lemma}
+\begin{proof} If $n_2<n_1$ then $c_S^2\ge0$ gives $p_2\le p_1$. If $n_2=n_1$ then $p_1=p_2$ by symmetry and $Y=D+P=D+Q$. If $n_2>n_1$ then $c_S^2\ge0$ gives $p_2\ge p_1$, and $c_S^2\le1$ is equivalent to $n_1^2(\rho+p_2)\le n_2^2(\rho+p_1)$. Multiply by $\rho+p_1$.\end{proof}
+
+\section{A surface that no star can cross}
+Let $C=0.4652$ and $F(w,x)=(C-w)\,\pi(w,x)$, where $\pi$ is the polynomial of degree $6$ in Table~\ref{tabpi}. On the surface $P=F(w,x)$ put $y=x+w+P$ and
+\begin{align*} \alpha&=g+F_w+F_x\,(2-x/f), & \beta&=2-\alpha,\\ h&=F_w\,w+F_x\,x\,(1+P/f)-Pg, & D_*&=\tfrac12\bigl(\sqrt{P^2+2y^2/f}-P\bigr).\end{align*}
+Here $D_*$ is the solution of $2D(D+P)=y^2/f$. By the laws of Section~\ref{sec:three}, on this surface
+\begin{equation}\label{rate}(P-F)^{\textstyle\cdot}=\beta D+h-2(D-Q).\end{equation}
+\begin{lemma}\label{fence} $F(0,0)>0$. For all $0\le w\le C$ and $0\le x\le2w$ at which $P=F(w,x)\ge0$:
+$$\text{(a) } \alpha>0;\qquad \text{(b) } \beta P+h<0;\qquad\text{(c) if } D_*\ge P \text{ then } \beta D_*+h<0 .$$\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{upper} from Lemma~\ref{fence}] The conditions of the theorem also hold at $r=R$ by continuity, with $\rho\ge0$. Let $\psi=P-F(w,x)$. As $r\to0$, $(w,P,x)\to0$ and $\psi\to-F(0,0)<0$. If $w$ reached $C$ at some $r\le R$, then $\psi=P\ge0$ there. So there would be a first $r_1\le R$ with $\psi(r_1)=0$, and $w\le C$ up to $r_1$. Then $\dot\psi(r_1)\ge0$. We show $\dot\psi(r_1)<0$, using \eqref{rate} and Lemma~\ref{shear}.
+
+\emph{Case $Q\le P$.} As $D\ge P$, $\dot\psi\le\beta D+h-2(D-P)=(\beta P+h)-\alpha(D-P)<0$ by (a) and (b).
+
+\emph{Case $P\le Q$ and $(D+P)(D+Q)\le y^2/f$.} Then $2P\cdot2P\le y^2/f$, so $P\le D_*$. If $D\le D_*$ then, as $Q\le D$, $\dot\psi\le\beta D+h$. This is linear in $D$, and negative at $D=P$ and at $D=D_*$ by (b) and (c), hence for the $D$ in question. If $D>D_*$, then $(D+P)(D+Q)\le2D_*(D_*+P)$ gives $D+Q\le2D_*$, so $Q\le D_*$ and $\dot\psi\le\beta D+h-2(D-D_*)=(\beta D_*+h)-\alpha(D-D_*)<0$ by (a) and (c).
+
+Hence $w<C$ up to $r=R$.\end{proof}
+
+\begin{table}[h]\centering\small\begin{tabular}{l|rrrrrrr}&$1$&$x$&$x^2$&$x^3$&$x^4$&$x^5$&$x^6$\\\hline
+$w^0$ & $0.005$ & $-0.030$ & $-42.349$ & $148.778$ & $-664.170$ & $2678.903$ & $-713.742$\\
+$w^1$ & $6.459$ & $125.237$ & $-295.222$ & $-551.948$ & $-9994.487$ & $-1961.412$ & \\
+$w^2$ & $-80.776$ & $95.104$ & $7049.729$ & $23049.733$ & $17181.214$ &  & \\
+$w^3$ & $-131.396$ & $-10045.683$ & $-45058.280$ & $-41876.619$ &  &  & \\
+$w^4$ & $5514.937$ & $47965.067$ & $64986.517$ &  &  &  & \\
+$w^5$ & $-21531.163$ & $-59544.067$ &  &  &  &  & \\
+$w^6$ & $24075.316$ &  &  &  &  &  & \\
+\end{tabular}\caption{The coefficients of the polynomial $\pi(w,x)$. They are exact.}\label{tabpi}\end{table}
+
+\paragraph{Proof of Lemma~\ref{fence}.} The lemma is a statement about explicit functions of two variables on a triangle. All its inequalities are strict, also at the corners, so the triangle can be covered by finitely many boxes on which they are certain. Two programs do this.
+
+\texttt{check\_fence.py} uses $64$-bit numbers with every operation rounded outwards. On each box it expands $F$ about the centre, encloses $\alpha$, $\beta P+h$ and $\beta D_*+h$ by mean value forms, and splits the box if a sign is not certain. It uses 28\,437 boxes.
+
+\texttt{check\_fence\_exact.py} uses whole numbers only, in units of $2^{-80}$, and no roots or divisions. Put $b=f\beta$ and $k=fh$. It proves $f\alpha>0$ and $bP+k<0$ and, in place of (c), that on each box one of the following holds throughout: $b<0$; or $4P^2f>y^2$; or $k<0$ and $2fk(k-bP)>y^2b^2$. Each implies (c). In the first case $\beta D_*+h\le\beta P+h<0$. In the second $D_*<P$. In the third, if $b>0$ then $D_0=-k/b>0$ satisfies $2D_0(D_0+P)>y^2/f$, so $D_*<D_0$, which is (c); if $b\le0$, (c) is clear from $k<0$. It uses 58\,996 boxes.
+
+Both programs refuse fences that were altered on purpose. Further tests confirm the identities of Section~\ref{sec:three} by computer algebra and try $200\,000$ random states of matter on the surface, none of which crosses it. This completes the proof of Theorem~\ref{upper}.\qed
+
+\paragraph{How far the method reaches.} The proof uses only Lemmas~\ref{law} and~\ref{shear}. Numerically, the largest $w$ that these rules allow at $P=0$ is $0.4651573$. It is approached by a core with $\rho=p_1=p_2$ and, around it, a shell with $p_2=\rho$ in which shear waves travel at the speed of light. So $0.4652$ is close to the best value this argument can give. In that limit the density jumps upwards where the shell begins, which longitudinal waves slower than light should forbid. We therefore expect $\C_{\max}$ to be slightly smaller. This paragraph is numerical and is not part of the proof.
+
 \section{Proof of Proposition~\ref{relax}}
 Let $v=\frac13\sum\log n_i$ and $\sigma=\sum(\log n_i-v)^2$. A smooth symmetric function satisfies $\rho=A_0(v)+B_0(v)\,\sigma+O(\sigma^{3/2})$ near the diagonal $n_1=n_2=n_3$. Up to second order at the diagonal it is determined by $A_0$ and $B_0$, and a direct computation gives, at the state $n_i=e^v$,
 \begin{equation}\label{iso}\rho+p=\tfrac13A_0',\qquad \beta:=\frac{dp}{d\rho}=\frac{A_0''}{3A_0'}-1,\qquad c_T^2=\frac{3B_0}{A_0'},\qquad c_L^2=\beta+\tfrac43c_T^2 ,\end{equation}
@@ -132,7 +192,7 @@ Finally let $\psi$ be a smooth symmetric function with values in $[0,1]$ and
 $$\hat\rho=\psi\,\rho+(1-\psi)\,(A(v)+B(v)\sigma).$$
 The states of the star form a compact set which meets the diagonal only at $(1,1,1)$, because $n_2>n_1$ elsewhere (Theorem~\ref{main}(iii)). So we can take $\psi=1$ near that set and $\psi=0$ near the diagonal states with $v_*\le v\le-\eta/2$. Then $\hat\rho=\rho$ near the states of the star. At diagonal states with $-\eta/2<v\le0$ the functions $\rho$ and $A+B\sigma$ agree to second order, hence $\hat\rho$ agrees with both to second order whatever $\psi$ is. So on the whole diagonal segment $v_*\le v\le0$ the speeds and pressures of $\hat\rho$ are those given by $A$ and $B$ through \eqref{iso}. At $\nu=e^{v_*}$ the pressure is zero, $\beta=0.99$ and $c_T^2=0.005$. As $\eta\to0$, integrating $A'=3(A+p)$ gives $\nu\to0.672\ldots$\qed
 
-\begin{remark} The programs, the material file and instructions are at \url{https://github.com/Clawdrave/math/tree/main/papers/elastic-star}.\end{remark}
+\begin{remark} The programs, the material file, the polynomial $\pi$ and instructions are at \url{https://github.com/Clawdrave/math/tree/main/papers/elastic-star}.\end{remark}
 
 \begin{thebibliography}{99}\small
 \bibitem{alho} A. Alho, J. Nat\'ario, P. Pani, G. Raposo, Compactness bounds in general relativity, Phys. Rev. D 106 (2022), L041502, arXiv:2202.00043.

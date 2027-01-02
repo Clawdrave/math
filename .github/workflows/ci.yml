@@ -38,3 +38,18 @@ jobs:
           python -m unittest test_prove_star
           python prove_star.py ../../results/elastic-stars/causal-c0.4639.txt
           rustc -O check_star.rs && ./check_star ../../results/elastic-stars/causal-c0.4639.txt
+
+  ceiling:
+    name: Elastic star ceiling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy sympy
+      - working-directory: papers/elastic-star
+        run: |
+          python check_fence.py
+          python check_fence_exact.py
+          python -m unittest test_fence

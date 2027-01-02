@@ -4,7 +4,7 @@ Measure how tightly a star is packed by C = GM/(Rc²). A black hole has C = 0.5.
 
 Solid, elastic stars can. In 2022, [Alho, Natário, Pani and Raposo](https://arxiv.org/abs/2202.00043) found elastic stars up to C ≈ 0.462 in which nothing travels faster than light. They conjectured that this is the maximum for *any* physically admissible static elastic object.
 
-**This star has C = 0.4639, so the conjectured maximum is too small.** That is [proved](../../papers/elastic-star), with guaranteed error bounds. This page is about how the star was found.
+**This star has C = 0.4639, so the conjectured maximum is too small.** That is [proved](../../papers/elastic-star), with guaranteed error bounds. We also [proved](../../papers/elastic-star#the-ceiling) that no such star reaches **0.4652**, so the true maximum is known to within 0.0013. This page is about how the star was found.
 
 | | C |
 |---|--:|
@@ -12,6 +12,7 @@ Solid, elastic stars can. In 2022, [Alho, Natário, Pani and Raposo](https://arx
 | the same family, searched again here | 0.4622 |
 | **[this star](../../results/elastic-stars/causal-c0.4639.txt)** | **0.4639** |
 | best over all elastic materials at once (numerical) | about 0.465 |
+| **[proven ceiling](../../papers/elastic-star#the-ceiling)** for all of them | **0.4652** |
 
 ## The material
 
@@ -43,11 +44,11 @@ rustc -O problems/elastic-stars/search_explicit.rs && ./search_explicit c 4 600 
 
 ## How far can it go?
 
-[`search_all_materials.rs`](search_all_materials.rs) doesn't try one material after another. It lets the material vary freely at every depth and keeps only the physical rules, which covers all elastic materials at once. It levels off near **0.465**. If the star must also survive a small push, it levels off near **0.395**, barely above the [0.3944](https://github.com/OpenRSI-Foundation/physics-commons/issues/1022) already found by others.
+[`search_all_materials.rs`](search_all_materials.rs) doesn't try one material after another. It lets the material vary freely at every depth and keeps only the physical rules, which covers all elastic materials at once. It levels off near **0.465**, just under the proven ceiling of 0.4652. If the star must also survive a small push, it levels off near **0.395**, barely above the [0.3944](https://github.com/OpenRSI-Foundation/physics-commons/issues/1022) already found by others.
 
 ## What this is not
 
-- **Not a proof for the 0.465 and 0.395 levels.** Those are numerical. Only the star itself is [proved](../../papers/elastic-star).
+- **Not a proof for the 0.465 and 0.395 levels.** Those are numerical. What is [proved](../../papers/elastic-star) is the star itself and the ceiling of 0.4652.
 - **Not a stable star.** The conjecture doesn't ask for stability, and this star would collapse or expand if pushed.
 - **Not a real substance.** The material is a mathematical example.
 
