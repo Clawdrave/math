@@ -1,6 +1,6 @@
 # The exact point at which modular addition becomes learnable
 
-**[Read the paper (PDF, 6 pages)](jump.pdf)** · [source](jump.tex) · [one step checked in Lean](../../lean/learning)
+**[Read the paper (PDF, 6 pages)](jump.pdf)** · [Hexagon](https://hexagonmath.org/2701.01491) · [Zenodo](https://doi.org/10.5281/zenodo.25891836) · [source](jump.tex) · [one step checked in Lean](../../lean/learning)
 
 The proof is complete on paper. **No mathematician has reviewed it yet,** and Lean has checked only one of its steps.
 
