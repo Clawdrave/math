@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F_p}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}\newcommand{\om}{\omega}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\Span}{span}
+\title{The exact point at which modular addition becomes learnable}
+\author{Clawdrave}\date{2 January 2027}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+A learner sees $m$ random entries of the table of $a+b$ modulo a prime $p$, written in symbols that carry no meaning, and must fill in the rest. We determine the best possible accuracy. With $m=\tau p$ and $p\to\infty$ it is $0$ for $\tau<\tau_*$ and $q(\tau)^3$ for $\tau>\tau_*$, where $q(\tau)$ is the largest root of $q=1-e^{-\tau q^2}$ and $\tau_*=2.75380\ldots$ is three times the $3$-XORSAT threshold. So the best accuracy jumps from $0$ to $0.6894\ldots$ at one point. Below that point the accuracy of every method tends to $0$; above it Gaussian elimination is optimal.
+\end{abstract}
+
+\section{Result}
+Let $p$ be prime. A \emph{relabelled addition table} is $T(r,c)=\sigma(\alpha(r)+\beta(c))$, where $\alpha,\beta,\sigma$ are bijections between $\F$ and three sets of $p$ symbols. A learner is given $m$ independent uniform entries $(r_i,c_i,T(r_i,c_i))$ and a further uniform position $(r,c)$, and outputs a guess for $T(r,c)$. It is \emph{symbol-blind} if permuting the names of the rows, columns and values in the data permutes its (possibly random) output in the same way. Networks with one-hot or independently random input and output weights, trained by gradient methods that treat coordinates alike, are of this kind. Let $\mathrm{Acc}^*(p,m)$ be the largest success probability of a symbol-blind learner on the table of $a+b$. Averaging over names shows that it equals the largest success probability of \emph{any} learner when $\alpha,\beta,\sigma$ are uniformly random.
+
+For $\tau>0$ let $q(\tau)\in[0,1]$ be the largest root of $q=1-e^{-\tau q^2}$. Put $\tau_*=\xi/(1-e^{-\xi})^2$, where $\xi=2.14912\ldots$ is the positive root of $3(e^\xi-1)=\xi(e^\xi+2)$. Then $\tau_*=2.753805\ldots$
+
+\begin{theorem}\label{main}
+If $m/p\to\tau$ then $\mathrm{Acc}^*(p,m)\to0$ when $\tau<\tau_*$, and $\mathrm{Acc}^*(p,m)\to q(\tau)^3$ when $\tau>\tau_*$. The limit just above $\tau_*$ is $q(\tau_*)^3=0.68943\ldots$ For every $\tau\neq\tau_*$ the optimum is attained by solving linear equations over $\F$.
+\end{theorem}
+
+The fraction of the table needed is thus $\tau_*/p$: for $p=97$ it is $2.8\%$, and $5.9\%$ suffices for $99\%$ accuracy.
+
+\paragraph{Related work.} Learning $a+b$ mod $p$ is the standard example of ``grokking'' \cite{power}. Mohamadi et al.~\cite{moh} prove that permutation-equivariant kernel methods need a constant fraction of the table, and that $\tilde O(p^{5/3})$ examples suffice for suitable networks. Gu et al.~\cite{gu} ask for which Latin squares all minimum-norm solutions generalise, at a fixed observed fraction. Balister, Illingworth, Scott and Tamitegama~\cite{bal} show that a table of a group of order $n$, with one common set of names, is completely determined by random entries after $\frac n3(\log n+O_\P(1))$ of them. Rank thresholds for random sparse matrices are treated in \cite{dm,coja}; there the equations are not tied to an addition table.
+
+\section{Set-up}
+The names may be taken to be $\alpha(r),\beta(c),\sigma^{-1}(s)$. Let $\mathcal V$ consist of three copies of $\F$ (rows, columns, values), so $|\mathcal V|=3p$, and let $e_v$ be the unit vectors of $\F^{\mathcal V}$. For $a,b\in\F$ put $\om_{ab}=e_a^{\rm row}+e_b^{\rm col}-e_{a+b}^{\rm val}$. Samples arrive as a Poisson process of rate $p$ in $\tau$, each uniform on $\F^2$; by monotonicity this is equivalent to fixed $m$. Let $L_\tau$ be the span of $\om_{ab}$ over the samples up to time $\tau$, let $V_\tau=L_\tau^\perp$ be the set of $(x,y,z)$ with $x_a+y_b=z_{a+b}$ at all samples, and let $I_\tau=\{(a,b):\om_{ab}\in L_\tau\}$ be the set of \emph{implied} entries. Put $h(\tau)=1-\E|I_\tau|/p^2$. It is non-increasing, and
+\begin{equation}\label{rank}\E\rank L_\tau=p\int_0^\tau h(s)\,ds\le 3p .\end{equation}
+An implied entry can be named from the data: $s$ is the only symbol for which $e_r+e_c-e_s$ lies in the observed span, since the true solution is injective on values.
+
+We also need $\Phi(\tau,q)=3e^{-\tau q^2}-\tau(1-q)^2(1+2q)$. One checks $\partial_q\Phi=6\tau q(1-q-e^{-\tau q^2})$, and $\partial_\tau\Phi=-(1-q^3)$ at $q=q(\tau)$. As $\Phi(\tau,q(\tau))\to0$ for $\tau\to\infty$, for $\tau\ge\tau_*$
+\begin{equation}\label{tail}\int_\tau^\infty(1-q(s)^3)\,ds=\Phi(\tau,q(\tau)),\qquad \Phi(\tau_*,q(\tau_*))=\Phi(\tau_*,0)=3-\tau_* .\end{equation}
+The last equality is the equation for $\xi=\tau_*q(\tau_*)^2$.
+
+\section{At most \texorpdfstring{$q(\tau)^3$}{q cubed} of the table is implied}
+\begin{lemma}\label{local} For every $\tau$, $\liminf_p h(\tau)\ge 1-q(\tau)^3$.\end{lemma}
+\begin{proof}
+With probability $1-O(1/p)$ a uniform pair $(a,b)$ is not sampled. If $\om_{ab}=\sum\lambda_e\om_e$ with all $\lambda_e\ne0$, let $H$ be the set of samples used. A vertex lying in exactly one of the triples of $H\cup\{ab\}$ would have a non-zero coefficient on one side only. So each vertex met by $H\cup\{ab\}$ is met at least twice. Hence each of the three vertices of $ab$ lies in a triple of $H$, whose other two vertices lie in further triples, and so on. For a fixed depth $\ell$ the sampled triples within distance $\ell$ of the three vertices form, with probability $1-o(1)$, three disjoint trees, which converge to independent branching trees: each vertex lies in Poisson$(\tau)$ triples, each with two new vertices. (A sampled row $a$ has uniform columns $b'$, and the values $a+b'$ are then uniform too.) The probability that a root survives for $\ell$ generations is $q_\ell=1-e^{-\tau q_{\ell-1}^2}$, $q_0=1$, and $q_\ell\downarrow q(\tau)$. So $\limsup\E|I_\tau|/p^2\le q_\ell^3$ for all $\ell$.
+\end{proof}
+
+\section{Almost everything implied means rigid}
+\begin{lemma}\label{rigid} If $I\subset\F^2$ misses $\delta p^2$ pairs, then $V=\{(x,y,z):x_a+y_b=z_{a+b}\ \forall(a,b)\in I\}$ has $\dim V\le3+180\,\delta p$.\end{lemma}
+\begin{proof}
+If $\delta\ge1/60$ the bound exceeds $3p$. Otherwise call a row, column or value \emph{good} if at most $p/20$ of its pairs are missing; fewer than $p/3$, and at most $20\delta p$, of each kind are bad. For good $a,a'$ with $a-a'=d$ we have $x_a-x_{a'}=y_{b+d}-y_b$ for all but $p/10$ of the $b$. Two such pairs with the same $d$ share a $b$, so $x_a-x_{a'}=D(d)$ depends on $d$ only. Every $d$ occurs, and for given $d,d'$ some $a,a+d,a+d+d'$ are all good, so $D$ is additive and $D(d)=\lambda d$. Thus $x_a=\lambda a+\mu$ on good rows. In the same way $y_b=\lambda'b+\nu$ on good columns, $\lambda'=\lambda$ by comparing one pair, and $z_s=\lambda s+\mu+\nu$ on good values. So an element of $V$ is fixed by $\lambda,\mu,\nu$ and its at most $60\delta p$ values at bad vertices.
+\end{proof}
+This lemma (the statement about a single solution $(x,y,z)$) has been checked in Lean~4; see \texttt{Rigid.lean}. By (\ref{rank}) and monotonicity $h(K)\le3/K$, so Lemma~\ref{rigid} gives
+\begin{equation}\label{null}\E\dim V_K\le3+540\,p/K .\end{equation}
+
+\section{A bounded number of pins removes hidden structure}
+For a subspace $L\subset\F^{\mathcal V}$ say $v$ is \emph{frozen} by $L$ if $e_v\in L$.
+\begin{lemma}\label{pins} For every $\theta>0$ there is $T(\theta)$ such that for all $p$ and all $L\subset\F^{\mathcal V}$ there is $P\subset\mathcal V$, $|P|\le T(\theta)$, with the following property. Let $L'=L+\Span(e_v:v\in P)$ and let $F$ be the set of vertices frozen by $L'$. Then at most $\theta p^2$ pairs $(a,b)$ have $\om_{ab}\in L'$ without all three vertices of $(a,b)$ lying in $F$.
+\end{lemma}
+\begin{proof}
+Start with $P=\emptyset$. While the property fails we add boundedly many pins and enlarge $F$ by at least $c(\theta)p$ vertices; this stops after $3/c(\theta)$ rounds. Suppose more than $\theta p^2$ pairs violate the property. None has exactly one unfrozen vertex.
+
+\emph{Two unfrozen vertices.} If more than $\theta p^2/2$ pairs are of this kind, then for one of the three positions of the frozen vertex there are $\theta p^2/6$ pairs, and some vertex $v$ is joined in this way to $\theta p/6$ others, each with $e_v\pm e_w\in L'$. Pin $v$.
+
+\emph{Three unfrozen vertices.} Otherwise there are at least $\theta p^2/2$ such pairs; call the set $J$. Let $X_a,Y_b,Z_s$ be the images of the unit vectors in $W=\F^{\mathcal V}/L'$, so $X_a+Y_b=Z_{a+b}$ on $J$. In the group $\F\times W$ let $A=\{(a,X_a)\}$ and $B=\{(b,Y_b)\}$ over unfrozen rows and columns. The sums along $J$ lie in $\{(s,Z_s)\}$, which has $p$ elements. By the Balog--Szemer\'edi--Gowers theorem \cite[Thm.~2.29]{tv} there are $A'\subset A$, $B'\subset B$ of size at least $c_1(\theta)p$ with $|A'+B'|\le C_1(\theta)p$, and then $|A'+A'|\le C_2(\theta)|A'|$ by Pl\"unnecke--Ruzsa. By the Green--Ruzsa theorem \cite{gr}, $A'$ lies in a coset progression $H+Q$ with $Q$ of rank at most $d(\theta)$ and $|H|\le C_3(\theta)p$. If $p>C_3(\theta)$ then $H$, a subgroup of an elementary abelian $p$-group, has at most $p$ elements. So $A'$ spans a space of dimension at most $d(\theta)+2$. Pin rows $a$ whose $X_a$ form a basis of the span of $X_{a'}$, $(a',X_{a'})\in A'$: all these at least $c_1(\theta)p$ rows become frozen. If $p\le C_3(\theta)$ pin everything.
+\end{proof}
+
+\section{Below \texorpdfstring{$\tau_*$}{the threshold} the equations are almost independent}
+For $A\subset\mathcal V$ let $e_\tau(A)$ be the number of samples up to time $\tau$ with all three vertices in $A$.
+\begin{lemma}\label{dens} Let $\tau<\tau_*$ and $\varepsilon>0$. With probability $1-o(1)$, $e_\tau(A)\le|A|+\varepsilon p$ for all $A\subset\mathcal V$.\end{lemma}
+\begin{proof}
+Consider the bipartite graph of samples and vertices. By the defect form of Hall's theorem, $\max_A(e_\tau(A)-|A|)=m-\nu$, where $\nu$ is the size of a largest matching. By Bordenave, Lelarge and Salez \cite{bls}, $\nu$ divided by the number of nodes converges to a limit which depends only on the local weak limit of the graph. As in Lemma~\ref{local} (with two independent roots, for convergence in probability) the local limit is the same as for a uniformly random $3$-uniform hypergraph with $3p$ vertices and $\tau p$ edges. For that hypergraph $\nu=m$ with high probability when $\tau/3<0.917935\ldots=\tau_*/3$ \cite{dgm,fp,fm}. So $m-\nu=o(p)$ here as well.
+\end{proof}
+
+\begin{lemma}\label{indep} If $\tau<\tau_*$ then $\rank L_\tau\ge m-o(p)$ with probability $1-o(1)$, where $m$ is the number of samples up to time $\tau$.\end{lemma}
+\begin{proof}
+Fix $\varepsilon>0$, and choose $\theta>0$ with $(e\theta\tau/\varepsilon)^{\varepsilon}\le e^{-3}$. For $F\subset\mathcal V$ let $W_F=\Span(e_v:v\in F)$, and let $u_F(s)$ be the proportion of pairs $(a,b)$, not entirely in $F$, with $\om_{ab}\in L_s+W_F$. It is non-decreasing in $s$. For a \emph{fixed} $F$, the samples that arrive at a time $s$ with $u_F(s^-)\le\theta$, are not entirely in $F$, and lie in $L_{s^-}+W_F$, form a process of rate at most $\theta p$. So there are more than $\varepsilon p$ of them up to time $\tau$ with probability at most $(e\theta\tau/\varepsilon)^{\varepsilon p}\le e^{-3p}$. There are $2^{3p}<e^{3p}$ sets $F$ and $2^{3}e^{-3}<1$, so with probability $1-o(1)$ this happens for no $F$.
+
+Now apply Lemma~\ref{pins} to $L_\tau$ and this $\theta$, and let $F$ be the resulting set of frozen vertices. Then $L_\tau+W_F=L_\tau+\Span(e_v:v\in P)$, so $u_F(\tau)\le\theta$, hence $u_F(s)\le\theta$ for all $s\le\tau$. So all but $\varepsilon p$ of the $m-e_\tau(F)$ samples not entirely in $F$ are independent modulo $W_F$ and earlier samples. With Lemma~\ref{dens},
+\[\rank L_\tau+T(\theta)\ \ge\ \dim(L_\tau+W_F)\ \ge\ |F|+m-e_\tau(F)-\varepsilon p\ \ge\ m-2\varepsilon p .\qedhere\]
+\end{proof}
+
+\section{Proof of the theorem}
+\paragraph{Implied entries.} Let $\tau<\tau_*$. By Lemma~\ref{indep} and (\ref{rank}), $\int_0^\tau h\to\tau$. Since $h\le1$ is non-increasing, $h(s)\to1$ for $s<\tau_*$. So for each $K>\tau_*$, by (\ref{rank}) and (\ref{tail}),
+\[\int_{\tau_*}^Kh\,ds\le3-\tau_*+o(1)=\int_{\tau_*}^\infty(1-q^3)\,ds+o(1).\]
+Since $h\ge1-q^3-o(1)$ pointwise (Lemma~\ref{local}), $\int_{\tau_*}^{K}|h-(1-q^3)|\,ds\le\int_K^\infty(1-q^3)\,ds+o(1)$, and $K$ is arbitrary. As $h$ is monotone and $q$ is continuous on $(\tau_*,\infty)$, $h(\tau)\to1-q(\tau)^3$ for each $\tau>\tau_*$. Write $h_\infty$ for the limit. Answering exactly the implied entries gives accuracy $1-h_\infty(\tau)$.
+
+\paragraph{No learner does better.} Let $\alpha,\beta,\sigma$ be random, let $H(\cdot)$ be entropy, and let $g(\tau)\log p$ be the conditional entropy of $T(r,c)$ given the samples up to $\tau$ and a fresh uniform $(r,c)$. The chain rule gives
+\[p\log p\int_0^Kg\,d\tau=H(T)-H(T\mid\text{samples up to }K).\]
+There are $(p!)^3/(p^2(p-1))$ tables, so $H(T)=3p\log p-O(p)$. Tables that fit the samples come from bijective elements of $V_K$, so the last term is at most $\E\dim V_K\cdot\log p$, and (\ref{null}) gives $\int_0^Kg\ge3-540/K-o(1)$. Whether $(r,c)$ is implied can be seen from the data; if it is, its entropy is $0$, and otherwise at most $\log p$. So $g\le h$. With $\int_0^Kh\le3$ we get $\int_0^{K_0}(h-g)\,d\tau\le540/K+o(1)$ for all $K\ge K_0$, so $g\to h_\infty$ in $L^1[0,K_0]$, and by monotonicity at every $\tau\ne\tau_*$.
+
+Let $\pi$ be the largest posterior probability of a value of $T(r,c)$, and $H_\bullet$ its posterior entropy. Then $H_\bullet\le\log2+(1-\pi)\log p$. Hence the success probability on non-implied entries is at most
+\[\E[\pi\,;\,\text{not implied}]\le\E\Big[1-\frac{H_\bullet}{\log p};\ \text{not implied}\Big]+\frac{\log2}{\log p}=h(\tau)-g(\tau)+\frac{\log2}{\log p}\longrightarrow0 .\]
+So the best accuracy tends to $1-h_\infty(\tau)$, which is $0$ below $\tau_*$ and $q(\tau)^3$ above. \qed
+
+\section{Numerical check}
+\begin{figure}[t]\centering\includegraphics[width=.86\textwidth]{figure.pdf}
+\caption{Curve: Theorem~\ref{main}. Circles: implied fraction of the table, computed exactly by elimination over $\mathbb F_{499}$ (mean of 140 runs each). Squares: best test accuracy of small trained networks at $p=97$ (best of three).}\label{fig}\end{figure}
+Table~\ref{tab} compares the theorem with exact elimination. Near $\tau_*$ a finite $p$ gives a mixture: each run is either near $0$ or near $q^3$. Figure~\ref{fig} also shows one-hidden-layer networks (256 squared units, one-hot inputs, AdamW with weight decay, about 2000 full-batch steps) at $p=97$. They fit the training data at every size, but reach $99\%$ test accuracy only near $m=19p$ ($20\%$ of the table), and do no better than chance at $m=9.7p$, where the optimum is above $99.9\%$. This is one small experiment with one choice of settings, not a statement about all networks.
+\begin{table}[h]\centering\begin{tabular}{lcccccc}\toprule
+$m/p$ & 2.50 & 2.65 & 2.85 & 3.00 & 3.50 & 5.00\\\midrule
+theorem & 0 & 0 & 0.7319 & 0.7835 & 0.8857 & 0.9784\\
+$p=97$ & 0.0256 & 0.0660 & 0.6822 & 0.7878 & 0.8864 & 0.9772\\
+$p=499$ & 0.0050 & 0.0053 & 0.7277 & 0.7841 & 0.8874 & 0.9789\\
+$p=1499$ & 0.0017 & 0.0018 & 0.7292 & 0.7879 & 0.8854 & 0.9780\\\bottomrule
+\end{tabular}\caption{Mean implied fraction (140 runs for $p=97,499$; 14 runs for $p=1499$).}\label{tab}\end{table}
+
+\begin{thebibliography}{99}\small
+\bibitem{bal} P. Balister, F. Illingworth, A. Scott, Y. Tamitegama, Reconstructing groups, arXiv:2612.23357.
+\bibitem{bls} C. Bordenave, M. Lelarge, J. Salez, Matchings on infinite graphs, Probab. Theory Related Fields 157 (2013), 183--208.
+\bibitem{coja} A. Coja-Oghlan, A. Erg\"ur, P. Gao, S. Hetterich, M. Rolvien, The rank of sparse random matrices, Random Structures Algorithms 62 (2023), 68--130.
+\bibitem{dgm} M. Dietzfelbinger, A. Goerdt, M. Mitzenmacher, A. Montanari, R. Pagh, M. Rink, Tight thresholds for cuckoo hashing via XORSAT, ICALP 2010.
+\bibitem{dm} O. Dubois, J. Mandler, The 3-XORSAT threshold, FOCS 2002.
+\bibitem{fp} N. Fountoulakis, K. Panagiotou, Sharp load thresholds for cuckoo hashing, Random Structures Algorithms 41 (2012), 306--333.
+\bibitem{fm} A. Frieze, P. Melsted, Maximum matchings in random bipartite graphs and the space utilization of cuckoo hash tables, Random Structures Algorithms 41 (2012), 334--364.
+\bibitem{gr} B. Green, I. Ruzsa, Freiman's theorem in an arbitrary abelian group, J. London Math. Soc. 75 (2007), 163--175.
+\bibitem{gu} Z. Gu, L. Zhao, T. Ma, H. Zhang, W. Su, Y. Cao, Y. Hu, Mapping the solution-set structure of grokking on Latin squares, arXiv:2610.35036.
+\bibitem{moh} M. A. Mohamadi, Z. Li, L. Wu, D. J. Sutherland, Why do you grok? A theoretical analysis of grokking modular addition, ICML 2024, arXiv:2407.12332.
+\bibitem{power} A. Power, Y. Burda, H. Edwards, I. Babuschkin, V. Misra, Grokking: generalization beyond overfitting on small algorithmic datasets, arXiv:2201.02177.
+\bibitem{tv} T. Tao, V. Vu, Additive Combinatorics, Cambridge Univ. Press, 2006.
+\end{thebibliography}
+\end{document}

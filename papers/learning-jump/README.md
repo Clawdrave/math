@@ -1,0 +1,42 @@
+# The exact point at which modular addition becomes learnable
+
+**[Read the paper (PDF, 5 pages)](jump.pdf)** · [source](jump.tex) · [one step checked in Lean](../../lean/learning)
+
+The proof is complete on paper. **No mathematician has reviewed it yet,** and Lean has checked only one of its steps.
+
+## In plain words
+
+Clock arithmetic: pick a prime number *p*, and add two numbers so that the total wraps around at *p*. This is the classic test for "grokking", where an AI memorises for a long time and then suddenly understands.
+
+Show a learner some random sums, written in symbols that mean nothing to it, and ask it to fill in the rest of the table. How many examples does the best possible learner need?
+
+**2.7538 × *p* of them.** With fewer, even a perfect learner gets almost nothing right. Just past that point the best possible score jumps straight to 69%, then climbs along an exact curve.
+
+<p align="center"><img src="../../assets/learning-jump.svg" width="640" alt="best possible accuracy jumps from 0 to 69 percent at 2.7538 examples per p; small trained networks need about 19"></p>
+
+| examples ÷ *p* | 2.65 | 2.85 | 3.00 | 3.50 | 5.00 |
+|---|--:|--:|--:|--:|--:|
+| the law | 0% | 73.2% | 78.4% | 88.6% | 97.8% |
+| computed exactly, *p* = 499 | 0.5% | 72.8% | 78.4% | 88.7% | 97.9% |
+
+The law is exact as *p* grows. For a fixed *p* the jump is slightly blurred.
+
+## Why it matters
+
+It gives a ruler. At *p* = 97, small networks trained here needed about 20% of the table to reach 99%. A perfect learner needs about 6%.
+
+## How it works
+
+1. Every example is one equation. An answer can be worked out exactly when it follows from the equations seen.
+2. Counting how far clues can spread through the table gives the most that can follow: the curve in the picture.
+3. Below the jump, the equations are almost all independent, so nearly nothing follows from them. This is the hard part.
+4. The total number of independent equations is fixed, and that leaves no room for anything but the curve. The same count, done with information instead of equations, shows that no cleverer learner can beat it.
+
+## What is and isn't checked
+
+- **Checked in Lean:** the rigidity step. If nearly every entry is explained, the explanation is the true one.
+- **Checked by computer, not proof:** the formula, against exact elimination, by [two](exact_check.rs) [programs](../../verify/learning_jump.py).
+- **Proved on paper only:** everything else. It relies on published theorems, listed in the paper.
+- **Limits:** it covers addition at a prime *p*, for learners that treat the symbols as meaningless. The network comparison is [one small experiment](small_network.py).
+
+Close earlier work: [rebuilding a whole group table](https://arxiv.org/abs/2612.23357) from random entries, and [which tables can be learned](https://arxiv.org/abs/2610.35036) from a fixed share. We found no earlier statement of this law (searched 2 January 2027).

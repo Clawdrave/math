@@ -1,0 +1,12 @@
+# a b c coefficient: energy density = sum of coefficient * E1^a E2^b E3^c (see problems/elastic-stars)
+0 0 0 1.0000
+1 0 0 0.9104
+2 0 0 -0.0013
+0 1 0 0.2361
+3 0 0 0.0369
+1 1 0 0.0878
+0 0 1 -1.6057
+4 0 0 0.0428
+2 1 0 -0.0064
+0 2 0 -1.0928
+1 0 1 1.2426

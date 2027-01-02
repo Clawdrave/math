@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are four exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md), [covering the cube](papers/covering-the-cube) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are five exceptions. The [difference sets](problems/difference-sets) proof is short. The [dominating sets](problems/dominating-sets/theorem.md), [covering the cube](papers/covering-the-cube) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean. The [learning law](papers/learning-jump) is a five-page proof that you do have to read.)
 
 ## Scoreboard
 
@@ -23,6 +23,8 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · [current record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · paper submitted to [Hexagon](https://hexagonmath.org) |
 | [Covering the cube](papers/covering-the-cube) | fewest points whose lines cover a grid, 4 or more dimensions | known up to a factor log *n* ([Alon](https://www.tau.ac.il/~nogaa/PDFS/lattice.pdf), 1991), [listed as open](https://hexagonmath.org/abs/2612.07591v1) in Dec 2026 | **exact growth rate, every dimension** | ✅ proved, upper bound [checked in Lean](lean/covering) with nothing assumed · [paper](papers/covering-the-cube/covering-the-cube.pdf) · not yet reviewed |
+| [Learning modular addition](papers/learning-jump) | fewest examples any learner needs, if symbols mean nothing | no exact law that we could find | **2.7538 · *p*, then the score jumps to 69%** | ✅ proved on paper, one step [checked in Lean](lean/learning), matches exact computation · [paper](papers/learning-jump/jump.pdf) · not yet reviewed |
+| [Elastic stars](problems/elastic-stars) | most compact, nothing faster than light (black hole = 0.5) | 0.462, [conjectured maximum](https://arxiv.org/abs/2202.00043) (Alho et al., 2022) | **0.4639** | 🔢 calculated, three programs agree, no rigorous error bounds · [star](results/elastic-stars/causal-c0.4639.txt) · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · sent to Boyer |
 | [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · sent to Boyer |
@@ -65,6 +67,21 @@ The same idea in 3D. Could any cube keep every number below 351? <b>Ours stays a
 Points on a grid with no four on one circle or one line. A graphics card search put <b>92 points on the 49 × 49 grid</b>, one more than the old record. It now <a href="https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1">holds first place on the live leaderboard</a>.
 </td>
 </tr>
+<tr>
+<td width="33%" valign="top">
+<a href="papers/learning-jump"><img src="assets/learning-jump.svg" alt="the best possible score jumps at 2.7538 examples per p"></a>
+<h3><a href="papers/learning-jump">When can AI learn to add?</a></h3>
+The classic test for an AI that suddenly "gets it". We found <b>the exact number of examples any learner needs</b>, and how good it can be from then on.
+</td>
+<td width="33%" valign="top">
+<h3><a href="problems/elastic-stars">Elastic stars</a></h3>
+How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>Ours goes past it</b>, with nothing inside moving faster than light.
+</td>
+<td width="33%" valign="top">
+<h3><a href="papers/covering-the-cube">Covering the cube</a></h3>
+Pick a few points so that the lines through them hit every point of a grid. A question from 1991, <b>now settled in every dimension</b>.
+</td>
+</tr>
 </table>
 
 ## Explainers
@@ -105,6 +122,8 @@ python verify/magic_limits.py                                   # how small the 
 python verify/magiccube.py results/multiplicative-cubes/*.txt   # and the cubes
 
 python verify/circle.py results/circle/*.rle                    # no four on a circle
+python verify/elastic_star.py results/elastic-stars/*.txt       # the elastic star
+python verify/learning_jump.py                                  # the learning law against exact elimination
 ```
 
 Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<problem>/` only when it has a valid answer.
@@ -115,8 +134,8 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube · cubewalk (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
 papers/       write-ups and explainers
-lean/         the dominating set and covering theorems and the magic square limits, for the Lean proof checker
-verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube (.py)   independent checkers
+lean/         the dominating set and covering theorems, the magic square limits and one step of the learning law, for the Lean proof checker
+verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube · elastic_star · learning_jump (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan
 results/      certificates (each one re-checked by CI)

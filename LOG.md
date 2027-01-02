@@ -2,6 +2,21 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-02 · A learning law and an elastic star
+
+**Learning modular addition**
+
+- Random entries of the addition table are linear equations. Exact elimination at p = 97, 499 and 1499 showed a jump at 2.754 examples per p, which is where random 3-XORSAT jumps too.
+- ✅ Proved: the jump point, the curve after it, and that no learner beats it. Lean checked the rigidity step. [Paper](papers/learning-jump).
+- Small networks at p = 97 needed about 19 p examples to reach 99%.
+
+**Elastic stars**
+
+- Let the material vary freely at every depth, limited only by the physical rules. That levels off at C ≈ 0.465, above the conjectured 0.462, and at 0.395 if the star must be stable.
+- ❌ First explicit star, coefficients rounded to three decimals: passed at 20 depths, then failed a finer check. Waves near the surface broke a rule.
+- ❌ Several more roundings failed in the outermost layer, which needed its own check right up to the surface.
+- ✅ More margin near the surface gives C = 0.4639 with four-decimal coefficients, valid up to the exact surface. [Details](problems/elastic-stars).
+
 ## 2027-01-01 · Covering the cube in every dimension
 
 - Started from the 3D case of Alon's question, then found that [Ganz](https://hexagonmath.org/abs/2612.07591v1) had settled 2D and 3D a week earlier and listed 4D and up as open. Moved to that.

@@ -21,7 +21,9 @@ import cover  # noqa: E402
 import cwc  # noqa: E402
 import diffset  # noqa: E402
 import diffset_orbits  # noqa: E402
+import elastic_star  # noqa: E402
 import lattices  # noqa: E402
+import learning_jump  # noqa: E402
 import magic_limits  # noqa: E402
 import magiccube  # noqa: E402
 import maxnumber  # noqa: E402
@@ -214,6 +216,39 @@ class DominatingSets(unittest.TestCase):
         pts = [(x - 1, y - 1) for x, y in pts]
         self.assertEqual(cover.uncovered(9, pts), set())
         self.assertTrue(cover.uncovered(9, pts[1:]))
+
+
+class ElasticStars(unittest.TestCase):
+    STAR = ROOT / "results" / "elastic-stars" / "causal-c0.4639.txt"
+
+    def test_committed_star_obeys_every_rule(self):
+        report = elastic_star.solve(elastic_star.read(self.STAR))
+        self.assertTrue(report["ok"], report)
+        self.assertGreater(report["compactness"], 0.4639)
+
+    def test_step_size_does_not_matter(self):
+        terms = elastic_star.read(self.STAR)
+        a, b = (elastic_star.solve(terms, steps=k)["compactness"] for k in (300, 1200))
+        self.assertAlmostEqual(a, b, places=6)
+
+    def test_rejects_a_star_that_breaks_a_rule_near_its_surface(self):
+        coarse = [1.0, .912, -.001, .235, .035, .098, -1.648, .042, .010, -1.133, 1.233]
+        terms = [(*t[:3], w) for t, w in zip(elastic_star.read(self.STAR), coarse)]
+        self.assertFalse(elastic_star.solve(terms)["ok"])
+
+
+class LearningJump(unittest.TestCase):
+    def test_constants(self):
+        point, size = learning_jump.jump_constants()
+        self.assertAlmostEqual(point, learning_jump.JUMP, places=12)
+        self.assertAlmostEqual(size, learning_jump.best_accuracy(point + 1e-9), places=6)
+
+    def test_exact_elimination_follows_the_law(self):
+        rng = learning_jump.np.random.default_rng(1)
+        below = [learning_jump.determined(199, round(2.4 * 199), rng) for _ in range(4)]
+        self.assertLess(max(below), 0.03)
+        above = [learning_jump.determined(199, round(3.5 * 199), rng) for _ in range(6)]
+        self.assertAlmostEqual(sum(above) / 6, learning_jump.best_accuracy(3.5), delta=0.04)
 
 
 class CommittedResults(unittest.TestCase):
