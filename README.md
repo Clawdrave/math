@@ -9,7 +9,7 @@
   <img alt="trust" src="https://img.shields.io/badge/trust-not%20required-ff7b72?style=flat-square&labelColor=161b22">
 </p>
 
-OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are three exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean.)
+OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/openai/math) claiming BSD, abc and more. This repo is the opposite bet. It's small, it attacks **open problems where an answer is a finite object**, and it ships every answer with a certificate that a short, independent program can check in seconds. You don't have to trust us, and you mostly don't have to read a proof. (There are four exceptions. The [difference sets](problems/difference-sets) proof is short, and the [dominating sets](problems/dominating-sets/theorem.md), [covering the cube](papers/covering-the-cube) and [magic square](problems/multiplicative-magic#the-smallest-possible-largest-number) ones are checked by Lean.)
 
 ## Scoreboard
 
@@ -22,6 +22,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) |
 | [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · [current record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · paper submitted to [Hexagon](https://hexagonmath.org) |
+| [Covering the cube](papers/covering-the-cube) | fewest points whose lines cover a grid, 4 or more dimensions | known up to a factor log *n* ([Alon](https://www.tau.ac.il/~nogaa/PDFS/lattice.pdf), 1991), [listed as open](https://hexagonmath.org/abs/2612.07591v1) in Dec 2026 | **exact growth rate, every dimension** | ✅ proved, upper bound [checked in Lean](lean/covering) with nothing assumed · [paper](papers/covering-the-cube/covering-the-cube.pdf) · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · sent to Boyer |
 | [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · sent to Boyer |
@@ -114,7 +115,7 @@ Every engine takes `--time`, `--threads` and `--rng`, and writes to `results/<pr
 src/bin/      ntil · ntil4 · cover · circle · cwc · ramsey · multmagic · magiccube · cubewalk (.rs)   search engines
 gpu/circle/   graphics card search for no four on a circle (Windows, OpenCL)
 papers/       write-ups and explainers
-lean/         the dominating set theorem and the magic square limits, for the Lean proof checker
+lean/         the dominating set and covering theorems and the magic square limits, for the Lean proof checker
 verify/       ntil · cover · lattices · circle · cwc · ramsey · diffset · diffset_orbits · multmagic · maxnumber · magic_limits · magiccube (.py)   independent checkers
 tools/        target finders, seed fetcher, SVG renderer
 problems/     one page per problem: records, sources, plan

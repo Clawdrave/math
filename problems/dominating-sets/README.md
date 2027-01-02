@@ -14,6 +14,8 @@ There's also a computer-assisted result: **fewer than *n* points are enough on e
 
 [Read the proof](theorem.md). No mathematician has reviewed it yet.
 
+**More dimensions:** the same question for cubes and beyond has [its own paper](../../papers/covering-the-cube), which settles the growth rate in every dimension.
+
 ## State of play (checked 30 Dec 2026)
 
 | source | what it gives |

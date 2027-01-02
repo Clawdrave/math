@@ -2,6 +2,13 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-01 · Covering the cube in every dimension
+
+- Started from the 3D case of Alon's question, then found that [Ganz](https://hexagonmath.org/abs/2612.07591v1) had settled 2D and 3D a week earlier and listed 4D and up as open. Moved to that.
+- ❌ First idea, cutting boxes into layers, only stays within budget up to dimension 6.
+- ✅ Random shifts of one sparser lattice near the walls work in every dimension. Numerical tests in dimensions 2 to 8 first, then the proof.
+- ✅ Checking it in Lean turned up a shorter argument, which replaced a borrowed theorem (Khinchine's flatness theorem). Lean accepts the upper bound with nothing assumed. [Paper](papers/covering-the-cube), [Lean files](lean/covering).
+
 ## 2026-12-30 · Day one
 
 **Setup.** Read OpenAI's repo and the 2026 Ramsey papers ([AlphaEvolve](https://arxiv.org/abs/2603.09172), [Cremer](https://arxiv.org/abs/2610.12122)), then checked the live record tables. We picked three problems with checkable answers and built an engine plus an independent checker for each.

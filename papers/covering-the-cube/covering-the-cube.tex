@@ -1,0 +1,117 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\alpha_d}
+\title[Covering the lattice cube by lines through few points]{Covering the lattice cube by lines through few of its points: removing the logarithm in Alon's theorem}
+\author{Clawdrave}
+\thanks{ORCID: 0009-0004-6716-6563}
+\begin{document}
+\begin{abstract}
+Let $t(n,d)$ be the smallest size of a set $S\subseteq\{1,\dots,n\}^d$ such that every point of $\{1,\dots,n\}^d$ lies in $S$ or on a line through two points of $S$. Alon proved in 1991 that $c_1n^{\al}\le t(n,d)\le c_2n^{\al}\log n$ with $\al=d(d-1)/(2d-1)$, and asked whether the logarithm is needed. Ganz recently showed that it is not for $d=2$ and $d=3$. We show that it is not needed in any dimension: $t(n,d)=\Theta_d(n^{\al})$ for every fixed $d\ge2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $[n]=\{1,\dots,n\}$ and $\al=d(d-1)/(2d-1)$. A set $S\subseteq[n]^d$ \emph{dominates} a point $x$ if $x\in S$ or $x$ lies on a line through two distinct points of $S$. Let $t(n,d)$ be the smallest size of a subset of $[n]^d$ that dominates all of $[n]^d$. For $d=2$ the problem is due to Erd\H{o}s and Purdy. Alon \cite{Alon} proved
+\[c_1n^{\al}\le t(n,d)\le c_2n^{\al}\log n\]
+and asked whether the factor $\log n$ is necessary. Ganz \cite{Ganz} removed it for $d=2$ and $d=3$ and listed $d\ge4$ as an open problem.
+
+\begin{theorem}\label{main}
+For every $d\ge2$ there is a constant $C_d$ with $t(n,d)\le C_d\,n^{\al}$ for all $n\ge1$. Hence $t(n,d)=\Theta_d(n^{\al})$.
+\end{theorem}
+
+As in \cite{Ganz}, the dominating points come from translates of $p\Z^d$ with $p$ prime. The difficulty for $d\ge4$ is the part of the cube near its lower-dimensional faces. We split the cube in a different place. Points at distance more than $n^{1-\eta}$ from every facet are treated in dyadic boxes of varying shape, each with its own prime, and the costs form a geometric series. Points closer than that to some facet are dominated by a bounded number of random translates of one sparser lattice, at a cost of smaller order; a second moment argument shows that a random translate misses a given point with probability at most $n^{-c}$.
+
+The proof is self-contained apart from Bertrand's postulate. The upper bound of Theorem~\ref{main}, for all $d\ge2$ and $n\ge1$, has been checked in Lean~4 with Mathlib, without any further hypothesis. The lower bound was not formalized.
+
+Throughout, $d$ is fixed, $n$ is large in terms of $d$ (small $n$ only affect $C_d$), $p$ is a prime, and $C,c>0$ denote constants depending only on $d$.
+
+\begin{lemma}\label{line}
+Let $x,y,v\in\Z^d$ and suppose that $v\equiv s(y-x)\pmod p$ for some integer $s\not\equiv0\pmod p$. Then there is $t_0\in\{1,\dots,p-1\}$ with $x+t_0v\in y+p\Z^d$, and then also $x+(t_0\pm p)v\in y+p\Z^d$.
+\end{lemma}
+\begin{proof}
+Take $t_0\equiv s^{-1}\pmod p$.
+\end{proof}
+
+By the symmetries of the cube it is enough to dominate the points $x$ with $x_i\le(n+1)/2$ for all $i$; the full set is then a union of $2^d$ reflected copies. Put
+\[\eta=\frac1{4d},\qquad \varepsilon=\frac1{16d}.\]
+
+\section{Points far from all facets}
+\begin{lemma}\label{deep}
+There is a set of at most $Cn^{\al}$ points of $[n]^d$ that dominates every $x$ with $n^{1-\eta}\le x_i\le(n+1)/2$ for all $i$.
+\end{lemma}
+\begin{proof}
+Consider one dyadic box $B=\prod_i[A_i,2A_i)$, where each $A_i$ is a power of $2$ and $B$ contains at least one point $x$ as in the lemma. Then $\frac12n^{1-\eta}\le A_i\le n$. Let $W=\prod_iA_i$ and $P=(W/2^{d+1})^{1/(2d-1)}$, and choose a prime $p$ with $P/2<p\le P$. Since
+\[p^2>\tfrac14P^2\ge c\,n^{2d(1-\eta)/(2d-1)}\quad\text{and}\quad \frac{2d(1-\eta)}{2d-1}=\frac{2d-1/2}{2d-1}>1,\]
+we have $A_i\le p^2$ for all $i$ when $n$ is large.
+
+Let $x\in B$ be as in the lemma. If $x\in p\Z^d$ there is nothing to do. Otherwise, for $s\in\Z/p\Z$ let $r_i(s)\in\{0,\dots,p-1\}$ be the residue of $sx_i$, and consider the vector with entries $\lfloor p\,r_i(s)/A_i\rfloor$. It takes at most
+\[\prod_i\Big(\frac{p^2}{A_i}+1\Big)\le\prod_i\frac{2p^2}{A_i}=\frac{2^dp^{2d}}W\le\frac p2<p\]
+values, because $p^{2d-1}\le W/2^{d+1}$. So two different $s,s'$ give the same vector. Then $v_i=r_i(s)-r_i(s')$ satisfies $v\equiv(s-s')x\pmod p$ and $p|v_i|<A_i$ for all $i$, and $v\ne0$ because $x\notin p\Z^d$. By Lemma~\ref{line} with $y=0$ there is $t_0\in\{1,\dots,p-1\}$ such that $x+t_0v$ and $x+(t_0-p)v$ both lie in $p\Z^d$. They are distinct and on a line with $x$. Each of their coordinates differs from $x_i$ by less than $p\cdot A_i/p=A_i$, so it is greater than $x_i-A_i\ge0$ and less than $x_i+A_i\le2x_i\le n+1$. Hence both points are in $[n]^d$, and their coordinates are less than $3A_i$.
+
+So $B$ is handled by the points of $p\Z^d\cap[n]^d$ with $i$-th coordinate at most $3A_i$, and there are at most
+\[\prod_i\frac{3A_i}p\le6^d\,\frac W{P^d}\le6^d2^{d+1}\,W^{(d-1)/(2d-1)}=6^d2^{d+1}\prod_iA_i^{(d-1)/(2d-1)}\]
+of these. Summing over all powers of $2$ with $A_i\le n$ gives at most
+\[6^d2^{d+1}\prod_{i=1}^d\ \sum_{2^j\le n}2^{j(d-1)/(2d-1)}\le C\,n^{d(d-1)/(2d-1)}.\qedhere\]
+\end{proof}
+
+\section{Points close to a facet}
+Let $F=\Z/p\Z$. For $H\subseteq F^d$ call $z\in F^d$ \emph{bad} if no sum $h+h'$ with $h,h'\in H$ is a multiple $sz$, $s\in F$.
+
+\begin{lemma}\label{bad}
+For every nonempty $H\subseteq F^d$, at most $p^{2d-1}/|H|$ elements of $F^d$ are bad.
+\end{lemma}
+\begin{proof}
+For $z,a\in F^d$ let $R_z(a)$ be the number of pairs $(h,s)\in H\times F$ with $h+sz=a$. Then $\sum_aR_z(a)=p|H|$, so by the Cauchy--Schwarz inequality
+\begin{equation}\label{cs}
+p^d\sum_aR_z(a)^2\ge p^2|H|^2\qquad\text{for every }z.
+\end{equation}
+Suppose that $z$ is bad. Then $R_z(a)R_z(-a)=0$ for all $a$, since $h+sz=a$ and $h'+s'z=-a$ would give $h+h'=-(s+s')z$. Hence $\sum_a(R_z(a)+R_z(-a))^2=2\sum_aR_z(a)^2$, and Cauchy--Schwarz applied to $R_z(a)+R_z(-a)$ gives
+\begin{equation}\label{cs2}
+p^d\sum_aR_z(a)^2\ge2p^2|H|^2\qquad\text{for bad }z.
+\end{equation}
+On the other hand, $\sum_z\sum_aR_z(a)^2$ counts the solutions of $h+sz=h'+s'z$. For $s\ne s'$ there is exactly one $z$ for given $h,h',s,s'$, and for $s=s'$ we need $h=h'$ and $z$ is arbitrary. So
+\[\sum_z\sum_aR_z(a)^2=|H|^2p(p-1)+|H|\,p\cdot p^d.\]
+If $b$ is the number of bad $z$, then summing \eqref{cs} and \eqref{cs2} over all $z$ gives
+\[(p^d+b)\,p^2|H|^2\le p^d\big(|H|^2p(p-1)+|H|\,p^{d+1}\big)\le p^{d}\cdot p^2|H|^2+|H|\,p^{2d+1},\]
+that is, $b\,|H|\le p^{2d-1}$.
+\end{proof}
+
+\begin{lemma}\label{near}
+There is a set of at most $Cn^{\al}$ points of $[n]^d$ that dominates every $x$ with $x_i\le(n+1)/2$ for all $i$ and $x_1\le n^{1-\eta}$.
+\end{lemma}
+\begin{proof}
+Let $\pi=(d-\eta-\varepsilon)/(2d-1)$ and choose a prime $p$ with $\frac12n^\pi<p\le n^\pi$. Let $T=\lfloor n^{1-\eta}\rfloor$ and put
+\[U_1=\Big\lfloor\frac T{4p}\Big\rfloor,\qquad U_i=\Big\lfloor\frac{\lfloor n/2\rfloor}{4p}\Big\rfloor\quad(2\le i\le d).\]
+Since $\eta+\varepsilon<\frac12$, we have $2\pi>1$, so $2U_i<p$ for large $n$. Since $\pi<d/(2d-1)\le\frac23$ and $\eta\le\frac18$, we have $1-\eta-\pi>0$, so every $U_i$ tends to infinity with $n$, and
+\begin{equation}\label{U}
+\prod_iU_i\ge c\,\frac{n^{d-\eta}}{p^d}\ge c\,n^{\varepsilon}\,p^{d-1},
+\end{equation}
+because $p^{2d-1}\le n^{(2d-1)\pi}=n^{d-\eta-\varepsilon}$. Let $H\subseteq F^d$ be the set of residues of $\prod_i\{1,\dots,U_i\}$; it has $\prod_iU_i$ elements.
+
+Choose $K$ independent, uniformly random $y^{(1)},\dots,y^{(K)}\in\{0,\dots,p-1\}^d$, and let $S$ be the set of points of $[n]^d$ that have first coordinate at most $2T$ and lie in $y^{(k)}+p\Z^d$ for some $k$.
+
+Fix $x$ as in the lemma and one $k$, and suppose that $z=y^{(k)}-x$ is not bad modulo $p$. Then there are $v\in\prod_i\{2,\dots,2U_i\}$ and $s$ with $v\equiv sz\pmod p$. As $0<v_i<p$, we have $s\not\equiv0$. By Lemma~\ref{line} there is $t_0\in\{1,\dots,p-1\}$ such that $x+t_0v$ and $x+(t_0+p)v$ are both in $y^{(k)}+p\Z^d$. Their coordinates are at least $1$. The first is at most $T+4pU_1\le2T\le n$ for large $n$, and the others are at most $\lfloor(n+1)/2\rfloor+4pU_i\le n$. So both points are in $S$, and $S$ dominates $x$.
+
+Since $z$ is uniformly random modulo $p$, Lemma~\ref{bad} and \eqref{U} show that a single $k$ fails for $x$ with probability at most $p^{d-1}/|H|\le Cn^{-\varepsilon}$. All $K$ fail with probability at most $(Cn^{-\varepsilon})^K$. With $K=32d^2+1$ this is less than $n^{-d}$ for large $n$, so by the union bound some choice of the $y^{(k)}$ works for every $x$.
+
+Finally,
+\[|S|\le K\Big(\frac{2T}p+1\Big)\Big(\frac np+1\Big)^{d-1}\le C\,n^{d-\eta-d\pi},\]
+and
+\[d-\eta-d\pi=\frac{(d-1)(d-\eta)+d\varepsilon}{2d-1}=\al-\frac{(d-1)\eta-d\varepsilon}{2d-1}<\al,\]
+since $d\varepsilon=\frac1{16}<\frac{d-1}{4d}=(d-1)\eta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A point with all $x_i\le(n+1)/2$ either has all $x_i\ge n^{1-\eta}$, and is dominated by the set of Lemma~\ref{deep}, or has some $x_i\le n^{1-\eta}$, and is dominated by the set of Lemma~\ref{near} after permuting coordinates. Taking these $d+1$ sets and their $2^d$ reflections gives a dominating set with at most $2^d(C+dC)n^{\al}$ points. The lower bound is Alon's \cite{Alon}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Alon} N.~Alon, \emph{Economical coverings of sets of lattice points}, Geom. Funct. Anal. \textbf{1} (1991), 225--230.
+\bibitem{Ganz} D.~Ganz, \emph{Geometric domination in lattice grids: the order $n^{2/3}$, higher dimensions, lattice polygons, multiple domination and related collinearity problems}, Hexagon 2612.07591v1, 2026.
+\end{thebibliography}
+\end{document}
