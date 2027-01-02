@@ -12,7 +12,7 @@ Asked by Erdős and Purdy. The ceiling is ⌊(5*n* − 3)/2⌋, and nobody knows
 
 ![The 92-point board](../../assets/circle-49-92.svg)
 
-The board looks the same after a half turn. Three separate checks pass: the [repo's checker](../../verify/circle.py), a determinant test on all 2,794,155 sets of four points, and an exact list of the circle or line through every three points. It hasn't been submitted to the leaderboard yet.
+The board looks the same after a half turn. Three separate checks pass: the [repo's checker](../../verify/circle.py), a determinant test on all 2,794,155 sets of four points, and an exact list of the circle or line through every three points. It was submitted on 1 Jan 2027, passed the site's own checker, and is the [current record on MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1).
 
 ## Everywhere else we're behind
 

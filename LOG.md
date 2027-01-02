@@ -88,7 +88,7 @@ Checking the proof again line by line turned up a mistake in the limit for very 
 | new engine: exact price table for every swap, half-turn symmetry, processor and graphics card versions | price counts agree with brute force |
 | dropping the symmetry for one extra point, and restarting from nearly finished boards | ❌ no clear gain |
 | 34/66, 35/68, 41/78, 43/82, 45/85, about 10 minutes a turn on the card | ❌ missed. Closest: 2, 2, 2, 1 and 1 bad fours |
-| **n = 49, k = 92**, graphics card, 16,384 searches | ✅ **found** after 301 s, on a later try (earlier runs got to 2). The live record was 91. Three separate checks pass |
+| **n = 49, k = 92**, graphics card, 16,384 searches | ✅ **found** after 301 s, on a later try (earlier runs got to 2). The live record was 91. Three separate checks pass. Submitted on 1 Jan 2027 and [accepted as the new record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 
 ### No four on a circle
 

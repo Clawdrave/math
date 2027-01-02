@@ -20,7 +20,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No three in line](problems/no-three-in-line) | 131 more grids, 207 to 600 | [full table](problems/no-three-in-line#results) | **all larger** | ✅ verified · [boards](results/ntil) · not yet submitted |
 | [Dominating sets](problems/dominating-sets) | 96 × 96 grid | 88 points ([best published bound](problems/dominating-sets#state-of-play-checked-30-dec-2026)) | **60** | ✅ verified · [certificate](results/dominating) · not yet published |
 | [Dominating sets](problems/dominating-sets) | 88 more grids, 17 to 111 | [full table](problems/dominating-sets#results) | **all smaller** | ✅ verified · [certificates](results/dominating) · not yet published |
-| [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · not yet submitted |
+| [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · [current record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · not yet submitted |
@@ -61,7 +61,7 @@ The same idea in 3D. Could any cube keep every number below 351? <b>Ours stays a
 <td width="33%" valign="top">
 <a href="problems/no-four-on-a-circle"><img src="assets/circle-49-92.svg" alt="no four on a circle"></a>
 <h3><a href="problems/no-four-on-a-circle">No four on a circle</a></h3>
-Points on a grid with no four on one circle or one line. A graphics card search put <b>92 points on the 49 × 49 grid</b>, one more than the live leaderboard.
+Points on a grid with no four on one circle or one line. A graphics card search put <b>92 points on the 49 × 49 grid</b>, one more than the old record. It now <a href="https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1">holds first place on the live leaderboard</a>.
 </td>
 </tr>
 </table>
