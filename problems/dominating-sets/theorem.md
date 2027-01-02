@@ -1,6 +1,6 @@
 # A smaller constant for geometric dominating sets
 
-31 Dec 2026. Lean has checked the main proof. **No mathematician has read it yet.**
+31 Dec 2026. Lean has checked the main proof. **No mathematician has read it yet.** A paper on it was submitted to [Hexagon](https://hexagonmath.org) on 1 Jan 2027.
 
 ## In plain words
 

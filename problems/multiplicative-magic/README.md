@@ -103,7 +103,7 @@ Every line of this 10 × 10 multiplies to 97,147,128,798,720,000:
  18  36 115 100  78  88  49  57 136   5
 ```
 
-**How sure we are.** The squares are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site, and we found no newer claim in the OEIS or on GitHub on 31 Dec 2026. The squares have not been sent to Boyer.
+**How sure we are.** The squares are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site, and we found no newer claim in the OEIS or on GitHub on 31 Dec 2026. We sent the squares to Boyer on 1 Jan 2027.
 
 ## Check them
 

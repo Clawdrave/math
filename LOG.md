@@ -137,6 +137,7 @@ Checking the proof again line by line turned up a mistake in the limit for very 
 | sweep of 120 to 600, 45 minutes on 14 threads | ✅ **138 boards above the live bound**, 273 sizes improved. Largest gains: 12 points at 313, 315, 325 and 382 |
 | sizes below 207 | ❌ nothing better |
 | six boards submitted: 275, 310, 322, 344, 370, 377 | ✅ **all six accepted**, [#701](https://github.com/ThomasPrellberg/ntil/issues/701) to [#706](https://github.com/ThomasPrellberg/ntil/issues/706) |
+| `ntil4` again on 597 and 600, 5 to 6 threads each, 1 Jan 2027 | ✅ **597 with 1032** (94 s) and **600 with 1036** (233 s). The live bounds were 1020 and 1032. Both pass the separate checker |
 
 ### Multiplicative magic cubes
 

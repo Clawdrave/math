@@ -61,7 +61,7 @@ Every line of this 4 × 4 × 4 multiplies to 13,305,600. The 4 layers, front to 
  30  10 168 264
 ```
 
-**How sure we are.** The cubes are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site. We found no newer claim in a web and GitHub search on 31 Dec 2026, or in another for the 4 × 4 × 4 on 1 Jan 2027, but we could have missed one. The cubes have not been sent to Boyer.
+**How sure we are.** The cubes are right: that takes seconds to verify. "Best known" means better than the table on Boyer's site. We found no newer claim in a web and GitHub search on 31 Dec 2026, or in another for the 4 × 4 × 4 on 1 Jan 2027, but we could have missed one. We sent the cubes to Boyer on 1 Jan 2027.
 
 ## Check them
 

@@ -14,9 +14,9 @@ Each row holds at most two points, so *2n* is the ceiling. Dudeney posed the 8 �
 
 ## Results
 
-**138 boards with more points than the best known**, for grids from 207 to 600. Because a board also fits on every larger grid, they improve the bound at 273 sizes. Most gain 4 points, the best gain 12.
+**138 boards with more points than the best known**, for grids from 207 to 600. Because a board also fits on every larger grid, they improve the bound at more than 270 sizes. Most gain 4 points, the best gain 12.
 
-"Known" is the bound in Prellberg's catalogue when we checked it on 31 Dec 2026. It already counts two easy ways to reuse a board: adding empty rows and columns around a smaller one, and cutting a corner out of a bigger one. This catalogue changes most days, so check it before quoting a number.
+"Known" is the bound in Prellberg's catalogue when we checked it on 31 Dec 2026 (1 Jan 2027 for 597 and 600). It already counts two easy ways to reuse a board: adding empty rows and columns around a smaller one, and cutting a corner out of a bigger one. This catalogue changes most days, so check it before quoting a number.
 
 | *n* | known | ours | gain | | *n* | known | ours | gain | | *n* | known | ours | gain |
 |--:|--:|--:|--:|---|--:|--:|--:|--:|---|--:|--:|--:|--:|
@@ -64,12 +64,12 @@ Each row holds at most two points, so *2n* is the ceiling. Dudeney posed the 8 �
 | 315 | 544 | **556** | +12 | | 440 | 760 | **764** | +4 | | 590 | 1000 | **1008** | +8 |
 | 318 | 556 | **560** | +4 | | 443 | 764 | **768** | +4 | | 592 | 1008 | **1012** | +4 |
 | 320 | 556 | **564** | +8 | | 445 | 768 | **772** | +4 | | 595 | 1012 | **1016** | +4 |
-| 322 | 560 | **568** | +8 | | 447 | 772 | **776** | +4 | | 597 | 1016 | **1020** | +4 |
-| 325 | 560 | **572** | +12 | | 450 | 776 | **780** | +4 | | 600 | 1020 | **1024** | +4 |
+| 322 | 560 | **568** | +8 | | 447 | 772 | **776** | +4 | | 597 | 1020 | **1032** | +12 |
+| 325 | 560 | **572** | +12 | | 450 | 776 | **780** | +4 | | 600 | 1032 | **1036** | +4 |
 
 These are the best boards **we know of**, not proof that more points are impossible.
 
-**Accepted into the catalogue on 31 Dec 2026:** [275 × 275 with 488](https://github.com/ThomasPrellberg/ntil/issues/701), [310 × 310 with 548](https://github.com/ThomasPrellberg/ntil/issues/702), [322 × 322 with 568](https://github.com/ThomasPrellberg/ntil/issues/703), [344 × 344 with 604](https://github.com/ThomasPrellberg/ntil/issues/704), [370 × 370 with 648](https://github.com/ThomasPrellberg/ntil/issues/705), [377 × 377 with 660](https://github.com/ThomasPrellberg/ntil/issues/706). Its bot checks every board itself. The other 132 have not been submitted.
+**Accepted into the catalogue on 31 Dec 2026:** [275 × 275 with 488](https://github.com/ThomasPrellberg/ntil/issues/701), [310 × 310 with 548](https://github.com/ThomasPrellberg/ntil/issues/702), [322 × 322 with 568](https://github.com/ThomasPrellberg/ntil/issues/703), [344 × 344 with 604](https://github.com/ThomasPrellberg/ntil/issues/704), [370 × 370 with 648](https://github.com/ThomasPrellberg/ntil/issues/705), [377 × 377 with 660](https://github.com/ThomasPrellberg/ntil/issues/706). Its bot checks every board itself. Another 130 are in [a pull request](https://github.com/ThomasPrellberg/ntil/pull/727), sent on 1 Jan 2027. The boards for 597 and 600 are newer and not in it.
 
 ## State of play (checked 31 Dec 2026)
 
