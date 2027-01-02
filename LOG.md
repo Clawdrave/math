@@ -2,6 +2,15 @@
 
 Newest first. Every run that tested something goes here, wins and misses alike. Machine: Ryzen 7 9800X3D (16 threads), 32 GB RAM.
 
+## 2027-01-02 · The maximum force, and 132 boards accepted
+
+- 🏆 The no-three-in-line catalogue [took all 132 boards](https://github.com/ThomasPrellberg/ntil/pull/727). With the six from before, 138 of its boards are ours. On the day, every one was the best listed for its size.
+- Question: Gibbons and Schiller conjectured that no force exceeds c⁴/4G. Inside stars that was known to fail, and the best proven limit was 2 c⁴/G. What is the true maximum?
+- ✅ It's *k*/2, if sideways pressure is at most *k* times the energy density. The proof is half a page, and [Lean accepts it](lean/force). [Paper](papers/maximum-force).
+- ✅ Exact values under stricter rules: 0.4481, 1/6, and 0.3648 and 0.1139 for fluids.
+- Found while checking who got there first: for stars without tension, three of these limits follow in one step from a 2007 paper on a different question. The paper says so.
+- ❌ A first guess of 0.289 for the fluid limit was wrong. The computed orbit gives 0.3648.
+
 ## 2027-01-02 · A weight limit for any matter
 
 - Question: the 3.2 Suns limit for neutron stars assumes a fluid. What if the star is solid, or anything else?

@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\title{The maximum force in a static star}
+\author{Clawdrave}\date{2 January 2027}
+\emergencystretch=2em
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Gibbons and Schiller conjectured that no force in general relativity exceeds $c^4/4G$. We determine the largest possible radial force $F=4\pi r^2p_r$ across a sphere in a static, spherically symmetric body. If the energy density $\rho$ is non-negative and the tangential pressure is at most $k\rho$, then $F\le\frac k2\,c^4/G$, and the constant is best possible for every $k>0$. Thus the conjectured value is the exact maximum when $p_t\le\rho/2$, and for $p_t\le\rho$ the maximum is $c^4/2G$. No condition is placed on the radial pressure, and the upper bounds also hold around a black hole. We also find the best constants under stronger conditions: $0.4481$ when neither pressure exceeds $\rho$, $\frac16$ when $p_r+2p_t\le\rho$, and for fluids $0.3648$ when $p\le\rho$ and $0.1139$ when $p\le\rho/3$. As a by-product, a body whose matter obeys the dominant energy condition and which is surrounded by vacuum has $2Gm/rc^2\le0.963$, also if its interior is under tension. The bounds $k/2$ and $\frac16$ have been checked in Lean.
+\end{abstract}
+
+\section{Results}
+The quantity $c^4/G\approx1.2\times10^{44}$ newtons is, up to a numerical factor, the only force that can be made from the constants of general relativity. Gibbons \cite{gibbons} and Schiller \cite{schiller} conjectured that $c^4/4G$ is an upper bound for all forces. Jowsey and Visser \cite{jv} tested this on the force with which the inside of a star pushes on the outside,
+$$F(r)=4\pi r^2p_r(r),$$
+and found stars that violate it. Hod \cite{hod} then proved that $F$ is bounded at all: $F\le2\,c^4/G$ under the dominant energy condition, $F\le c^4/G$ when in addition the trace of the stress-energy tensor is not positive, and half of these values for fluids. These constants are not the best ones. We find the best ones.
+
+Throughout, a \emph{body} is a static, spherically symmetric solution of the Einstein equations with energy density $\rho\ge0$, radial pressure $p_r$ and tangential pressure $p_t$, all in units of energy density. The density and $p_t$ may jump, so the matter may come in layers. Let $m(r)$ be the mass inside radius $r$. We assume that there is no horizon, $2Gm(r)<rc^2$, and that the centre is regular, which is used only in the form $m/r\to0$ and $r^2p_r\to0$ as $r\to0$.
+
+\begin{theorem}\label{main} Let $k>0$ and $p_t\le k\rho$. Then
+$$4\pi r^2p_r\le\frac k2\,\frac{c^4}G$$
+at every radius, and $k/2$ cannot be replaced by a smaller number.
+\end{theorem}
+
+There is no condition on $p_r$, which may be negative or larger than $\rho$, and none on $p_t$ from below.
+
+\begin{theorem}\label{more} The best upper bounds for $4\pi r^2p_r$ in units of $c^4/G$ under stronger conditions are
+\begin{enumerate}\itemsep0pt
+\item[(a)] $0.44809034\ldots$ if $p_r\le\rho$ and $p_t\le\rho$;
+\item[(b)] $\frac16$ if $p_r+2p_t\le\rho$, that is, if the trace of the stress-energy tensor is not positive;
+\item[(c)] $0.36484098\ldots$ for fluids, $p_r=p_t=p$, with $p\le\rho$;
+\item[(d)] $0.11386765\ldots$ for fluids with $3p\le\rho$.
+\end{enumerate}
+In (c) and (d) the maximum is attained, by the star made of stiff matter $p=\rho$ and by the star made of radiation $3p=\rho$.
+\end{theorem}
+
+\begin{theorem}\label{hole} The upper bounds in Theorems~\ref{main} and~\ref{more} also hold for matter outside a black hole, with the regular centre replaced by a regular horizon. For a fluid the pressure there cannot be positive at all.\end{theorem}
+
+\begin{table}[h]\centering\begin{tabular}{lcc}\toprule
+condition & earlier bound \cite{hod} & best bound\\\midrule
+$p_t\le k\rho$ & & $k/2$\\
+$p_r,p_t\le\rho$ & $2$ & $0.4481$\\
+$p_r+2p_t\le\rho$ & $1$ & $0.1667$\\
+fluid, $p\le\rho$ & $1$ & $0.3648$\\
+fluid, $3p\le\rho$ & $\frac12$ & $0.1139$\\\bottomrule
+\end{tabular}\caption{Bounds for $4\pi r^2p_r$ in units of $c^4/G$. The earlier bounds also assume $|p_r|,|p_t|\le\rho$.}\end{table}
+
+\begin{corollary}\label{compact} If $p_t\le k\rho$, then wherever $p_r\ge0$
+$$1-\frac{2Gm}{rc^2}\ \ge\ \frac{(\sqrt{k+1}-\sqrt k)^2}{4k+1} .$$
+If $p_r\le\rho$ and $p_t\le\rho$, then wherever $p_r\ge0$ one has $2Gm/rc^2\le0.9630$.
+\end{corollary}
+
+This applies at the surface of a body surrounded by vacuum, where $p_r=0$. So no such body made of matter that obeys the dominant energy condition has a radius less than $3.8\%$ above its Schwarzschild radius, and this includes bodies whose interior is under tension, such as gravastars.
+
+\paragraph{What was known.} Karageorgis and Stalker \cite{ks} proved sharp inequalities between $m/r$ and $r^2p_r$ for bodies in which both pressures are non-negative. In the units of Section~\ref{proof} three of them read $C_1\le\sqrt{10}$ if $p_t\le\rho$, $C_1^2\le9.481$ if also $p_r\le\rho$, and $C'\le2$ if $p_r+2p_t\le\rho$. For non-negative pressures the bounds $\frac12$, $0.4481$ and $\frac16$ on the force follow from these by maximising over $m/r$, although we have not found this stated. What is new here is the formula for all $k$, the removal of every assumption on the sign of the pressures, the black hole in the centre, the constants for fluids, and the proof that the bounds on the force are the best ones. For gravastars with one thin shell around de Sitter space, sharp bounds on the compactness were found by Horvat and Iliji\'c \cite{hi}; in vacuum their largest value is $0.96$. That gravastars cannot obey the dominant energy condition arbitrarily close to forming a horizon was shown in \cite{cfv}.
+
+\paragraph{What is not claimed.} The theorems concern the radial force in a static, spherical body. They say nothing about rotating bodies or other definitions of force. The force across an equatorial plane, for example, has no upper bound even for fluids with $p=\rho$ \cite{jv}. The bodies that come close to the bounds in Theorem~\ref{main} and in Theorem~\ref{more}(a),(b) contain a thin, heavy shell. We do not ask whether they are stable or whether a material with such properties exists.
+
+\begin{figure}[t]\centering\includegraphics[width=.8\textwidth]{figure.pdf}
+\caption{The curves that no body can cross. At given $m/r$ (with $G=c=1$) the force stays below the curve for its kind of matter. The top of each curve is the bound in the theorems.}\end{figure}
+
+\section{Proof of the upper bounds}\label{proof}
+Let $G=c=1$ and put
+$$w=\frac mr,\quad f=1-2w,\quad u=\sqrt f,\quad D=4\pi r^2\rho,\quad P=4\pi r^2p_r,\quad Q=4\pi r^2p_t .$$
+Let a dot stand for $r\,d/dr$. The Einstein equations become
+\begin{equation}\label{flow}\dot w=D-w,\qquad\dot P=2Q-(D+P)\,g,\qquad g=\frac{w+P}f .\end{equation}
+Since $\rho\ge0$, we have $0\le w<\frac12$. The force is $P$, and $w,P\to0$ at the centre.
+
+\paragraph{Theorem~\ref{main}.} Let
+$$C_k=\frac{P+\frac12}u+\Big(2k+\frac12\Big)u .$$
+A direct computation with \eqref{flow} gives
+\begin{equation}\label{law} f^{3/2}\,\dot C_k=2kwf-(w+P)^2-2(kD-Q)f .\end{equation}
+The last term is not positive because $Q\le kD$. So $C_k$ can increase only where $(w+P)^2\le2kwf$. Since $2w=1-u^2$, there
+$$C_k=\frac{w+P}u+(2k+1)u\ \le\ \sqrt{k(1-u^2)}+(2k+1)u\ \le\ \sqrt{k+(2k+1)^2}=L$$
+by the Cauchy--Schwarz inequality, with $L^2=(k+1)(4k+1)$. At the centre $C_k\to2k+1<L$. Hence $C_k$ can never exceed $L$: wherever it is larger than $L$ it decreases. Therefore
+\begin{equation}\label{wall}P\le Lu-\Big(2k+\frac12\Big)u^2-\frac12\ \le\ \frac{L^2}{2(4k+1)}-\frac12=\frac k2 .\end{equation}
+
+\paragraph{Corollary~\ref{compact}.} If $P\ge0$, the first inequality in \eqref{wall} gives $(4k+1)u^2-2Lu+1\le0$, so $u$ is at least the smaller root, $(\sqrt{k+1}-\sqrt k)/\sqrt{4k+1}$. The second statement follows in the same way from the bound $C_1\le C_*$ found below, with $C_*^2<9.480904$.
+
+\paragraph{Theorem~\ref{more}(b).} Let $C'=(P+\frac12)/u+\frac32u$. Then
+\begin{equation}\label{trace}f^{3/2}\,\dot C'=w-3w^2-P-P^2-(D-P-2Q)f ,\end{equation}
+and the last term is not positive. So $C'$ can increase only where $(P+\frac12)^2\le\frac14+w-3w^2=u^2-\frac34u^4$, and there $C'\le\sqrt{1-\frac34u^2}+\frac32u\le2$. At the centre $C'\to2$. Hence $C'\le2$ always, and $P\le2u-\frac32u^2-\frac12\le\frac16$.
+
+\paragraph{Barriers.} For the remaining parts we use the following remark. Let $\beta$ be a function on $[0,\frac12)$ with a locally Lipschitz derivative. Suppose that on the curve $P=\beta(w)$ every $(D,Q)$ that the conditions allow satisfies
+\begin{equation}\label{barrier}\dot P\le\beta'(w)\,\dot w .\end{equation}
+Then a body that has $P\le\beta(w)$ at one radius has it at all larger radii. To see this, let $H=P-\beta(w)$, and consider a radius with $H>0$. The values $(D,Q)$ there are allowed at $(w,\beta(w))$ as well; for a fluid $Q$ must be changed by $H$. As \eqref{flow} is linear in $D$ and $Q$ and smooth in $w$ and $P$, it follows that $\dot H\le\Lambda(1+D)H$ with a constant $\Lambda$ on each compact range of radii. Since $D$ is integrable there, $H$ cannot become positive.
+
+If $\beta(0)>0$, every body satisfies $P\le\beta(w)$ near its centre and hence everywhere.
+
+\paragraph{Theorem~\ref{more}(c),(d).} Let $a=1$ in (c) and $a=3$ in (d), so that $Q=P$ and $D\ge aP$. Consider the flow of the matter with $D=aP$,
+\begin{equation}\label{star}\dot w=aP-w,\qquad\dot P=P\,(2-(a+1)g).\end{equation}
+For a small $\delta>0$ take the orbit that starts at $w=0$, $P=\delta$, up to the first maximum of $P$. Until then $g<2/(a+1)$. Also $aP>w$: this holds at the start, and where $aP=w$ the ratio $P/w$ has derivative $(P/w)(2-(a+1)g)>0$. So the orbit is the graph of a function $\beta$. Comparing \eqref{flow} with \eqref{star} on it, we find
+$$(aP-w)\,\big(\dot P-\beta'\dot w\big)=(D-aP)\big((w+P)g-2P\big)\le0,$$
+because $(w+P)g\le\frac2{a+1}(w+P)\le2P$. This is \eqref{barrier}. After the maximum, at $w=w_1$ say, continue $\beta$ as a constant. For $w\ge w_1$ we have $g\ge2/(a+1)$ and so $\dot P\le P(2-(a+1)g)\le0$, which is \eqref{barrier} again. So $P$ never exceeds the first maximum of $P$ on the orbit from $(0,\delta)$.
+
+Now let $\delta\to0$. The origin is a saddle point of \eqref{star}, with eigenvalues $-1$ and $2$, and the orbits converge to the one that leaves it with $P/w\to3/a$. This is the star with $\rho=ap$ and a regular centre. Its first maximum of $P$ is not degenerate, since $\dot g>0$ there. Hence $P$ is at most the first maximum of $P$ in this star, and the star attains it.
+
+\paragraph{Theorem~\ref{more}(a).} Let $K=2wf-(w+P)^2$. By \eqref{law} with $k=1$,
+\begin{equation}\label{law1}f^{3/2}\,\dot C_1=K-2(D-Q)f\le K .\end{equation}
+Let $\varphi(w)=\sqrt{2w}+3\sqrt{1-2w}$, which increases up to $w=\frac1{20}$ and decreases after it. Where $K\ge0$ we have $C_1=(w+P)/u+3u\le\varphi(w)$, with equality if $K=0$ and $w+P\ge0$.
+
+The barrier has three pieces. For small $\delta>0$ let $w_0<\frac1{20}$ be the point with $\varphi(w_0)=3+\delta$. For $w\le w_0$ let $\beta$ be given by $C_1=3+\delta$, so that $\beta(0)=\delta$. As $\varphi<3+\delta$ for $w<w_0$, we have $K<0$ on this piece, and $C_1$ cannot increase there. At $w_0$ we have $K=0$. From there follow the orbit of stiff matter, $D=P=Q$, that is \eqref{star} with $a=1$. On it $K$ is positive at first. Follow it until $K=0$ again, at $w=w_*$, and let $C_*$ be the value of $C_1$ at this point; by \eqref{law1} $C_1$ increases along this piece. For $w\ge w_*$ let $\beta$ be given by $C_1=C_*$. The numbers below show that $w_*$ lies between $\frac1{20}$ and $\frac14$, so $\varphi<C_*$ and $K<0$ for $w>w_*$, and $C_1$ cannot increase on the third piece either. The pieces fit together with equal slopes, because $\dot C_1=0$ for stiff matter where $K=0$.
+
+It remains to check \eqref{barrier} on the second piece. There $K\ge0$ and $w<\frac14$, hence $g^2\le2w/f<1$, and as before $P>w$. Comparing with stiff matter gives
+$$(P-w)\,\big(\dot P-\beta'\dot w\big)=-(D-P)\frac Kf-2(D-Q)(P-w)\le0 .$$
+So every body stays below the barrier. Hence $C_1\le C_*$, and as in \eqref{wall} $P\le C_*^2/10-\frac12$. For $\delta\to0$ the second piece converges to the stiff star with a regular centre, and $C_*$ to the value of $C_1$ where $K$ first vanishes in that star; the program below confirms that $K$ changes sign there.
+
+\paragraph{The numbers.} The constants in (a), (c) and (d) belong to one orbit of \eqref{star} for $a=1$ or $3$. On this orbit $x=P/w$ satisfies $\dot x=x(3-ax-(a+1)g)$. It follows that $|x-3/a|\le40w$ as long as $w$ is small: if this failed at some point, the excess would grow without limit towards the centre. The program \texttt{orbit\_constants.py} starts from this enclosure at $w=10^{-12}$ and follows the orbit with Taylor steps of order $14$ whose remainders are enclosed by interval arithmetic in whole numbers. The result is
+\begin{center}\begin{tabular}{lll}
+(a)& $9.480903451<C_*^2<9.480903507$&at $w=0.1373\ldots$\\
+(c)& $0.364840980<P<0.364840986$&at $w=0.211\ldots$\\
+(d)& $0.113867653<P<0.113867655$&at $w=0.193\ldots$
+\end{tabular}\end{center}
+and $C_*^2/10-\frac12$ lies between $0.448090345$ and $0.448090351$.
+
+\paragraph{Theorem~\ref{hole}.} At a regular horizon $w=\frac12$ and $\rho+p_r=0$, so $P=-D\le0$ there. Let $P>0$ at some radius $r_1$ outside, and let $r_0$ be the last radius before $r_1$ with $P=0$, or the horizon if there is none. Let $p_t\le k\rho$. Where $P\ge0$ and $g\ge2k$ we have $\dot P\le D(2k-g)-Pg\le0$. Just after $r_0$ this is impossible, so $r_0$ is not the horizon, where $g\to\infty$, and $g\le2k$ at $r_0$, which means $(4k+1)u^2\ge1$. For $P=0$ and such $u\le1$,
+$$C_k=\frac{1+(4k+1)u^2}{2u}\le2k+1 ,$$
+because the left side increases with $u$. From $r_0$ on the proof of Theorem~\ref{main} applies. In case (b) the same argument with $2Q\le D-P$ gives $g\le1$ at $r_0$, so $3u^2\ge1$ and $C'=(1+3u^2)/2u\le2$. In case (a) we have $w\le\frac25$ at $r_0$, where the barrier is positive, so $P=0$ lies below it. For fluids $\dot P=-Dg\le0$ where $P=0$, and $P$ never becomes positive.\qed
+
+\section{The bounds are the best ones}
+We describe bodies that come arbitrarily close. A \emph{thin shell} is a layer with $D=N$ and $Q$ as large as the conditions allow, for a large constant $N$. In it $w$ grows at the rate $N-w$, while by \eqref{law} and \eqref{trace} the quantities $C_k$ and $C'$ change at a bounded rate. So for $N\to\infty$ the shell moves the state along a curve of constant $C_k$ or $C'$, as far to the right as we like.
+
+\emph{Theorem~\ref{main}.} Start with empty space and add a thin shell until $w=w_0=\dfrac k{2(k+1)(4k+1)}$. Then let $D=w_0$ and $Q=kw_0$. Now $w$ stays constant, and $P$ increases towards the value with $(w+P)^2=2kwf$, which is $P_0=\dfrac k{2(k+1)}$. At $(w_0,P_0)$ both inequalities before \eqref{wall} are equalities, so $C_k$ comes as close to $L$ as we like. A second thin shell, up to $u^2=\dfrac{k+1}{4k+1}$, brings $P$ as close as we like to $\frac k2$. For $k=1$ the steady core has $w=\frac1{20}$ and $P=\frac14$, and the shell ends at $w=\frac3{10}$ with $P=\frac12$.
+
+\emph{Theorem~\ref{more}(a).} Take the stiff star up to the point where $K=0$, then a thin shell with $D=Q=N$ up to $u=C_*/5$.
+
+\emph{Theorem~\ref{more}(b).} Put a single thin shell with $Q=(N-P)/2$ around empty space, up to $u=\frac23$, that is $w=\frac5{18}$.\qed
+
+\paragraph{Tension.} The force can also be a pull. If $|p_r|\le\rho$ and $|p_t|\le\rho$, then $-P\le3w<\frac32$. Indeed, where $y=P+3w$ is negative, $D\ge-P=3w-y$ and \eqref{flow} give $\dot y\ge D-3w\ge-y$, so $|y|$ would grow without limit towards the centre. De Sitter space, $p_r=p_t=-\rho$ with constant $\rho$, has $-P=3w$ and comes arbitrarily close to $\frac32$.
+
+\section{Checks}
+The upper bounds of Theorem~\ref{main}, of Theorem~\ref{more}(b) and of the first part of Corollary~\ref{compact} have been proved in the proof assistant Lean~4 with its library Mathlib, starting from the structure equations for $m(r)$ and $p_r(r)$. Theorem~\ref{more}(a),(c),(d), Theorem~\ref{hole} and the examples of Section~3 are not in Lean. A test program derives \eqref{flow} from the metric, confirms \eqref{law}, \eqref{trace} and the two comparison formulas symbolically, subjects every bound to several thousand random bodies, and follows the bodies of Section~3 numerically to within $10^{-3}$ of the bounds. The programs are in the folder \texttt{papers/maximum-force} of \url{https://github.com/Clawdrave/math} and the Lean file is in \texttt{lean/force}.
+
+\begin{thebibliography}{9}\small\itemsep1pt
+\bibitem{cfv} C. Cattoen, T. Faber, M. Visser, Gravastars must have anisotropic pressures, \emph{Class. Quantum Grav.} 22 (2005) 4189--4202.
+\bibitem{gibbons} G. W. Gibbons, The maximum tension principle in general relativity, \emph{Found. Phys.} 32 (2002) 1891--1901.
+\bibitem{hod} S. Hod, Upper bounds on the force function in spatially regular self-gravitating matter configurations, \emph{Phys. Rev. D} 113 (2026) 124078, arXiv:2607.23661.
+\bibitem{hi} D. Horvat, S. Iliji\'c, Gravastar energy conditions revisited, \emph{Class. Quantum Grav.} 24 (2007) 5637--5649, arXiv:0707.1636.
+\bibitem{jv} A. Jowsey, M. Visser, Counterexamples to the maximum force conjecture, \emph{Universe} 7 (2021) 403, arXiv:2102.01831.
+\bibitem{ks} P. Karageorgis, J. G. Stalker, Sharp bounds on $2m/r$ for static spherical objects, \emph{Class. Quantum Grav.} 25 (2008) 195021, arXiv:0707.3632.
+\bibitem{schiller} C. Schiller, General relativity and cosmology derived from principle of maximum power or force, \emph{Int. J. Theor. Phys.} 44 (2005) 1629--1647.
+\end{thebibliography}
+\end{document}

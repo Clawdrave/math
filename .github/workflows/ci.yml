@@ -69,3 +69,17 @@ jobs:
           python check_mass_exact.py
           python uniform_star.py
           python -m unittest test_mass
+
+  maximum-force:
+    name: Maximum force in a star
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install sympy
+      - working-directory: papers/maximum-force
+        run: |
+          python orbit_constants.py
+          python -m unittest test_force
