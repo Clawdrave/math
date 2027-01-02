@@ -23,7 +23,7 @@ OpenAI put out [a repo of 764 machine-written manuscripts](https://github.com/op
 | [No four on a circle](problems/no-four-on-a-circle) | 49 × 49 grid | 91 points ([MinMax Arena](https://minmaxarena.com/problems/no-four-on-a-circle), 31 Dec 2026) | **92** | ✅ verified · [board](results/circle/n49-k92-rot2.rle) · [current record](https://minmaxarena.com/problems/no-four-on-a-circle/p104-n49-v1) |
 | [Dominating sets](problems/dominating-sets/theorem.md) | every grid: at most *C* · *n*<sup>2/3</sup> points | *C* = 1100 ([Ganz](https://hexagonmath.org/abs/2612.07591v1), Dec 2026) | ***C* = 64** | ✅ proved, [checked in Lean](lean/dominating) given one 1976 theorem · [paper on Hexagon](https://hexagonmath.org/2701.01424v1) · not yet reviewed |
 | [Learning modular addition](papers/learning-jump) | best score any learner can get, if symbols mean nothing | what linear algebra can work out: nothing before 2.7538 · *p* examples, then an exact curve from 69% ([Xu](https://zenodo.org/records/25266565), Oct 2026) | **no learner can beat that curve** | ✅ proved on paper, matches exact computation · paper on [Hexagon](https://hexagonmath.org/2701.01491) and [Zenodo](https://doi.org/10.5281/zenodo.25891836) · not yet reviewed |
-| [Elastic stars](problems/elastic-stars) | most compact, nothing faster than light (black hole = 0.5) | 0.462, [conjectured maximum](https://arxiv.org/abs/2202.00043) (Alho et al., 2022) | **0.4639** | 🔢 calculated, three programs agree, no rigorous error bounds · [star](results/elastic-stars/causal-c0.4639.txt) · not yet reviewed |
+| [Elastic stars](problems/elastic-stars) | most compact, nothing faster than light (black hole = 0.5) | 0.462, [conjectured maximum](https://arxiv.org/abs/2202.00043) (Alho et al., 2022) | **0.4639** | ✅ proved with guaranteed error bounds, by two separate programs · [paper](papers/elastic-star) · not yet reviewed |
 | [Difference sets](problems/difference-sets) | 69 open entries, 32 parameter sets | open ([Gordon's table](https://github.com/dmgordo/difference-sets), Dec 2026) | **impossible** | ✅ proved, two programs agree · [proof](problems/difference-sets#the-argument) · not yet reviewed or published |
 | [Multiplicative magic squares](problems/multiplicative-magic) | 10 × 10, smallest product | 10 × 10 product 277,563,225,139,200,000 ([Boyer](http://www.multimagie.com/English/Multiplicative10_.htm), 2005) | **97,147,128,798,720,000** | ✅ verified · [all of them](problems/multiplicative-magic) · sent to Boyer |
 | [Multiplicative magic squares](problems/multiplicative-magic#the-smallest-possible-largest-number) | 8 × 8 to 25 × 25, smallest largest number | sizes up to 17, best known only, no proof ([Boyer](http://www.multimagie.com/English/Multiplicative.htm)) | **exact for all 18 sizes** | ✅ proved, [checked in Lean](lean/magic) · sent to Boyer |
@@ -74,7 +74,7 @@ The classic test for an AI that suddenly "gets it". Algebra alone starts to work
 </td>
 <td width="33%" valign="top">
 <h3><a href="problems/elastic-stars">Elastic stars</a></h3>
-How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>Ours goes past it</b>, with nothing inside moving faster than light.
+How close can a star get to being a black hole? A 2022 paper guessed a limit for solid, elastic stars. <b>We proved that ours goes past it</b>, with nothing inside moving faster than light.
 </td>
 </tr>
 </table>

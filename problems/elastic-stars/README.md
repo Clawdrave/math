@@ -4,7 +4,7 @@ Measure how tightly a star is packed by C = GM/(Rc²). A black hole has C = 0.5.
 
 Solid, elastic stars can. In 2022, [Alho, Natário, Pani and Raposo](https://arxiv.org/abs/2202.00043) found elastic stars up to C ≈ 0.462 in which nothing travels faster than light. They conjectured that this is the maximum for *any* physically admissible static elastic object.
 
-**This star has C = 0.4639, so the conjectured maximum looks too small.**
+**This star has C = 0.4639, so the conjectured maximum is too small.** That is [proved](../../papers/elastic-star), with guaranteed error bounds. This page is about how the star was found.
 
 | | C |
 |---|--:|
@@ -47,7 +47,7 @@ rustc -O problems/elastic-stars/search_explicit.rs && ./search_explicit c 4 600 
 
 ## What this is not
 
-- **Not a proof.** These are careful numerical calculations, without guaranteed error bounds.
+- **Not a proof for the 0.465 and 0.395 levels.** Those are numerical. Only the star itself is [proved](../../papers/elastic-star).
 - **Not a stable star.** The conjecture doesn't ask for stability, and this star would collapse or expand if pushed.
 - **Not a real substance.** The material is a mathematical example.
 

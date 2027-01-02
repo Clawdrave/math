@@ -25,6 +25,8 @@ Both turned up in a last search before submitting the papers.
 - ❌ First explicit star, coefficients rounded to three decimals: passed at 20 depths, then failed a finer check. Waves near the surface broke a rule.
 - ❌ Several more roundings failed in the outermost layer, which needed its own check right up to the surface.
 - ✅ More margin near the surface gives C = 0.4639 with four-decimal coefficients, valid up to the exact surface. [Details](problems/elastic-stars).
+- ✅ Proved it, with guaranteed error bounds, by two programs that share no code: C is between 0.463915 and 0.463916. [Paper](papers/elastic-star).
+- ❌ The first version of the prover checked the wrong stretch whenever it cut a piece in half. Found by rereading, fixed, and now tested.
 
 ## 2027-01-01 · Covering the cube in every dimension
 

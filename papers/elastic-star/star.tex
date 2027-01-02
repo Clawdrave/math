@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathcal C}\newcommand{\diag}{\operatorname{diag}}
+\title{An elastic star more compact than the conjectured causal limit}
+\author{Clawdrave}\date{2 January 2027}
+\emergencystretch=2em
+\begin{document}\maketitle
+\begin{abstract}\noindent
+The compactness of a static star is $\C=GM/(Rc^2)$; a black hole has $\C=1/2$, and a fluid star has $\C\le4/9$. Alho, Nat\'ario, Pani and Raposo found elastic stars with $\C\approx0.462$ in which no wave is faster than light and all energy conditions hold, and conjectured that this is the maximum for every such elastic object. We give a counterexample: an explicit elastic material with a polynomial energy function, and a static star made of it with $0.463915<\C<0.463916$. Inside the star every wave, in every direction, has a real speed below that of light, the pressures are non-negative and the dominant energy condition holds. The proof is computer-assisted, with guaranteed error bounds, and has been carried out by two programs that use different methods. We also show that the material can be changed away from the states that occur in the star so that it has an ordinary stress-free state. Together with a theorem of Karageorgis and Stalker, this places the largest compactness of such stars with non-negative pressures between $0.4639$ and $0.4815$. We make no claim of stability.
+\end{abstract}
+
+\section{Result}
+We use $G=c=1$ and write $\rho$, $p$ for $4\pi$ times the energy density and the pressures, so that $m'(r)=r^2\rho$. An elastic material is described by its energy density as a symmetric function $\rho(n_1,n_2,n_3)$ of the principal compressions, measured against a flat reference body: $n_i$ is the factor by which lengths along the $i$-th principal axis are shortened. With $\rho_i=\partial\rho/\partial n_i$ the principal pressures are $p_i=n_i\rho_i-\rho$. In a static spherical star $n_1$ is radial and $n_2=n_3$ tangential. If the sphere of radius $r$ had radius $X(r)$ in the reference body, then
+\begin{equation}\label{kin} n_2=\frac Xr,\qquad n_1=X'\sqrt{1-\tfrac{2m}r}.\end{equation}
+This is the setting of \cite{alho,alho23}. There a star is called \emph{physically admissible} if, throughout its interior, all wave speeds are real and at most $1$ and the energy conditions hold; the conjecture of \cite{alho} is that $\C\lesssim0.462$ for all physically admissible static elastic objects.
+
+Put $z_i=n_i^2-1$, let $E_1,E_2,E_3$ be the elementary symmetric functions of $z_1,z_2,z_3$, and let
+\begin{align}\label{mat}\rho={}&1+0.9104\,E_1-0.0013\,E_1^2+0.2361\,E_2+0.0369\,E_1^3+0.0878\,E_1E_2-1.6057\,E_3\notag\\&+0.0428\,E_1^4-0.0064\,E_1^2E_2-1.0928\,E_2^2+1.2426\,E_1E_3 .\end{align}
+
+\begin{theorem}\label{main}
+There is a static, spherically symmetric solution of the Einstein equations whose interior $0\le r\le R$ is filled with the elastic material \eqref{mat}, with $n_1=n_2=n_3=1$ at the centre, which is analytic in the interior and matches the Schwarzschild solution of mass $M$ at $r=R$, and for which
+$$0.463915<\frac MR<0.463916 .$$
+At every point of the star:
+\begin{enumerate}\itemsep0pt
+\item for every direction of propagation, the three squared wave speeds lie strictly between $0$ and $1$;
+\item $\rho>0$, $0\le p_1<\rho$ and $0<p_2<\rho$;
+\item $2m(r)/r<1$, $n_1>0$ and $n_2>0$, and $n_2>n_1$ except at the centre.
+\end{enumerate}
+\end{theorem}
+
+So \eqref{mat} is a counterexample to the conjecture. Item (i) is stronger than what \cite{alho} asks, where waves along the radial and tangential directions are considered. The family of materials in \cite{alho} has constant longitudinal wave speeds, and their expectation was that longitudinal speeds equal to that of light throughout are best; the star above is slightly more compact with speeds that vary (Figure~\ref{fig}).
+
+\paragraph{How far can it go?} Karageorgis and Stalker \cite[Theorem~4.1(5)]{ks} proved the sharp bound $2m/r\le0.963$ whenever $0\le p_1,p_2\le\rho$; see also \cite{and}. So, for elastic stars with non-negative pressures that obey (i) and (ii), the supremum of $\C$ lies between $0.4639$ and $0.4815$. Numerical experiments in which the material was allowed to vary freely suggest about $0.465$; we do not prove this.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}
+\caption{The star of Theorem~\ref{main}, computed numerically. Left: $\rho$, $p_2$ and $p_1$. Right: the largest and smallest squared wave speed over all directions.}\label{fig}\end{figure}
+
+\paragraph{A stress-free state.} Under uniform compression the function \eqref{mat} has no stress-free state with $n\le1$. This is not among the conditions of \cite{alho}, but one may ask for it. The next statement shows that it can always be arranged without touching the star.
+
+\begin{prop}\label{relax}
+There is a smooth symmetric function $\hat\rho(n_1,n_2,n_3)$ which equals $\rho$ near every state that occurs in the star, so that Theorem~\ref{main} holds for it with the same star, and a number $0<\nu<1$, such that the state $n_1=n_2=n_3=\nu$ is stress-free with positive bulk and shear moduli, and such that at all states $n_1=n_2=n_3\in[\nu,1]$ the squared wave speeds lie strictly between $0$ and $1$ and $0\le p<\rho$.
+\end{prop}
+Thus the material can be squeezed uniformly from its relaxed state to the state at the centre of the star without leaving the admissible range. Here $\nu\approx0.67$.
+
+\paragraph{What is not claimed.} We do not claim that the star is stable, and \cite{alho} find a much lower maximum, about $0.389$, for stars that are also radially stable. The material is a mathematical example, not a known substance.
+
+\section{The equations}
+Write subscripts of $\rho$ for partial derivatives, $a=n_1$, $b=n_2$, $s=r^2$, $\mu=m/r^3$ and $q=(1-2\mu s)^{-1/2}$. Since $r\,d/dr=2s\,d/ds$, \eqref{kin} gives $2s\,b'=aq-b$, with primes for $d/ds$. From $p_1=a\rho_1-\rho$ and $\rho_2=\rho_3$,
+$$p_1'=a\rho_{11}a'+2(a\rho_{12}-\rho_2)\,b' .$$
+Inserting this into the Tolman--Oppenheimer--Volkoff equation for anisotropic matter,
+$$2s\,p_1'=2(p_2-p_1)-(\rho+p_1)(\mu+p_1)\,s\,q^2 ,$$
+we obtain a closed system $2s\,u'=G(s,u)$ for $u=(\mu,a,b)$:
+\begin{equation}\label{ode}\begin{aligned}
+G_\mu&=\rho-3\mu,\qquad G_b=aq-b,\\
+G_a&=\frac{2(p_2-p_1)-(\rho+p_1)(\mu+p_1)sq^2-2(a\rho_{12}-\rho_2)(aq-b)}{a\rho_{11}} .\end{aligned}\end{equation}
+Conversely a solution with $a,b,\rho_{11}>0$ and $2\mu s<1$ gives a static solution of the Einstein equations. It may be joined to the Schwarzschild solution at the first zero of $p_1$, and then $\C=\mu s$ there.
+
+\begin{lemma}[centre]\label{centre}
+Put $u_0=(\rho(1,1,1)/3,1,1)$. There is exactly one solution of \eqref{ode} of the form $u=u_0+s\,v(s)$ with $v$ bounded as $s\to0$, and $v$ is analytic near $s=0$.
+\end{lemma}
+\begin{proof}
+$G(0,u_0)=0$, and a short computation with $\rho_1=\rho_2$, $\rho_{11}=\rho_{22}$, $\rho_{12}=\rho_{23}$ at $(1,1,1)$ gives
+$$M_0:=\partial_uG(0,u_0)=\begin{pmatrix}-3&\rho_1&2\rho_1\\0&-2&2\\0&1&-1\end{pmatrix},\qquad\text{with eigenvalues }-3,-3,0 .$$
+Hence $v$ satisfies $2s\,v'=\hat G(s,v)-2v$ with $\hat G(s,v)=G(s,u_0+sv)/s$ analytic and $\partial_v\hat G(0,v)=M_0$. The linear part $(M_0-2)/2$ has eigenvalues $-\frac52,-\frac52,-1$, none a positive integer, so by the theorem of Briot and Bouquet there is a unique analytic solution \cite{hille}. Since the eigenvalues are negative, the difference of two bounded solutions decreases at least like a negative power of $s$ as $s$ grows, which forces it to vanish when followed back to $s=0$.
+\end{proof}
+
+\section{Waves in every direction}
+Let $F_{Ai}=\partial X^A/\partial x^i$ be the deformation matrix in an orthonormal rest frame. The energy density is a function $W(F)=\rho(n_1,n_2,n_3)$, where $n_i^2$ are the eigenvalues of $FF^{T}$, and for a moving medium $FF^{T}$ is replaced by $FF^{T}-\dot X\dot X^{T}$. Expanding the Lagrangian $-\rho$ to second order about $F=\diag(n_1,n_2,n_3)$, a wave with direction $k$, $|k|=1$, has squared speeds $c^2$ given by
+$$\det\Bigl(\sum_{i,j}W_{Ai,Bj}\,k_ik_j-c^2\,\delta_{AB}I_A\Bigr)=0,\qquad I_A=\frac{\rho_A}{n_A},$$
+where, for an isotropic material, the only non-zero second derivatives are
+$$W_{ii,jj}=\rho_{ij},\qquad W_{ij,ij}=\frac{n_i\rho_i-n_j\rho_j}{n_i^2-n_j^2},\qquad W_{ij,ji}=\frac{n_j\rho_i-n_i\rho_j}{n_i^2-n_j^2}\quad(i\neq j).$$
+The perturbed metric does not enter the principal part. At a state with $n_2=n_3$ put
+$$L_1=\rho_{11},\quad L_2=\rho_{22},\quad S=W_{12,12},\quad T=W_{23,23},\quad K=W_{11,22}+W_{12,21}.$$
+
+\begin{lemma}\label{waves}
+At such a state, with $I_1,I_2>0$, all squared speeds in all directions lie strictly between $0$ and $1$ if and only if
+\begin{gather*}
+0<L_1<I_1,\qquad 0<L_2<I_2,\qquad 0<S<\min(I_1,I_2),\qquad 0<T<I_2,\\
+K^2<\bigl(\sqrt{L_1L_2}+S\bigr)^2,\qquad K^2<\Bigl(\sqrt{(I_1-L_1)(I_2-L_2)}+\sqrt{(I_1-S)(I_2-S)}\Bigr)^2 .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+By symmetry about the radial axis take $k=(\cos\theta,\sin\theta,0)$ and put $x=\cos^2\theta$. Polarisation $3$ separates, with stiffness $xS+(1-x)T$; this lies in $(0,I_2)$ for all $x\in[0,1]$ exactly when $S$ and $T$ do. The other two have the matrix
+$$\begin{pmatrix}xL_1+(1-x)S&\sqrt{x(1-x)}\,K\\\sqrt{x(1-x)}\,K&xS+(1-x)L_2\end{pmatrix}.$$
+It has to be positive definite, and so does $\diag(I_1,I_2)$ minus it. In both cases the diagonal entries are linear in $x$ and the determinant has the form $\alpha x^2+\beta x(1-x)+\gamma(1-x)^2$, which is positive on $[0,1]$ if and only if $\alpha,\gamma>0$ and $\beta+2\sqrt{\alpha\gamma}>0$. For the second matrix $\alpha=(I_1-L_1)(I_2-S)$, $\gamma=(I_1-S)(I_2-L_2)$ and $\beta=(I_1-L_1)(I_2-L_2)+(I_1-S)(I_2-S)-K^2$, so that the condition on $\beta$ is the last one stated; the first matrix is similar.
+\end{proof}
+For a polynomial in $E_1,E_2,E_3$ the quotients are polynomials: with $D_k=\partial\rho/\partial E_k$ and $\{i,j,k\}=\{1,2,3\}$,
+$$W_{ij,ij}=2\Bigl(\tfrac{\partial\rho}{\partial z_i}-n_j^2(D_2+D_3z_k)\Bigr),\qquad W_{ij,ji}=-2n_in_j(D_2+D_3z_k),$$
+so nothing is singular when two compressions coincide.
+
+\section{The computation}
+Errors are measured by $\|e\|=\max(|e_\mu|/2,|e_a|,|e_b|)$. For a matrix $J$ let $\lambda(J)=\max_i\bigl(J_{ii}+\sum_{j\ne i}|J_{ij}|w_j/w_i\bigr)$ with $w=(2,1,1)$, its logarithmic norm.
+
+\begin{lemma}\label{gron}
+Let $\tilde u$ be continuously differentiable on $[s_0,s_1]$ with $|{\tilde u'-G(s,\tilde u)/2s}|\le\delta$ in this norm, let $u$ solve \eqref{ode}, and let $\lambda\ge0$ bound $\lambda(\partial_uG/2s)$ at all $(s,w)$ with $\|w-\tilde u(s)\|\le\varrho$. If $y_0\ge\|u-\tilde u\|(s_0)$ and $y_1=e^{\lambda(s_1-s_0)}(y_0+\delta(s_1-s_0))<\varrho$, then $\|u-\tilde u\|\le y_1$ on $[s_0,s_1]$.
+
+Near the centre, let $\tilde v$ satisfy $\|\hat G(s,\tilde v)-2\tilde v-2s\tilde v'\|\le\delta$ on $[0,s_1]$, and let $\lambda(\partial_uG)-2\le-\kappa<0$ for $u=u_0+sw$ with $\|w-\tilde v(s)\|\le\varrho$. If $\delta/\kappa<\varrho$ then the solution of Lemma~\ref{centre} exists on $[0,s_1]$ and satisfies $\|v-\tilde v\|\le\delta/\kappa$.
+\end{lemma}
+\begin{proof}
+The first part is the standard estimate $D^+\|e\|\le\lambda\|e\|+\delta$ for $e=u-\tilde u$, which holds as long as $\|e\|\le\varrho$ \cite[Section~I.10]{hnw}. For the second part, $y=\|v-\tilde v\|$ satisfies $2s\,D^+y\le-\kappa y+\delta$ while $y\le\varrho$. At $s=0$ the equation reads $(M_0-2)(v-\tilde v)(0)=-d$ with $\|d\|\le\delta$, and $\lambda(M_0-2)\le-\kappa$ gives $y(0)\le\delta/\kappa$. After that $y$ cannot rise above $\delta/\kappa$.
+\end{proof}
+
+\paragraph{First program} (\texttt{prove\_star.py}). The interval $0\le s\le R^2$ is cut into $195$ pieces. On each, $\tilde u$ is a polynomial of degree at most $24$ in $s$. Every quantity in the proof is represented as a polynomial together with a bound for the distance to it, uniformly on the piece. Sums and products of such objects are again of this form, with the discarded high powers added to the bound. Reciprocals and inverse square roots are guessed and then verified: if $|1-fg|\le h<1$ then $|1/f-g|\le|g|h/(1-h)$, and similarly for $f^{-1/2}$. All numbers are integer multiples of $2^{-200}$ and are handled with whole-number arithmetic, so no floating-point operation enters the proof. On the first piece the division by $s$ in $\hat G$ is done exactly, by computing with pairs $x_0+s\,x_1$ where $x_0$ is a rational number. Derivatives for $\lambda$ come from automatic differentiation. The bounds of Lemma~\ref{gron} give $\|u-\tilde u\|<2\cdot10^{-14}$ on the whole star. The conditions of Lemma~\ref{waves} and of Theorem~\ref{main}(ii),(iii) are then evaluated in the same arithmetic on each piece, which is halved where needed. Table~\ref{tab} lists the smallest margins. The sign of $p_1$ is positive up to a last piece of length $10^{-7}$ and negative at its end, so the surface lies in that piece, and
+$$0.463915302\le\C\le0.463915372 .$$
+
+\begin{table}[h]\centering\small\begin{tabular}{lc@{\quad}lc}\toprule
+quantity & at least & quantity & at least\\\midrule
+$1-2m/r$ & 0.0721 & $1-L_1/I_1$ & 0.0048\\
+$\rho$ & 0.9769 & $1-L_2/I_2$ & 0.0054\\
+$1-p_1/\rho$ & 0.1781 & $1-S/I_1,\ 1-S/I_2$ & 0.0335\\
+$1-p_2/\rho$ & 0.0045 & $1-T/I_2$ & 0.2587\\
+$p_2$ & 0.8207 & $L_1/I_1$ & 0.0491\\
+$n_1$ & 0.8324 & $T/I_2$ & 0.0247\\
+last $K$ condition, over $I_1I_2$ & 0.0014 & first $K$ condition, over $I_1I_2$ & 1.1520\\\bottomrule
+\end{tabular}\caption{Proved lower bounds over the whole star. For the $K$ conditions the entry is the right side minus the left side.}\label{tab}\end{table}
+
+\paragraph{Second program} (\texttt{check\_star.rs}). This one is written in another language and shares no code or formula with the first. It uses pairs of 64-bit numbers with every operation rounded outwards, the unknowns $m$, $X$, $n_1$ as functions of $r$, and the Taylor method of Moore and Lohner \cite{moore,lohner} in place of Lemma~\ref{gron}. All derivatives of $\rho$ are found by automatic differentiation, and the wave matrix is obtained by differentiating $W(F)$ for a full $3\times3$ matrix $F$, with the directions covered by small intervals in place of Lemma~\ref{waves}. It proves $0.463911\le\C\le0.463919$, the conditions (ii) and (iii), and a sharper form of (i): all squared wave speeds lie between $0.02$ and $0.998$.
+
+Each program takes less than a minute. This proves Theorem~\ref{main}.\qed
+
+\section{Proof of Proposition~\ref{relax}}
+Let $v=\frac13\sum\log n_i$ and $\sigma=\sum(\log n_i-v)^2$. A smooth symmetric function satisfies $\rho=A_0(v)+B_0(v)\,\sigma+O(\sigma^{3/2})$ near the diagonal $n_1=n_2=n_3$. Up to second order at the diagonal it is determined by $A_0$ and $B_0$, and a direct computation gives, at the state $n_i=e^v$,
+\begin{equation}\label{iso}\rho+p=\tfrac13A_0',\qquad \beta:=\frac{dp}{d\rho}=\frac{A_0''}{3A_0'}-1,\qquad c_T^2=\frac{3B_0}{A_0'},\qquad c_L^2=\beta+\tfrac43c_T^2 ,\end{equation}
+where $c_L,c_T$ are the longitudinal and transverse speeds, the same in all directions. For \eqref{mat} at $v=0$ one finds $\rho=1$, $p=0.8208$, $c_T^2=0.7406\ldots$, $c_L^2=0.9942\ldots$ and $\beta=0.0067\ldots$ So there is $\eta>0$ such that for $-\eta\le v\le0$ we have $\beta>0$, $c_T^2>0$, $c_L^2<1$ and $0<p<\rho$.
+
+The set $\{\beta>0,\ c_T^2>0,\ \beta+\frac43c_T^2<1\}$ is convex. So there are smooth functions $\beta(v),c_T^2(v)$ for $v\le0$ with values in it, equal to those of \eqref{mat} for $-\eta/2\le v\le0$ and to $0.99$ and $0.005$ for $v\le-\eta$. Solve $A''=3(1+\beta)A'$ for $v\le0$ with $A=A_0$ on $[-\eta/2,0]$, put $B=c_T^2A'/3$, and let $p=\frac13A'-A$, so that $p'=\beta A'$. Then $A'>0$. For $v\le-\eta$ we get $p(v)=p(-\eta)-0.99\,(A(-\eta)-A(v))$, and if $\eta$ is small then $p$ vanishes when $A$ has dropped to about $1-0.8208/0.99>0.17$. Until then $A'=3(A+p)\ge3A$ is bounded below, so this happens at a finite $v=v_*$. On $[v_*,0]$ we have $0\le p<A$. For $v\ge-\eta/2$ extend $A,B$ by $A_0,B_0$.
+
+Finally let $\psi$ be a smooth symmetric function with values in $[0,1]$ and
+$$\hat\rho=\psi\,\rho+(1-\psi)\,(A(v)+B(v)\sigma).$$
+The states of the star form a compact set which meets the diagonal only at $(1,1,1)$, because $n_2>n_1$ elsewhere (Theorem~\ref{main}(iii)). So we can take $\psi=1$ near that set and $\psi=0$ near the diagonal states with $v_*\le v\le-\eta/2$. Then $\hat\rho=\rho$ near the states of the star. At diagonal states with $-\eta/2<v\le0$ the functions $\rho$ and $A+B\sigma$ agree to second order, hence $\hat\rho$ agrees with both to second order whatever $\psi$ is. So on the whole diagonal segment $v_*\le v\le0$ the speeds and pressures of $\hat\rho$ are those given by $A$ and $B$ through \eqref{iso}. At $\nu=e^{v_*}$ the pressure is zero, $\beta=0.99$ and $c_T^2=0.005$. As $\eta\to0$, integrating $A'=3(A+p)$ gives $\nu\to0.672\ldots$\qed
+
+\begin{remark} The programs, the material file and instructions are at \url{https://github.com/Clawdrave/math/tree/main/papers/elastic-star}.\end{remark}
+
+\begin{thebibliography}{99}\small
+\bibitem{alho} A. Alho, J. Nat\'ario, P. Pani, G. Raposo, Compactness bounds in general relativity, Phys. Rev. D 106 (2022), L041502, arXiv:2202.00043.
+\bibitem{alho23} A. Alho, J. Nat\'ario, P. Pani, G. Raposo, Spherically symmetric elastic bodies in general relativity, arXiv:2307.03146.
+\bibitem{and} H. Andr\'easson, Sharp bounds on $2m/r$ of general spherically symmetric static objects, J. Differential Equations 245 (2008), 2243--2266, arXiv:gr-qc/0702137.
+\bibitem{hnw} E. Hairer, S. P. N\o rsett, G. Wanner, Solving Ordinary Differential Equations I, 2nd ed., Springer, 1993.
+\bibitem{hille} E. Hille, Ordinary Differential Equations in the Complex Domain, Wiley, 1976.
+\bibitem{ks} P. Karageorgis, J. G. Stalker, Sharp bounds on $2m/r$ for static spherical objects, Class. Quantum Grav. 25 (2008), 195021, arXiv:0707.3632.
+\bibitem{lohner} R. J. Lohner, Enclosing the solutions of ordinary initial and boundary value problems, in: Computerarithmetic, Teubner, 1987, 255--286.
+\bibitem{moore} R. E. Moore, Interval Analysis, Prentice-Hall, 1966.
+\end{thebibliography}
+\end{document}

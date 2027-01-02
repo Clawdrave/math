@@ -23,3 +23,18 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python -m unittest discover -s tests -v
+
+  star:
+    name: Elastic star proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: papers/elastic-star
+        run: |
+          python -m unittest test_prove_star
+          python prove_star.py ../../results/elastic-stars/causal-c0.4639.txt
+          rustc -O check_star.rs && ./check_star ../../results/elastic-stars/causal-c0.4639.txt
